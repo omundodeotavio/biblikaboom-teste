@@ -14,8 +14,7 @@
 <style>:root{color-scheme:light;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
 </head><body>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Montserrat:ital,wght@0,600;0,700;0,800;0,900;1,800&display=swap">
+<style>@font-face{font-family:"Luckiest Guy";font-display:swap;src:url("fonts/luckiest-guy-latin-400-normal.woff2") format("woff2")}@font-face{font-family:"Montserrat";font-weight:600;font-display:swap;src:url("fonts/montserrat-latin-600-normal.woff2") format("woff2")}@font-face{font-family:"Montserrat";font-weight:700;font-display:swap;src:url("fonts/montserrat-latin-700-normal.woff2") format("woff2")}@font-face{font-family:"Montserrat";font-weight:800;font-display:swap;src:url("fonts/montserrat-latin-800-normal.woff2") format("woff2")}@font-face{font-family:"Montserrat";font-weight:900;font-display:swap;src:url("fonts/montserrat-latin-900-normal.woff2") format("woff2")}@font-face{font-family:"Montserrat";font-weight:800;font-style:italic;font-display:swap;src:url("fonts/montserrat-latin-800-italic.woff2") format("woff2")}</style>
 <style>
 /* Layout: o manual impresso do Biblikaboom virou app. Blocos de cor chapados (ouro, roxo, rosa, azul), títulos pesados em duas cores,
    cartas reais inclinadas e mãos segurando cartas. A mesa de jogo fica sobre a biblioteca roxa. */
@@ -538,6 +537,11 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--ouro);outline-offse
 .alvo.pode{box-shadow:0 0 0 2px rgba(255,194,26,.55)}
 .alvo.pode:hover,.alvo.pode:focus-visible{box-shadow:0 0 0 4px var(--ouro),0 0 22px rgba(255,194,26,.9);transform:scale(1.03);outline:0}
 .alvo.marcado{box-shadow:0 0 0 4px var(--ouro),0 0 26px rgba(255,194,26,.95);animation:pulso 1s ease-in-out infinite alternate}
+.alvo.marcado.adv{box-shadow:0 0 0 4px #3fd0ff,0 0 26px rgba(63,208,255,.95);animation-name:pulso-rival}
+@keyframes pulso-rival{to{box-shadow:0 0 0 6px #3fd0ff,0 0 36px rgba(120,225,255,1)}}
+.alvo.pode.escolhido{box-shadow:0 0 0 5px var(--ok),0 0 28px rgba(60,220,120,.95);transform:scale(1.04)}
+.alvo.pode.escolhido::after{content:"✓";position:absolute;right:-14px;top:50%;translate:0 -50%;width:28px;height:28px;border-radius:50%;background:var(--ok);color:#fff;border:3px solid var(--tinta);display:grid;place-items:center;font:900 15px var(--texto)}
+.confirmar-atr{background:linear-gradient(180deg,#5fe08f,#22a055)!important;color:#fff!important;-webkit-text-stroke:.04em var(--tinta);paint-order:stroke fill}
 @keyframes pulso{to{box-shadow:0 0 0 6px var(--ouro),0 0 36px rgba(255,214,90,1)}}
 .poder{font-weight:800;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:999px;border:2px solid var(--tinta);background:linear-gradient(180deg,#ffe25a,var(--ouro));color:var(--tinta)}
 .poder.gasto{background:#6d5f80;color:#e7dcf6}
@@ -919,6 +923,9 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--ouro);outline-offse
 .qz-ordem b{font-weight:400;color:#fff6c8}
 .qz-palco.vazio .qz-perg:has(.qz-ordem),.qz-palco.vazio .qz-perg:has(.qz-sorteio){font-family:var(--cartoon)}
 /* Quiz: quadro da resposta, confete e piscada */
+.qz-carta{align-self:center;width:clamp(100px,12vw,150px);border-radius:7%/4.2%;box-shadow:0 10px 24px rgba(0,0,0,.5);transform:rotate(-3deg)}
+.qz-carta[hidden]{display:none}
+#qz-bloco-nivel[hidden]{display:none}
 .qz-palco.revelado .qz-perg,.qz-palco.revelado .qz-ops{display:none}
 .qz-rev{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#5a2a98 0%,#2a1145 70%)!important;color:#fff!important;border:6px solid var(--ouro)!important;border-radius:28px!important;
   box-shadow:0 0 0 4px var(--tinta),0 10px 0 4px var(--tinta),0 0 80px rgba(247,181,44,.55)!important;padding:26px clamp(18px,3vw,36px) 22px!important;transform-origin:0% 50%;animation:qzquadro .7s cubic-bezier(.25,1.4,.45,1)!important;gap:10px!important}
@@ -1509,6 +1516,73 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--ouro);outline-offse
 .jr-ap img{width:46px;height:auto;flex:none}
 .jr-ap svg{width:40px;height:40px;flex:none;padding:6px;border-radius:12px;background:var(--ouro);fill:none;stroke:var(--tinta);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .jr-ap span{display:flex;flex-direction:column;gap:2px;min-width:0}.jr-ap b{font-size:16px;color:var(--ouro)}.jr-ap small{font-size:13px;opacity:.85;line-height:1.3}
+
+.alb-prog{position:absolute;top:6px;right:6px;font:900 11px var(--texto);background:var(--ouro);color:var(--tinta);border:2px solid var(--tinta);border-radius:999px;padding:1px 6px}
+.alb-c.vazio{position:relative}
+
+/* ===== Duelo com vários jogadores ===== */
+.jr-qtd{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.jr-q{display:flex;flex-direction:column;align-items:center;min-width:74px;padding:8px 10px;border-radius:14px;border:3px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font:inherit;cursor:pointer}
+.jr-q b{font-family:var(--cartoon);font-weight:400;font-size:26px;line-height:1;color:var(--ouro)}.jr-q span{font-size:11px;font-weight:700}
+.jr-q[aria-checked="true"]{border-color:var(--ouro);background:rgba(247,181,44,.2)}
+.jr-nota{font-size:12px;color:var(--lilas);text-align:center;margin:8px 0 0}
+.multi .mt-rivais{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:clamp(6px,1.4vw,18px);justify-items:center;max-width:calc(var(--n) * 150px);margin:4px auto 0;width:100%}
+.mt-riv{display:flex;flex-direction:column;align-items:center;gap:4px;width:100%;min-width:0;transition:opacity .3s}
+.mt-riv .slot{width:min(100%,120px)}
+.mt-riv .slot::before{inset:-10% -20%}
+.mt-riv.fora{opacity:.45}
+.mt-riv.vez .mt-quem{background:#3fd0ff;color:var(--tinta)}
+.mt-quem{display:flex;align-items:center;gap:5px;font-weight:900;font-size:12px;background:rgba(26,11,43,.8);border:2px solid #4a3270;border-radius:999px;padding:2px 8px 2px 2px;max-width:100%}
+.mt-quem img{width:24px;height:24px;border-radius:50%;flex:none}
+.mt-quem span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.mt-quem b{background:var(--ouro);color:var(--tinta);border-radius:999px;padding:0 6px;font-size:11px}
+.mt-val{position:relative;z-index:2;margin-top:2px;font-family:var(--cartoon);font-size:20px;line-height:1;padding:5px 10px 2px;border-radius:10px;background:#fff;color:var(--tinta);border:2px solid var(--tinta);animation:qzentra .4s}
+.mt-val.ok{background:var(--ok);color:#fff}
+.mt-fora{font-weight:900;font-size:12px;color:var(--lilas);padding:20px 6px;border:2px dashed #4a3270;border-radius:12px;width:100%;text-align:center}
+.mt-fora.grande{font-size:16px;padding:30px}
+.multi .mt-eu{display:flex;justify-content:center}
+.multi .mt-eu .slot{width:min(72vw,330px,calc((100svh - 480px) * .6024))}
+@media (orientation:portrait){.multi>.comando{position:sticky;bottom:max(10px,env(safe-area-inset-bottom,0px));z-index:6}.multi .mt-eu .quem{display:none}}
+@media (max-width:560px){.multi .mt-quem span{display:none}.multi .mt-quem{padding-right:4px}.multi .mensagem{min-height:0}.multi .mensagem .m1{font-size:24px}.multi .msg-linha .sup-rel{width:50px;height:50px}}
+.pl.fora{opacity:.4;text-decoration:line-through}
+@media (orientation:landscape) and (max-height:620px){
+  .duelo.multi.miolo{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto 1fr auto auto 1fr;grid-template-areas:"barra barra" "riv mesa" ". mesa" "msg mesa" "cmd mesa" "dica mesa"}
+  .multi .mt-rivais{grid-area:riv;max-width:none}
+  .multi .mt-riv .slot{width:calc(var(--ch) * .6024 * .28)}
+  .multi .mt-val{font-size:15px;padding:3px 7px 1px}
+  .multi>.comando{margin-top:4px}
+  .multi .mt-eu{grid-area:mesa;align-self:center}
+  .multi .mt-eu .slot{width:calc((100svh - 112px) * .6024)}
+  .multi>.dica-baixo{display:none}
+  .multi .mensagem .m1{font-size:22px}.multi .mensagem .m2{font-size:11px}
+  .multi .mt-eu .quem{display:none}
+  .multi .placar{overflow-x:auto;scrollbar-width:none}
+}
+/* ===== Duelo com o celular deitado: cartas à direita, mensagem e botão à esquerda, tudo numa tela ===== */
+@media (orientation:landscape) and (max-height:620px){
+  .duelo.miolo{--ch:calc(100svh - 124px);display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr auto auto 1fr;
+    grid-template-areas:"barra barra" ". mesa" "msg mesa" "cmd mesa" "dica mesa";column-gap:clamp(12px,3vw,40px);max-width:none;height:calc(100svh - 10px);box-sizing:border-box;overflow:hidden;
+    padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px))}
+  .duelo>.barra{grid-area:barra;margin:0;padding-block:6px;padding-right:110px}
+  .duelo .emblema b{font-size:20px}.duelo .emblema .disco{width:34px;height:34px}
+  .duelo .placar{gap:6px;flex-wrap:nowrap}.duelo .pl{font-size:12px;padding:3px 8px}.duelo .sair{font-size:12px;padding:5px 10px}
+  .duelo>.msg-linha{grid-area:msg;flex-direction:column;gap:6px}
+  .duelo .mensagem{min-height:0;text-align:center}
+  .duelo .mensagem .m1{font-size:clamp(20px,5.2vh,34px)}.duelo .mensagem .m2{font-size:13px}
+  .duelo>.comando{grid-area:cmd;min-height:0;margin-top:10px}
+  .duelo>.comando .botao{font-size:clamp(16px,4.6vh,24px)}
+  .duelo>.dica-baixo{grid-area:dica;align-self:start;font-size:12px;margin:8px 0 0}
+  .duelo>.tv-dica{display:none}
+  .duelo>.mesa{grid-area:mesa;align-self:center;grid-template-columns:auto auto;gap:clamp(10px,2.4vw,28px)}
+  .duelo .vs{display:block;font-size:30px}
+  .duelo .lado{gap:4px}
+  .duelo .quem{font-size:12px;gap:6px}.duelo .quem .av,.duelo .quem .av.av-foto{width:26px;height:26px;border-width:2px}
+  .duelo .slot{width:calc(var(--ch) * .6024);max-width:none}
+  .duelo .poder{font-size:9px;padding:2px 7px}
+  .duelo .mao-dica{display:none}
+  .duelo .msg-linha .sup-rel{width:52px;height:52px}
+  .alvo.pode.escolhido::after{width:22px;height:22px;right:-10px;font-size:12px}
+}
 /* ===== Fast deitado (celular deitado, TV, painel, projetor): tudo numa tela só, sem rolar, sem cortar.
    Medidas saem da altura da tela: barra --bh, folga --pv; a carta ocupa o resto da altura. */
 @media (orientation:landscape) and (min-aspect-ratio:4/3){
@@ -2495,12 +2569,11 @@ function fastInicio(){document.documentElement.classList.remove("fast-tv");if(!l
 /* ================= Quiz Bíblico (ao vivo, com líder, times e cronômetro) ================= */
 const QUIZ=(()=>{
 /* [pergunta, [alternativas, a primeira é a certa], referência, por quê] */
-const Q={
-facil:[
-["Quem construiu uma arca enorme para salvar a família e os animais do dilúvio?",["Noé","Abraão","Moisés","Davi"],"Gênesis 6.13-22","A terra estava cheia de maldade, mas Noé andava com Deus. Deus avisou do dilúvio e Noé obedeceu em tudo, construindo a arca do jeitinho que Deus mandou."],
+/* [pergunta, [alternativas, a primeira é a certa], referência, por quê, (carta)] · revisadas */
+const Q={"facil":[["Quem construiu uma arca enorme para salvar a família e os animais do dilúvio?",["Noé","Abraão","Moisés","Davi"],"Gênesis 6.13-22","A terra estava cheia de maldade, mas Noé andava com Deus. Deus avisou do dilúvio e Noé obedeceu em tudo, construindo a arca do jeitinho que Deus mandou."],
 ["Em quantos dias Deus fez o céu, a terra e tudo o que existe?",["6 dias","3 dias","10 dias","40 dias"],"Gênesis 1.31; 2.1-3","Deus criou tudo em seis dias e, no sétimo, descansou. Ele separou esse dia como especial, para a gente também parar e lembrar dele."],
 ["Quem venceu o gigante Golias?",["Davi","Saul","Sansão","Jônatas"],"1 Samuel 17.45-50","Davi era só um jovem pastor, sem armadura. Ele venceu com uma funda e uma pedra porque confiou que a batalha era de Deus."],
-["O que engoliu Jonas quando ele fugiu de Deus?",["Um grande peixe","Um leão","Uma baleia de pedra","Um crocodilo"],"Jonas 1.17","Deus mandou Jonas avisar Nínive, mas ele embarcou para o lado contrário. Durante a tempestade, foi jogado no mar e Deus mandou um grande peixe para engoli-lo e salvá-lo."],
+["O que engoliu Jonas quando ele fugiu de Deus?",["Um grande peixe","Um leão","Uma serpente","Um crocodilo"],"Jonas 1.17","Deus mandou Jonas avisar Nínive, mas ele embarcou para o lado contrário. Durante a tempestade, foi jogado no mar e Deus mandou um grande peixe para engoli-lo e salvá-lo."],
 ["Em que cidade Jesus nasceu?",["Belém","Nazaré","Jerusalém","Cafarnaum"],"Mateus 2.1; Lucas 2.4-7","José e Maria foram a Belém por causa de um recenseamento. Assim se cumpriu a profecia de que o Salvador nasceria ali, na cidade de Davi."],
 ["Quem foi jogado na cova dos leões e saiu sem nenhum arranhão?",["Daniel","José","Elias","Pedro"],"Daniel 6.10-22","Uma lei proibia orar a qualquer deus que não fosse o rei. Daniel continuou orando a Deus três vezes por dia, e Deus mandou um anjo fechar a boca dos leões."],
 ["Qual era o nome da mãe de Jesus?",["Maria","Marta","Isabel","Ana"],"Lucas 1.26-31","O anjo Gabriel visitou Maria em Nazaré e anunciou que ela seria a mãe do Filho de Deus, a quem daria o nome de Jesus."],
@@ -2509,7 +2582,7 @@ facil:[
 ["Quem a Bíblia chama de primeiro homem?",["Adão","Abel","Noé","Sete"],"1 Coríntios 15.45","Deus formou o primeiro homem do pó da terra e soprou nele o fôlego de vida. Paulo lembra que o primeiro homem foi Adão."],
 ["Quantos peixes o menino entregou para Jesus multiplicar?",["2","5","7","12"],"João 6.9-13","Um menino tinha cinco pães e dois peixinhos. Jesus agradeceu a Deus e alimentou cerca de cinco mil homens, e ainda sobraram doze cestos."],
 ["Qual discípulo traiu Jesus?",["Judas Iscariotes","Pedro","Tomé","Mateus"],"Mateus 26.14-16","Judas combinou entregar Jesus aos chefes dos sacerdotes em troca de trinta moedas de prata."],
-["Em que dia Jesus ressuscitou?",["No terceiro dia","No primeiro dia","No sétimo dia","No quadragésimo dia"],"Lucas 24.1-7","Jesus tinha avisado que seria morto e ressuscitaria no terceiro dia. As mulheres foram ao túmulo e os anjos disseram: ele não está aqui, ressuscitou!"],
+["Jesus ressuscitou no dia que ele mesmo tinha avisado. Que dia foi?",["No terceiro dia","No sétimo dia","No décimo dia","No quadragésimo dia"],"Lucas 24.1-7","Jesus tinha avisado que seria morto e ressuscitaria no terceiro dia. As mulheres foram ao túmulo e os anjos disseram: ele não está aqui, ressuscitou!"],
 ["Qual é o primeiro livro da Bíblia?",["Gênesis","Êxodo","Mateus","Salmos"],"Gênesis 1.1","Gênesis quer dizer começo. Ele conta o início de tudo: a criação, as primeiras famílias e as promessas de Deus a Abraão."],
 ["Qual é o último livro da Bíblia?",["Apocalipse","Judas","Malaquias","Atos"],"Apocalipse 22.20-21","Apocalipse mostra a vitória final de Jesus e a promessa de que ele vai voltar. A Bíblia termina com esperança."],
 ["Quem era o homem fortíssimo que nunca tinha cortado o cabelo?",["Sansão","Golias","Gideão","Davi"],"Juízes 16.17","Sansão foi dedicado a Deus desde antes de nascer, e o cabelo comprido era o sinal dessa promessa. A força vinha de Deus, não do cabelo."],
@@ -2522,14 +2595,59 @@ facil:[
 ["Quem foi vendido pelos irmãos e depois virou governador do Egito?",["José","Benjamim","Moisés","Daniel"],"Gênesis 37.28; 41.41","Os irmãos de José tinham inveja dele. Mesmo como escravo e preso, José foi fiel, e Deus o levou a governar o Egito e salvar muita gente da fome."],
 ["Que menino ouviu Deus chamar o seu nome durante a noite, no templo?",["Samuel","Davi","Josias","Isaque"],"1 Samuel 3.4-10","Samuel achou que era o sacerdote Eli chamando. Eli percebeu que era Deus e ensinou o menino a responder: fala, que o teu servo está ouvindo."],
 ["As muralhas de qual cidade caíram depois que o povo deu voltas e tocou trombetas?",["Jericó","Jerusalém","Babilônia","Nínive"],"Josué 6.15-20","Deus mandou o povo marchar em volta de Jericó durante sete dias. No sétimo, tocaram as trombetas, gritaram e as muralhas caíram."],
-["Quantos livros tem a Bíblia?",["66","39","27","73"],"Toda a Bíblia","São 39 livros no Antigo Testamento e 27 no Novo Testamento, somando 66 livros."],
+["Quantos livros da Bíblia viraram cartas no Biblikaboom?",["66","39","27","50"],"Toda a Bíblia","São 39 livros no Antigo Testamento e 27 no Novo Testamento, somando 66 livros. Cada um virou uma carta do jogo."],
 ["Qual rainha teve coragem de falar com o rei para salvar o seu povo?",["Ester","Rute","Jezabel","A rainha de Sabá"],"Ester 4.16; 7.3-6","Havia um plano para destruir os judeus. Ester jejuou, arriscou a vida indo ao rei sem ser chamada e pediu pela vida do seu povo."],
 ["Em que forma o Espírito Santo desceu sobre Jesus no batismo?",["Como uma pomba","Como fogo","Como vento","Como uma nuvem"],"Mateus 3.16-17","Quando Jesus saiu da água, o céu se abriu, o Espírito de Deus desceu como uma pomba e uma voz disse: este é o meu Filho querido."],
 ["Quem batizou Jesus no rio Jordão?",["João Batista","Pedro","João, o apóstolo","André"],"Mateus 3.13-15","João preparava o caminho para Jesus. Ele achava que não era digno, mas Jesus quis ser batizado para cumprir tudo o que Deus queria."],
-["Segundo Jesus, qual é o maior mandamento?",["Amar a Deus de todo o coração","Não roubar","Guardar o sábado","Dar o dízimo"],"Mateus 22.36-38","Jesus disse que o primeiro e maior mandamento é amar a Deus com todo o coração, alma e mente. O segundo é amar o próximo como a si mesmo."]
-],
-medio:[
-["Qual livro da Bíblia tem mais capítulos?",["Salmos","Gênesis","Isaías","Jeremias"],"Salmos 150","Salmos reúne 150 cânticos e orações, escritos por vários autores ao longo de séculos, como Davi, Asafe e os filhos de Corá."],
+["Segundo Jesus, qual é o maior mandamento?",["Amar a Deus de todo o coração","Não roubar","Guardar o sábado","Dar o dízimo"],"Mateus 22.36-38","Jesus disse que o primeiro e maior mandamento é amar a Deus com todo o coração, alma e mente. O segundo é amar o próximo como a si mesmo."],
+["Quem foi a primeira mulher?",["Eva","Sara","Maria","Rute"],"Gênesis 3.20","Adão deu à sua mulher o nome de Eva, porque ela seria a mãe de todos os seres humanos."],
+["O que Deus criou no primeiro dia?",["A luz","Os animais","O ser humano","As estrelas"],"Gênesis 1.3-5","No começo tudo era escuridão. Deus disse que houvesse luz, e a luz apareceu. Foi o primeiro dia."],
+["Em que dia Deus descansou depois de criar tudo?",["No sétimo dia","No primeiro dia","No terceiro dia","No décimo dia"],"Gênesis 2.2-3","Deus terminou a criação em seis dias e descansou no sétimo. Por isso ele abençoou esse dia."],
+["Que animal enganou Eva no jardim do Éden?",["A cobra","O leão","O macaco","O jumento"],"Gênesis 3.1-6","A cobra disse para Eva que ela não morreria se comesse do fruto proibido. Eva acreditou, comeu e deu também para Adão."],
+["Como se chamava o jardim onde Deus colocou Adão e Eva?",["Éden","Getsêmani","Sião","Canaã"],"Gênesis 2.8","Deus plantou um jardim no Éden, cheio de árvores bonitas e boas, e colocou ali o homem que tinha formado."],
+["Quem foi o primeiro filho de Adão e Eva?",["Caim","Abel","Sete","Enoque"],"Gênesis 4.1-2","Caim nasceu primeiro e trabalhava na terra. Depois nasceu Abel, que cuidava de ovelhas."],
+["Durante quantos dias e noites choveu no dilúvio?",["40","7","100","3"],"Gênesis 7.12","A chuva caiu sem parar durante quarenta dias e quarenta noites, enquanto Noé e a família estavam seguros na barca."],
+["Que ave voltou para a barca de Noé com uma folha de oliveira no bico?",["Uma pomba","Um corvo","Uma águia","Um pardal"],"Gênesis 8.10-11","Noé soltou a pomba e ela voltou com uma folha nova de oliveira. Assim ele soube que a água estava baixando."],
+["Quem foi o pai de Isaque?",["Abraão","Jacó","Noé","Moisés"],"Gênesis 21.1-3","Deus prometeu um filho a Abraão e Sara. Quando Isaque nasceu, a promessa se cumpriu, mesmo eles sendo bem idosos."],
+["Quem eram os irmãos gêmeos, filhos de Isaque e Rebeca?",["Esaú e Jacó","Caim e Abel","Pedro e André","Moisés e Arão"],"Gênesis 25.24-26","Esaú nasceu primeiro e Jacó nasceu logo depois, segurando o calcanhar do irmão."],
+["Qual filho de Jacó ganhou do pai uma túnica especial, e isso deixou os irmãos com inveja?",["José","Benjamim","Rúben","Judá"],"Gênesis 37.3-4","Jacó amava José mais do que os outros filhos e deu a ele uma túnica especial. Os irmãos ficaram com tanta inveja que nem conseguiam falar com ele de modo amigo."],
+["Quem era o irmão de Moisés que falava ao povo por ele?",["Arão","Josué","Calebe","Levi"],"Êxodo 4.14-16","Moisés achava que não sabia falar bem. Deus disse que Arão, seu irmão, falaria ao povo no lugar dele."],
+["Como Deus falou com Moisés pela primeira vez no deserto?",["Do meio de um espinheiro em chamas que não se queimava","Por meio de um sonho","Por uma voz no trovão","Por um anjo dentro do palácio"],"Êxodo 3.1-4","Moisés cuidava das ovelhas quando viu um espinheiro pegando fogo sem se queimar. Quando chegou perto, Deus o chamou pelo nome."],
+["Qual era o alimento que caía do céu para o povo no deserto?",["Maná","Pão de trigo","Peixe","Frutas"],"Êxodo 16.14-15, 31","Todas as manhãs Deus mandava o maná, uma comida branca com gosto de bolo de mel. Assim o povo nunca passou fome no deserto."],
+["Que instrumento Davi tocava para acalmar o rei Saul?",["Harpa","Trombeta","Tambor","Flauta"],"1 Samuel 16.23","Quando Saul ficava perturbado, Davi tocava harpa, e o rei se acalmava e se sentia melhor."],
+["Quem construiu o Templo de Jerusalém?",["Salomão","Davi","Moisés","Saul"],"1 Reis 6.1, 14","Davi quis construir o Templo, mas Deus escolheu seu filho Salomão para fazer essa obra."],
+["Que aves levavam pão e carne para o profeta Elias no deserto?",["Corvos","Pombas","Águias","Pardais"],"1 Reis 17.2-6","Durante a seca, Deus mandou Elias ficar perto de um riacho e ordenou que os corvos o alimentassem de manhã e de tarde."],
+["Quem foram jogados na fornalha de fogo e saíram sem nenhuma queimadura?",["Sadraque, Mesaque e Abede-Nego","Pedro, Tiago e João","Abraão, Isaque e Jacó","Moisés, Arão e Miriã"],"Daniel 3.19-27","Os três amigos de Daniel não quiseram adorar a estátua do rei. Foram jogados no fogo, mas Deus os protegeu e nem cheiro de fumaça ficou neles."],
+["Para que cidade Deus mandou Jonas levar a sua mensagem?",["Nínive","Jerusalém","Babilônia","Roma"],"Jonas 1.1-2","Deus mandou Jonas avisar Nínive que a maldade dela tinha chegado até ele. No começo Jonas fugiu, mas depois obedeceu."],
+["Quem era a mãe de Samuel, que orou muito pedindo um filho?",["Ana","Sara","Raquel","Isabel"],"1 Samuel 1.10-20","Ana chorou e orou no templo pedindo um filho. Deus respondeu, e ela deu ao menino o nome de Samuel."],
+["Quem era a mãe de João Batista?",["Isabel","Maria","Ana","Marta"],"Lucas 1.57-60","Isabel já era idosa e não tinha filhos. Deus fez um milagre e ela teve João, que preparou o caminho para Jesus."],
+["Onde Maria colocou o menino Jesus logo que ele nasceu?",["Numa manjedoura","Num berço de ouro","Num barco","Num cesto no rio"],"Lucas 2.7","Não havia lugar para eles na pensão. Maria enrolou o bebê em panos e o deitou numa manjedoura, onde os animais comiam."],
+["Quem recebeu de um anjo, no campo, a notícia de que Jesus tinha nascido?",["Os pastores","Os pescadores","Os soldados","Os reis"],"Lucas 2.8-11","Os pastores cuidavam das ovelhas à noite quando um anjo apareceu e anunciou que o Salvador tinha nascido em Belém."],
+["Quem seguiu uma estrela para visitar o menino Jesus?",["Visitantes do Oriente que estudavam as estrelas","Os pastores de Belém","Soldados romanos","Os sacerdotes do Templo"],"Mateus 2.1-2, 9-11","Esses visitantes viram uma estrela diferente e vieram de longe para adorar o menino. Eles trouxeram ouro, incenso e mirra."],
+["Em que cidade Jesus cresceu?",["Nazaré","Belém","Jerusalém","Jericó"],"Lucas 2.39-40, 51","Jesus nasceu em Belém, mas cresceu em Nazaré, na Galileia, junto com Maria e José."],
+["Quantos anos Jesus tinha quando ficou no Templo conversando com os mestres?",["12","5","30","18"],"Lucas 2.42-47","A família foi a Jerusalém para a Páscoa. Na volta, Jesus ficou no Templo, ouvindo os mestres e fazendo perguntas. Todos se admiravam da inteligência dele."],
+["Quem era José, o marido de Maria?",["Um carpinteiro","Um pescador","Um sacerdote","Um soldado"],"Mateus 13.55","Quando Jesus ensinava em Nazaré, o povo perguntava: este não é o filho do carpinteiro? José trabalhava com madeira."],
+["Qual era a profissão de Pedro antes de seguir Jesus?",["Pescador","Carpinteiro","Médico","Soldado"],"Mateus 4.18-20","Pedro e o irmão André estavam jogando a rede no mar quando Jesus os chamou para serem pescadores de gente."],
+["O que Jesus acalmou quando estava no barco com os discípulos?",["Uma tempestade","Um incêndio","Um terremoto","Uma briga"],"Marcos 4.37-39","Veio um vento muito forte e as ondas entravam no barco. Jesus se levantou, falou com o vento e o mar, e tudo ficou calmo."],
+["Qual amigo de Jesus, irmão de Marta e Maria, foi ressuscitado por ele?",["Lázaro","Zaqueu","Nicodemos","Bartimeu"],"João 11.1, 43-44","Lázaro morreu e já estava no túmulo. Jesus chamou bem alto: Lázaro, saia! E ele saiu vivo."],
+["Em que animal Jesus entrou montado em Jerusalém?",["Num jumentinho","Num cavalo","Num camelo","Num boi"],"Marcos 11.7-9","O povo estendia capas e ramos pelo caminho e gritava louvores. Jesus entrou humilde, montado num jumentinho."],
+["O que Jesus fez com os pés dos discípulos na última ceia?",["Lavou","Ungiu com perfume","Beijou","Calçou com sandálias novas"],"João 13.4-5, 14-15","Jesus lavou os pés dos discípulos para ensinar que quem ama serve os outros, mesmo nas tarefas mais simples."],
+["Quantos pães o menino tinha no dia em que Jesus alimentou a multidão?",["5","2","7","12"],"João 6.9-11","Um menino tinha cinco pães e dois peixinhos. Jesus agradeceu a Deus e alimentou cerca de cinco mil homens."],
+["Na história contada por Jesus, quem ajudou o homem ferido na estrada?",["Um samaritano","Um sacerdote","Um levita","Um soldado"],"Lucas 10.30-37","Um sacerdote e um levita passaram longe, mas um samaritano parou, cuidou dos ferimentos e pagou a hospedagem. Jesus ensinou: faça o mesmo."],
+["Na história da ovelha perdida, quantas ovelhas o pastor deixou para procurar a que sumiu?",["99","10","50","1.000"],"Lucas 15.4-7","O pastor tinha cem ovelhas. Deixou as noventa e nove e foi atrás da que se perdeu até encontrar. Assim é a alegria do céu por quem volta para Deus."],
+["Na história do filho que saiu de casa, o que ele pediu ao pai antes de ir embora?",["A parte da herança","Uma casa nova","Um cavalo","Um barco"],"Lucas 15.11-24","O filho mais novo pediu a herança, gastou tudo e passou fome. Quando voltou arrependido, o pai correu, abraçou e fez uma festa."],
+["Qual discípulo Jesus chamou de pedra?",["Pedro","João","Tiago","André"],"João 1.42; Mateus 16.18","O nome Pedro quer dizer pedra. Jesus deu esse nome a Simão quando o conheceu."],
+["Qual irmã ficou sentada aos pés de Jesus, ouvindo, enquanto a outra trabalhava?",["Maria","Marta","Isabel","Ana"],"Lucas 10.38-42","Marta estava ocupada com o serviço da casa. Maria parou tudo para ouvir Jesus, e ele disse que ela tinha escolhido a melhor parte."],
+["Qual livro vem logo depois de Gênesis?",["Êxodo","Levítico","Números","Mateus"],"Êxodo 1.1","Êxodo continua a história de Gênesis: o povo de Israel no Egito e a saída para a liberdade com Moisés."],
+["Qual é o primeiro livro do Novo Testamento?",["Mateus","Marcos","Atos","João"],"Mateus 1.1","O Novo Testamento começa com Mateus, que abre contando a família de Jesus desde Abraão."],
+["Quantos são os Evangelhos que contam a vida de Jesus?",["4","2","12","7"],"Mateus, Marcos, Lucas e João","Mateus, Marcos, Lucas e João contam a vida, os ensinos, a morte e a ressurreição de Jesus."],
+["Quem era o gigante filisteu que desafiava o exército de Israel?",["Golias","Sansão","Saul","Absalão"],"1 Samuel 17.4, 10","Golias tinha quase três metros e desafiava Israel todos os dias. Ninguém tinha coragem de enfrentar, até Davi aparecer."],
+["Quem Deus escolheu para tirar o povo de Israel do Egito?",["Moisés","Abraão","Davi","Noé"],"Êxodo 3.10","Deus ouviu o clamor do povo escravizado e chamou Moisés para ir ao faraó e tirar os israelitas do Egito."],
+["Que rio o povo atravessou a pé quando entrou na Terra Prometida?",["Jordão","Nilo","Eufrates","Tigre"],"Josué 3.14-17","Quando os sacerdotes que carregavam a arca pisaram no rio Jordão, as águas pararam e o povo atravessou em terra seca."],
+["O que aconteceu com o cego Bartimeu quando chamou Jesus?",["Foi curado e passou a enxergar","Ganhou dinheiro","Foi mandado embora","Ficou surdo"],"Marcos 10.46-52","Bartimeu gritava por Jesus e o povo mandava ele ficar quieto. Jesus o chamou, e por causa da fé ele voltou a ver."],
+["O que Jesus deu aos discípulos na última ceia, dizendo para fazerem isso em memória dele?",["Pão e vinho","Peixe e mel","Água e sal","Frutas e leite"],"Lucas 22.19-20","Jesus partiu o pão e deu o cálice aos discípulos. Ele pediu que fizessem isso para lembrar dele."],
+["Quem ajudou a mãe de Moisés escondendo o bebê e vigiando o cesto no rio?",["A irmã dele","O pai dele","O faraó","Um soldado"],"Êxodo 2.4-8","A irmã de Moisés ficou de longe olhando. Quando a filha do faraó achou o bebê, ela se ofereceu para chamar uma mulher que o amamentasse, e chamou a própria mãe."],
+["Para onde Jesus foi quarenta dias depois de ressuscitar, diante dos discípulos?",["Subiu ao céu","Voltou para Nazaré","Foi para o Egito","Foi morar no Templo"],"Atos 1.3, 9","Jesus apareceu aos discípulos durante quarenta dias. Depois subiu ao céu, e uma nuvem o cobriu."]],"medio":[["Qual livro da Bíblia tem mais capítulos?",["Salmos","Gênesis","Isaías","Jeremias"],"Salmos 150","Salmos reúne 150 cânticos e orações, escritos por vários autores ao longo de séculos, como Davi, Asafe e os filhos de Corá."],
 ["Quantos anos o povo de Israel andou pelo deserto?",["40","7","12","70"],"Números 14.33-34","Os espiões voltaram com medo e o povo não confiou em Deus. Por isso, aquela geração ficou quarenta anos no deserto, um ano para cada dia de espionagem."],
 ["Quem foi o primeiro rei de Israel?",["Saul","Davi","Salomão","Samuel"],"1 Samuel 10.1, 24","O povo pediu um rei para ser como as outras nações. Samuel ungiu Saul, um jovem alto da tribo de Benjamim."],
 ["Qual profeta foi levado ao céu num redemoinho, com um carro de fogo?",["Elias","Eliseu","Isaías","Enoque"],"2 Reis 2.11","Elias e Eliseu caminhavam juntos quando apareceu um carro de fogo puxado por cavalos de fogo, e Elias subiu ao céu num redemoinho."],
@@ -2555,13 +2673,57 @@ medio:[
 ["Quem foi o primeiro cristão morto por causa da fé em Jesus?",["Estêvão","Tiago","Pedro","Paulo"],"Atos 7.55-60","Estêvão foi apedrejado depois de anunciar Jesus. Mesmo assim, orou pedindo que Deus perdoasse quem o matava."],
 ["Quantos filhos homens Jacó teve?",["12","10","7","11"],"Gênesis 35.22-26","Os doze filhos de Jacó deram origem às doze tribos de Israel. Um deles era José, o do sonho."],
 ["Quem explicou o sonho do rei Nabucodonosor sobre a grande estátua?",["Daniel","José","Ezequiel","Jeremias"],"Daniel 2.19, 31-45","Nenhum sábio conseguia contar o sonho do rei. Daniel orou, Deus revelou o segredo, e ele explicou que o Reino de Deus duraria para sempre."],
-["Quantas vezes Jesus disse que devemos perdoar?",["Setenta vezes sete","Sete vezes","Três vezes","Doze vezes"],"Mateus 18.21-22","Pedro achou que perdoar sete vezes já era muito. Jesus respondeu setenta vezes sete, ou seja, perdoar sempre."],
-["O que Jesus fez ao ver Maria e os amigos chorando por Lázaro?",["Chorou","Saiu de perto","Repreendeu todos","Ficou calado no barco"],"João 11.33-35","Mesmo sabendo que ia ressuscitar Lázaro, Jesus se comoveu com a dor dos amigos e chorou. Ele sente a nossa dor."],
+["Quando Pedro perguntou se bastava perdoar sete vezes, o que Jesus ensinou?",["Que devemos perdoar sempre","Que sete vezes é o limite","Que só se perdoa os amigos","Que três vezes já basta"],"Mateus 18.21-22","Pedro achou que perdoar sete vezes já era muito. Jesus respondeu com um número bem maior para mostrar que o perdão não tem limite."],
+["O que Jesus fez ao ver Maria e os amigos chorando por Lázaro?",["Chorou","Foi embora sem falar nada","Repreendeu todos","Mandou todos para casa"],"João 11.33-35","Mesmo sabendo que ia ressuscitar Lázaro, Jesus se comoveu com a dor dos amigos e chorou. Ele sente a nossa dor."],
 ["Que árvore Jesus amaldiçoou porque não tinha frutos?",["Figueira","Oliveira","Videira","Palmeira"],"Marcos 11.12-14, 20-21","A figueira tinha folhas, mas nenhum fruto. Jesus usou aquilo para ensinar sobre fé e sobre não ter só aparência."],
-["Que anjo anunciou a Maria que ela seria mãe de Jesus?",["Gabriel","Miguel","Rafael","Querubim"],"Lucas 1.26-33","Deus enviou o anjo Gabriel a Nazaré. Ele disse a Maria que o filho dela seria grande e chamado Filho do Deus Altíssimo."]
-],
-dificil:[
-["Quem é a pessoa que mais viveu segundo a Bíblia?",["Matusalém","Noé","Adão","Abraão"],"Gênesis 5.27","Matusalém, avô de Noé, viveu 969 anos, a maior idade registrada na Bíblia."],
+["Que anjo anunciou a Maria que ela seria mãe de Jesus?",["Gabriel","Miguel","Rafael","Querubim"],"Lucas 1.26-33","Deus enviou o anjo Gabriel a Nazaré. Ele disse a Maria que o filho dela seria grande e chamado Filho do Deus Altíssimo."],
+["Em que montes a barca de Noé parou depois do dilúvio?",["Ararate","Sinai","Carmelo","Hermom"],"Gênesis 8.4","Depois de muitos dias, a água foi baixando e a barca parou sobre os montes Ararate."],
+["Qual era o nome de Abraão antes de Deus mudá-lo?",["Abrão","Abel","Arão","Absalão"],"Gênesis 17.5","Deus mudou o nome de Abrão para Abraão, que lembra pai de muitas nações, porque ele teria uma descendência enorme."],
+["Que nome Deus deu a Jacó depois que ele lutou a noite toda?",["Israel","Isaque","Judá","Efraim"],"Gênesis 32.24-28","Jacó lutou até o amanhecer e não desistiu de pedir a bênção. Então recebeu o nome Israel, e as doze tribos vieram dele."],
+["Qual era o filho mais novo de Jacó?",["Benjamim","José","Rúben","Judá"],"Gênesis 35.16-18","Raquel morreu quando deu à luz o último filho de Jacó, que recebeu o nome de Benjamim."],
+["Quantas pragas Deus mandou sobre o Egito?",["10","7","12","3"],"Êxodo 7 a 12","O faraó endureceu o coração e não deixava o povo sair. Foram dez pragas até ele finalmente libertar os israelitas."],
+["Qual foi a última praga do Egito?",["A morte dos filhos mais velhos","Os gafanhotos","A escuridão","As rãs"],"Êxodo 12.29-31","Na décima praga morreu o filho mais velho de cada família egípcia. As casas marcadas com o sangue do cordeiro foram protegidas. Foi a primeira Páscoa."],
+["Qual irmã de Moisés cantou e dançou com um pandeiro depois da travessia do mar?",["Miriã","Débora","Ana","Raabe"],"Êxodo 15.20-21","Depois que o povo atravessou o mar, Miriã pegou um pandeiro e as mulheres dançaram e cantaram louvores a Deus."],
+["Quem fez o bezerro de ouro enquanto Moisés estava no monte?",["Arão","Josué","Calebe","Jetro"],"Êxodo 32.1-4","O povo se cansou de esperar Moisés e pediu um deus. Arão juntou o ouro e fez um bezerro, e o povo pecou adorando a estátua."],
+["Quais foram os dois espiões que confiaram que Deus daria a terra ao povo?",["Josué e Calebe","Moisés e Arão","Pedro e João","Davi e Jônatas"],"Números 14.6-9","Dez espiões voltaram com medo. Josué e Calebe disseram: o Senhor está conosco, não tenham medo!"],
+["Que animal falou com o profeta Balaão?",["Uma jumenta","Uma cobra","Um corvo","Um leão"],"Números 22.27-31","A jumenta viu o anjo no caminho e se deitou. Balaão bateu nela, e Deus fez a jumenta falar. Depois Balaão também viu o anjo."],
+["Que mulher enganou Sansão para descobrir o segredo da força dele?",["Dalila","Jezabel","Raabe","Mical"],"Juízes 16.4-19","Os chefes filisteus pagaram Dalila para descobrir o segredo. Ela insistiu tanto que Sansão contou, e então foi capturado."],
+["Com quem Rute se casou em Belém?",["Boaz","Obede","Elimeleque","Jessé"],"Rute 4.13","Boaz foi bondoso com Rute e com Noemi. Ele se casou com Rute, e eles foram bisavós do rei Davi."],
+["Quem era o grande amigo de Davi, filho do rei Saul?",["Jônatas","Absalão","Abner","Joabe"],"1 Samuel 18.1-4","Jônatas amava Davi como a si mesmo. Ele deu a Davi a sua capa e as suas armas como sinal de amizade."],
+["Qual filho de Davi se revoltou contra o próprio pai para tomar o reino?",["Absalão","Salomão","Natã","Jônatas"],"2 Samuel 15.10-14","Absalão conquistou o povo e se declarou rei. Davi teve de fugir de Jerusalém."],
+["Que rainha visitou Salomão para testar a sabedoria dele com perguntas difíceis?",["A rainha de Sabá","Ester","Jezabel","Vasti"],"1 Reis 10.1-7","A rainha de Sabá ouviu falar da fama de Salomão e veio com perguntas difíceis. Ele respondeu todas, e ela ficou impressionada."],
+["Em que monte Elias desafiou os profetas de Baal e Deus mandou fogo do céu?",["Carmelo","Sinai","Sião","Ararate"],"1 Reis 18.19-39","Os profetas de Baal gritaram o dia todo e nada aconteceu. Elias orou uma vez, e o fogo de Deus queimou o sacrifício. O povo disse: o Senhor é Deus!"],
+["Quem pediu a Elias uma porção dobrada do seu espírito?",["Eliseu","Geazi","Jonas","Obadias"],"2 Reis 2.9-15","Eliseu acompanhou Elias até o fim. Depois que Elias foi levado ao céu, Eliseu pegou a capa dele e continuou o trabalho de profeta."],
+["Que rainha perseguiu o profeta Elias e quis matá-lo?",["Jezabel","Atalia","Vasti","Mical"],"1 Reis 19.1-3","Depois da vitória no monte Carmelo, Jezabel jurou matar Elias. Ele fugiu para o deserto, e Deus cuidou dele."],
+["Qual rei da Babilônia levou o povo de Judá para o cativeiro?",["Nabucodonosor","Ciro","Dario","Faraó"],"2 Reis 24.10-16","Nabucodonosor cercou Jerusalém e levou o rei, os chefes e muitos do povo para a Babilônia."],
+["Quem criou Ester como filha depois que ela ficou órfã?",["Mordecai","Hamã","Neemias","Esdras"],"Ester 2.7","Ester perdeu o pai e a mãe, e seu primo Mordecai a criou como se fosse sua filha."],
+["Quem fez um plano para matar todos os judeus no tempo da rainha Ester?",["Hamã","Mordecai","Golias","Nabucodonosor"],"Ester 3.5-6","Hamã ficou com raiva porque Mordecai não se ajoelhava diante dele. Então planejou destruir todos os judeus do reino."],
+["Que salmo começa dizendo que o Senhor é o meu pastor?",["Salmo 23","Salmo 1","Salmo 100","Salmo 119"],"Salmos 23.1","No Salmo 23, Davi compara Deus a um pastor que cuida, guia e protege as suas ovelhas."],
+["Qual profeta foi jogado num poço cheio de lama?",["Jeremias","Daniel","Elias","Isaías"],"Jeremias 38.6-13","Os chefes não gostaram da mensagem de Jeremias e o jogaram num poço. Um servo do rei, Ebede-Meleque, pediu e conseguiu tirá-lo de lá."],
+["Qual livro conta a história de um homem que perdeu tudo e continuou fiel a Deus?",["Jó","Rute","Ester","Jonas"],"Jó 1.20-22","Jó perdeu bens, filhos e saúde, mas não culpou Deus. No fim, Deus restaurou a sua vida em dobro."],
+["Quem escreveu a maior parte dos Salmos?",["Davi","Salomão","Moisés","Asafe"],"Salmos 3, 23, 51 e muitos outros","Davi era pastor, músico e rei. Muitos dos salmos têm o nome dele no título."],
+["Qual discípulo era irmão de Pedro?",["André","João","Tiago","Filipe"],"João 1.40-42","André conheceu Jesus primeiro e foi correndo contar ao irmão: encontramos o Messias! E levou Pedro até Jesus."],
+["Que irmãos Jesus chamou de filhos do trovão?",["Tiago e João","Pedro e André","Marta e Maria","Caim e Abel"],"Marcos 3.17","Tiago e João, filhos de Zebedeu, receberam esse apelido de Jesus, talvez pelo jeito forte deles."],
+["Quem foi conversar com Jesus de noite e ouviu que precisava nascer de novo?",["Nicodemos","Zaqueu","Pilatos","José de Arimateia"],"João 3.1-3","Nicodemos era um líder dos judeus e foi falar com Jesus à noite. Jesus ensinou que é preciso nascer de novo para ver o Reino de Deus."],
+["Em que lugar Jesus orou na noite em que foi preso?",["Getsêmani","Éden","Betânia","Templo"],"Mateus 26.36-39","Jesus foi com os discípulos a um lugar chamado Getsêmani e orou com muita angústia, entregando tudo nas mãos do Pai."],
+["Quem lavou as mãos diante do povo dizendo que não era responsável pela morte de Jesus?",["Pilatos","Herodes","Caifás","Judas"],"Mateus 27.24","Pilatos viu que o povo estava cada vez mais agitado. Lavou as mãos na frente de todos, mas entregou Jesus para ser crucificado."],
+["Quem os soldados obrigaram a carregar a cruz de Jesus?",["Simão de Cirene","Pedro","José de Arimateia","Barrabás"],"Lucas 23.26","No caminho, os soldados pegaram Simão, um homem de Cirene que vinha do campo, e o obrigaram a levar a cruz atrás de Jesus."],
+["Que preso o povo pediu para ser solto no lugar de Jesus?",["Barrabás","Pedro","Paulo","Lázaro"],"Mateus 27.15-21","Na festa, o governador costumava soltar um preso. O povo escolheu Barrabás, que era um criminoso conhecido."],
+["Segundo Marcos, a quem Jesus apareceu primeiro depois de ressuscitar?",["Maria Madalena","Pedro","Marta","Nicodemos"],"Marcos 16.9","Jesus ressuscitou no domingo bem cedo e apareceu primeiro a Maria Madalena, que foi contar aos outros."],
+["Quantas moedas de prata Judas recebeu para entregar Jesus?",["30","10","100","7"],"Mateus 26.14-15","Judas foi aos chefes dos sacerdotes e combinou entregar Jesus. Eles pagaram trinta moedas de prata."],
+["Durante quantos dias Jesus apareceu aos discípulos antes de subir ao céu?",["40","3","7","50"],"Atos 1.3","Depois de ressuscitar, Jesus apareceu muitas vezes durante quarenta dias, falando sobre o Reino de Deus."],
+["Quem explicou o livro de Isaías a um oficial da Etiópia e depois o batizou?",["Filipe","Pedro","Paulo","Barnabé"],"Atos 8.26-38","O oficial lia Isaías na carruagem e não entendia. Filipe explicou que a profecia falava de Jesus, e o homem pediu para ser batizado ali mesmo."],
+["Que mulher de Jope, que costurava roupas para os pobres, Pedro ressuscitou?",["Tabita","Lídia","Priscila","Marta"],"Atos 9.36-41","Tabita, também chamada Dorcas, fazia muitas boas obras. Quando ela morreu, Pedro orou e disse: Tabita, levante-se! E ela voltou a viver."],
+["Que mulher, vendedora de tecido de púrpura, abriu sua casa para Paulo em Filipos?",["Lídia","Tabita","Priscila","Febe"],"Atos 16.14-15","Lídia ouviu Paulo à beira do rio, creu em Jesus e foi batizada com a família. Depois insistiu para que os missionários ficassem na casa dela."],
+["Em que cidade Paulo e Silas cantavam hinos na prisão quando houve um terremoto?",["Filipos","Roma","Atenas","Corinto"],"Atos 16.12, 23-26","Mesmo presos e machucados, Paulo e Silas oravam e cantavam à meia-noite. Um terremoto abriu as portas, e o carcereiro creu em Jesus."],
+["Que jovem dormiu e caiu da janela enquanto Paulo pregava até tarde da noite?",["Êutico","Timóteo","Tito","Marcos"],"Atos 20.9-12","Êutico caiu do terceiro andar. Paulo desceu, abraçou o rapaz e disse: não se assustem, ele está vivo!"],
+["Em que ilha Paulo ficou depois de um naufrágio e foi picado por uma cobra sem sofrer nada?",["Malta","Patmos","Chipre","Creta"],"Atos 28.1-6","Uma cobra mordeu a mão de Paulo, mas ele sacudiu a cobra no fogo e nada aconteceu. O povo da ilha ficou impressionado."],
+["Que casal fazia tendas e trabalhou junto com Paulo?",["Áquila e Priscila","Ananias e Safira","Zacarias e Isabel","Boaz e Rute"],"Atos 18.2-3","Paulo também sabia fazer tendas. Ele morou e trabalhou com Áquila e Priscila em Corinto, e os três anunciavam Jesus."],
+["Para qual jovem ajudante Paulo escreveu duas cartas?",["Timóteo","Tito","Filemom","Silas"],"1 Timóteo 1.2; 2 Timóteo 1.2","Paulo chamava Timóteo de verdadeiro filho na fé e escreveu duas cartas para ensinar e animar o jovem líder."],
+["Quem foi o primeiro rei a reinar sobre todo Israel depois de Saul?",["Davi","Salomão","Roboão","Jônatas"],"2 Samuel 5.3-4","Depois da morte de Saul, os líderes das tribos ungiram Davi como rei de todo Israel. Ele tinha trinta anos."],
+["Qual era o nome da torre que os homens tentaram construir até o céu?",["Babel","Sião","Jericó","Betel"],"Gênesis 11.4-9","Os homens quiseram fazer fama para si mesmos. Deus confundiu as línguas deles, e a cidade ficou conhecida como Babel."],
+["Quem foi vendido como escravo e depois explicou os sonhos do faraó?",["José","Daniel","Moisés","Samuel"],"Gênesis 41.14-16, 25","José disse ao faraó que quem explicava sonhos era Deus. Ele anunciou sete anos de fartura e sete de fome."],
+["Quem era o rei de Israel quando Elias anunciou que não ia chover?",["Acabe","Davi","Saul","Josias"],"1 Reis 17.1; 18.1-2","Acabe e Jezabel levaram o povo a adorar Baal. Elias anunciou ao rei Acabe que não choveria até Deus mandar."]],"dificil":[["Quem é a pessoa que mais viveu segundo a Bíblia?",["Matusalém","Noé","Adão","Abraão"],"Gênesis 5.27","Matusalém, avô de Noé, viveu 969 anos, a maior idade registrada na Bíblia."],
 ["Qual livro do Antigo Testamento tem um capítulo só?",["Obadias","Ageu","Jonas","Naum"],"Obadias 1","Obadias é o menor livro do Antigo Testamento. Ele anuncia o julgamento contra Edom, que se alegrou com o sofrimento de Judá."],
 ["Quantos livros tem o Novo Testamento?",["27","39","24","21"],"Mateus a Apocalipse","São 4 Evangelhos, Atos, 21 cartas e Apocalipse, somando 27 livros."],
 ["Qual mulher foi profetisa e juíza de Israel?",["Débora","Miriã","Hulda","Ana"],"Juízes 4.4-5","Débora julgava o povo debaixo de uma palmeira. Ela chamou Baraque e foi com ele à batalha que libertou Israel."],
@@ -2574,15 +2736,15 @@ dificil:[
 ["Qual era a profissão de Lucas, autor do Evangelho e de Atos?",["Médico","Pescador","Cobrador de impostos","Fazedor de tendas"],"Colossenses 4.14","Paulo chama Lucas de querido médico. Ele investigou tudo com cuidado antes de escrever a história de Jesus."],
 ["Qual profeta confrontou o rei Davi depois do pecado com Bate-Seba?",["Natã","Gade","Samuel","Elias"],"2 Samuel 12.1-13","Natã contou a história de um rico que tomou a única ovelha de um pobre. Davi ficou indignado e Natã disse: esse homem é você. Davi se arrependeu."],
 ["Quantos anos Jeremias disse que o povo ficaria no cativeiro da Babilônia?",["70","40","7","400"],"Jeremias 25.11; 29.10","Deus avisou que o cativeiro duraria setenta anos, e prometeu trazer o povo de volta depois disso."],
-["Que rei da Pérsia deixou os judeus voltarem para reconstruir o Templo?",["Ciro","Xerxes","Artaxerxes","Dario"],"Esdras 1.1-3","Deus tocou o coração de Ciro, que anunciou em todo o reino que os judeus podiam voltar a Jerusalém e reconstruir o Templo."],
+["Que rei da Pérsia fez o primeiro anúncio deixando os judeus voltarem para reconstruir o Templo?",["Ciro","Nabucodonosor","Belsazar","Faraó"],"Esdras 1.1-3","Deus tocou o coração de Ciro, que anunciou em todo o reino que os judeus podiam voltar a Jerusalém e reconstruir o Templo. Nabucodonosor e Belsazar eram reis da Babilônia."],
 ["Em quantos dias os muros de Jerusalém foram reconstruídos no tempo de Neemias?",["52","40","7","100"],"Neemias 6.15-16","Mesmo com ameaças dos inimigos, o povo trabalhou unido e terminou os muros em 52 dias. Até os inimigos viram que Deus tinha ajudado."],
 ["Que mulher escondeu os espiões israelitas em Jericó?",["Raabe","Rute","Débora","Jael"],"Josué 2.1-6; 6.25","Raabe escondeu os espiões no terraço porque creu no Deus de Israel. Ela e sua família foram salvas quando Jericó caiu."],
 ["Quem eram os pais do profeta Samuel?",["Elcana e Ana","Abraão e Sara","Zacarias e Isabel","Jacó e Raquel"],"1 Samuel 1.1-2, 19-20","Ana não podia ter filhos e orou chorando no templo. Deus respondeu, e ela dedicou o menino Samuel ao Senhor."],
 ["Qual apóstolo foi o primeiro dos doze a ser morto por causa da fé?",["Tiago, irmão de João","Pedro","André","Bartolomeu"],"Atos 12.1-2","O rei Herodes perseguiu a igreja e mandou matar Tiago, irmão de João, com a espada."],
-["Para que cidade Jonas tentou fugir em vez de ir a Nínive?",["Társis","Jope","Tiro","Babilônia"],"Jonas 1.3","Jonas desceu até Jope e pegou um navio para Társis, que ficava no lado oposto de Nínive, tentando fugir da presença de Deus."],
+["Para que cidade Jonas tentou fugir em vez de ir a Nínive?",["Társis","Damasco","Tiro","Babilônia"],"Jonas 1.3","Jonas desceu até o porto de Jope e pegou um navio para Társis, que ficava no lado oposto de Nínive, tentando fugir da presença de Deus."],
 ["Qual é o capítulo mais longo da Bíblia?",["Salmo 119","Salmo 23","Isaías 53","Gênesis 1"],"Salmo 119","O Salmo 119 tem 176 versículos, todos falando do valor da Palavra de Deus. Ele é dividido em 22 partes, uma para cada letra do alfabeto hebraico."],
 ["De qual tribo vinham os sacerdotes e os ajudantes do Templo?",["Levi","Judá","Benjamim","Efraim"],"Deuteronômio 10.8-9","Deus separou a tribo de Levi para cuidar da arca e servir no culto. Por isso, os levitas não receberam terras como as outras tribos."],
-["Quem era o Grande Sacerdote quando Jesus foi julgado?",["Caifás","Anás","Eli","Zadoque"],"Mateus 26.57-66","Jesus foi levado à casa de Caifás, onde os líderes procuravam um motivo para condená-lo."],
+["Quem era o Grande Sacerdote naquele ano em que Jesus foi julgado?",["Caifás","Eli","Zadoque","Arão"],"João 18.13-14; Mateus 26.57","Jesus foi levado à casa de Caifás, que era o Grande Sacerdote naquele ano. Eli, Zadoque e Arão foram sacerdotes muitos séculos antes."],
 ["Em que cidade Paulo pregou no Areópago sobre o Deus desconhecido?",["Atenas","Corinto","Éfeso","Roma"],"Atos 17.16-23","Paulo viu em Atenas um altar com a frase: ao Deus desconhecido. Ele aproveitou para anunciar quem é esse Deus que criou tudo."],
 ["Qual Evangelho começa apresentando Jesus como a Palavra que existia desde o começo?",["João","Mateus","Marcos","Lucas"],"João 1.1-3, 14","João mostra que Jesus já existia antes de tudo, estava com Deus e é Deus. Depois, a Palavra se tornou um ser humano e morou entre nós."],
 ["Quantas vezes Naamã mergulhou no rio Jordão para ser curado?",["7","3","1","12"],"2 Reis 5.10-14","Naamã ficou ofendido com uma ordem tão simples, mas obedeceu. Depois do sétimo mergulho, a pele dele ficou como a de uma criança."],
@@ -2590,19 +2752,140 @@ dificil:[
 ["Que casal mentiu sobre o preço de um terreno vendido para ajudar a igreja?",["Ananias e Safira","Áquila e Priscila","Zacarias e Isabel","Elcana e Ana"],"Atos 5.1-10","Ninguém era obrigado a dar tudo. O erro foi mentir, fingindo dar tudo e guardando parte. Mentiram ao Espírito Santo."],
 ["Quantos anos Abraão tinha quando Isaque nasceu?",["100","75","90","120"],"Gênesis 21.5","Deus tinha prometido um filho a Abraão havia 25 anos. Aos cem anos, a promessa se cumpriu, mostrando que nada é impossível para Deus."],
 ["Qual profeta teve a visão de um vale cheio de ossos secos que voltaram a viver?",["Ezequiel","Isaías","Daniel","Zacarias"],"Ezequiel 37.1-10","Deus mostrou que podia dar vida nova a um povo sem esperança. Ezequiel profetizou e os ossos viraram um grande exército vivo."],
-["Qual era o nome do pai do rei Davi?",["Jessé","Obede","Boaz","Natã"],"1 Samuel 16.1, 10-13","Deus mandou Samuel à casa de Jessé, em Belém. Entre os oito filhos, Deus escolheu o mais novo, Davi."]
-]};
+["Qual era o nome do pai do rei Davi?",["Jessé","Obede","Boaz","Natã"],"1 Samuel 16.1, 10-13","Deus mandou Samuel à casa de Jessé, em Belém. Entre os oito filhos, Deus escolheu o mais novo, Davi."],
+["Qual era o nome babilônico que deram a Daniel?",["Beltessazar","Sadraque","Mesaque","Belsazar"],"Daniel 1.6-7","O chefe dos servidores do rei deu novos nomes aos jovens judeus. Daniel passou a se chamar Beltessazar. Belsazar foi um rei, com nome parecido."],
+["Quem foi o primeiro juiz de Israel?",["Otoniel","Gideão","Sansão","Débora"],"Juízes 3.9-11","Quando o povo clamou a Deus, ele levantou Otoniel, sobrinho de Calebe, que libertou Israel. Depois disso houve paz por quarenta anos."],
+["Que mulher venceu o general Sísera enquanto ele dormia na tenda dela?",["Jael","Débora","Raabe","Dalila"],"Juízes 4.17-21","Débora tinha profetizado que Sísera cairia pelas mãos de uma mulher. Ele fugiu da batalha, se escondeu na tenda de Jael, e ela o venceu ali."],
+["Como se chamava a esposa de Moisés?",["Zípora","Miriã","Raquel","Lia"],"Êxodo 2.21","Moisés fugiu para Midiã e ajudou as filhas de um sacerdote no poço. Depois se casou com uma delas, Zípora."],
+["Quem era o sogro de Moisés que o aconselhou a dividir o trabalho de julgar o povo?",["Jetro","Labão","Arão","Calebe"],"Êxodo 18.13-24","Moisés atendia o povo do amanhecer ao anoitecer. Jetro aconselhou escolher homens capazes para ajudar, e Moisés seguiu o conselho."],
+["Qual tio de Jacó o enganou, dando Lia em casamento no lugar de Raquel?",["Labão","Esaú","Ló","Naor"],"Gênesis 29.21-28","Jacó trabalhou sete anos por Raquel, mas Labão entregou Lia. Jacó trabalhou mais sete anos para casar também com Raquel."],
+["Qual sobrinho de Abraão morava em Sodoma?",["Ló","Labão","Naor","Isaque"],"Gênesis 13.12; 14.12","Ló escolheu as terras férteis perto de Sodoma. Mais tarde, anjos tiraram Ló e a família de lá antes da destruição da cidade."],
+["O que aconteceu com a mulher de Ló quando olhou para trás?",["Virou uma coluna de sal","Ficou cega","Foi engolida pela terra","Ficou muda"],"Gênesis 19.17, 26","Os anjos mandaram não olhar para trás. A mulher de Ló desobedeceu e virou uma coluna de sal."],
+["Que sacerdote criou o menino Samuel no templo?",["Eli","Zadoque","Arão","Abiatar"],"1 Samuel 1.24-28; 2.11","Ana cumpriu a promessa e levou Samuel ao templo em Siló, onde ele cresceu servindo a Deus junto com o sacerdote Eli."],
+["Qual filha do rei Saul se casou com Davi?",["Mical","Abigail","Bate-Seba","Merabe"],"1 Samuel 18.20, 27","Mical amava Davi. Saul deu a filha em casamento a ele depois que Davi venceu os filisteus."],
+["Quem era o chefe do exército de Davi?",["Joabe","Abner","Urias","Absalão"],"2 Samuel 8.16","Joabe comandava o exército de Davi. Abner tinha sido o chefe do exército de Saul."],
+["Qual filho de Salomão viu o reino se dividir porque não ouviu os conselheiros mais velhos?",["Roboão","Jeroboão","Absalão","Josias"],"1 Reis 12.6-19","Roboão rejeitou o conselho dos mais velhos e prometeu ser mais duro que o pai. Dez tribos se revoltaram e o reino se dividiu."],
+["Que rei ganhou mais quinze anos de vida depois de orar chorando?",["Ezequias","Josias","Acabe","Uzias"],"2 Reis 20.1-6","Ezequias estava muito doente. Ele orou e chorou, e Deus respondeu pelo profeta Isaías: vou acrescentar quinze anos à sua vida."],
+["Qual profeta viu o Senhor no Templo e se ofereceu para ser enviado por Deus?",["Isaías","Jeremias","Ezequiel","Amós"],"Isaías 6.1-8","Isaías viu o Senhor num trono alto, cercado de serafins. Quando Deus perguntou quem iria, Isaías respondeu que ele mesmo iria."],
+["Qual profeta disse que não era profeta de profissão, mas criador de gado e cuidava de figueiras?",["Amós","Oseias","Joel","Miqueias"],"Amós 7.14-15","Amós era um homem do campo. Deus o chamou enquanto ele cuidava do rebanho e o mandou falar ao povo de Israel."],
+["Qual profeta anunciou que o Messias viria da pequena cidade de Belém?",["Miqueias","Isaías","Malaquias","Zacarias"],"Miqueias 5.2; Mateus 2.5-6","Centenas de anos antes, Miqueias anunciou que de Belém sairia o governante de Israel. Os mestres da Lei citaram essa profecia ao rei Herodes."],
+["Qual é o último livro do Antigo Testamento?",["Malaquias","Zacarias","Ageu","Neemias"],"Malaquias 4.5-6","Malaquias fecha o Antigo Testamento anunciando a vinda de um mensageiro antes do grande dia do Senhor."],
+["Que rei mandou matar os meninos de Belém depois do nascimento de Jesus?",["Herodes","Pilatos","César Augusto","Nabucodonosor"],"Mateus 2.16","Herodes ficou com medo do novo rei anunciado e mandou matar os meninos de Belém. Um anjo avisou José, que fugiu com a família para o Egito."],
+["Qual imperador mandou fazer o recenseamento na época em que Jesus nasceu?",["Augusto","Nero","Tibério","Cláudio"],"Lucas 2.1-4","O imperador Augusto mandou registrar todos os moradores do império. Por isso José e Maria foram a Belém, a cidade de Davi."],
+["Que homem idoso pegou o menino Jesus no colo no Templo e louvou a Deus?",["Simeão","Zacarias","Eli","Nicodemos"],"Lucas 2.25-32","Deus tinha prometido a Simeão que ele veria o Salvador antes de morrer. Quando viu o bebê Jesus, pegou-o no colo e louvou a Deus."],
+["Que profetisa idosa falou do menino Jesus a todos que esperavam a salvação?",["Ana","Isabel","Débora","Hulda"],"Lucas 2.36-38","Ana não saía do Templo, orando e jejuando dia e noite. Quando viu Jesus, agradeceu a Deus e falou dele a todos."],
+["Em que cidade aconteceu o primeiro milagre de Jesus?",["Caná","Nazaré","Betânia","Cafarnaum"],"João 2.1, 11","Numa festa de casamento em Caná da Galileia, Jesus transformou água em vinho. Foi o primeiro dos seus sinais."],
+["Qual discípulo era chamado de Gêmeo?",["Tomé","Tiago","Judas","Bartolomeu"],"João 11.16","O Evangelho de João lembra que Tomé era chamado de Gêmeo, ou Dídimo, em grego."],
+["Que discípulo Jesus viu debaixo da figueira antes de ele chegar?",["Natanael","Filipe","André","Mateus"],"João 1.45-49","Filipe chamou Natanael. Quando Jesus disse que o tinha visto debaixo da figueira, Natanael ficou admirado e creu."],
+["Em que povoado moravam Marta, Maria e Lázaro?",["Betânia","Betsaida","Caná","Emaús"],"João 11.1","Betânia ficava perto de Jerusalém. Jesus visitava muitas vezes a casa desses três irmãos, que eram seus amigos."],
+["Para que povoado caminhavam os dois discípulos quando Jesus ressuscitado apareceu a eles?",["Emaús","Betânia","Jericó","Nazaré"],"Lucas 24.13-31","Os dois iam tristes para Emaús. Jesus caminhou com eles e explicou as Escrituras. Eles só o reconheceram quando ele partiu o pão."],
+["Qual era o nome do empregado do Grande Sacerdote que teve a orelha cortada?",["Malco","Bartimeu","Onésimo","Êutico"],"João 18.10","Na prisão de Jesus, Pedro puxou a espada e cortou a orelha direita de Malco. Jesus mandou guardar a espada."],
+["Quem pediu a Pilatos o corpo de Jesus para sepultar?",["José de Arimateia","Simão de Cirene","Barrabás","Herodes"],"Lucas 23.50-53","José de Arimateia era um homem bom, membro do Conselho, que não concordou com a condenação. Ele pediu o corpo e o colocou num túmulo novo."],
+["Que oficial romano mandou chamar Pedro depois de ver um anjo, e foi batizado com a família?",["Cornélio","Lúcio","Júlio","Cláudio"],"Atos 10.1-48","Cornélio era capitão romano e temia a Deus. Deus mostrou a Pedro numa visão que o evangelho era também para os não judeus."],
+["Que homem quis comprar com dinheiro o poder de dar o Espírito Santo?",["Simão","Elimas","Demétrio","Herodes"],"Atos 8.18-20","Simão, que fazia mágicas em Samaria, ofereceu dinheiro aos apóstolos. Pedro respondeu que o dom de Deus não se compra."],
+["Por quantos dias Saulo ficou sem enxergar depois de ver Jesus no caminho?",["3","7","1","40"],"Atos 9.8-9","Saulo ficou cego e passou três dias sem comer nem beber, até Deus mandar Ananias orar por ele."],
+["Quem Deus mandou orar por Saulo para que ele voltasse a enxergar?",["Ananias","Barnabé","Pedro","Silas"],"Atos 9.10-18","Ananias tinha medo de Saulo, mas obedeceu. Pôs as mãos sobre ele, e algo parecido com escamas caiu dos seus olhos."],
+["Que apelido os apóstolos deram a José, um levita de Chipre que vendeu um terreno e deu o dinheiro?",["Barnabé","Silas","Tito","Marcos"],"Atos 4.36-37","José, chamado de Barnabé, era conhecido por animar e encorajar os irmãos. Depois foi companheiro de viagem de Paulo."],
+["Qual escravo fugido Paulo mandou de volta a Filemom como irmão em Cristo?",["Onésimo","Tíquico","Epafras","Êutico"],"Filemom 10-16","Onésimo conheceu Jesus por meio de Paulo. Paulo pediu a Filemom que o recebesse como irmão querido, e não como escravo."],
+["Para quantas igrejas Jesus mandou mensagens no começo do Apocalipse?",["7","12","3","10"],"Apocalipse 1.11","João recebeu ordem de escrever para sete igrejas da província da Ásia, como Éfeso, Esmirna e Laodiceia."],
+["Quem era o pai de Matusalém?",["Enoque","Lameque","Sete","Noé"],"Gênesis 5.21-24","Enoque andava com Deus. Ele teve Matusalém e depois Deus o levou, e ele não foi mais visto."],
+["Como se chamavam os três filhos de Noé?",["Sem, Cam e Jafé","Abel, Caim e Sete","Rúben, Simeão e Levi","Moisés, Arão e Hur"],"Gênesis 6.10","Sem, Cam e Jafé entraram na barca com as esposas. Deles vieram todos os povos da terra depois do dilúvio."],
+["Como se chamava a serva de Sara que foi mãe de Ismael?",["Agar","Bila","Zilpa","Quetura"],"Gênesis 16.1-15","Sara não tinha filhos e deu sua serva Agar a Abraão. Agar teve Ismael, e Deus cuidou dela no deserto."],
+["Qual rei mandou jogar Daniel na cova dos leões?",["Dario","Nabucodonosor","Belsazar","Ciro"],"Daniel 6.6-16","Os inimigos de Daniel convenceram o rei Dario a fazer uma lei que só ele mesmo, o rei, poderia ser adorado. Dario gostava de Daniel, mas teve de cumprir a lei."],
+["Que copeiro do rei da Pérsia pediu licença para reconstruir os muros de Jerusalém?",["Neemias","Esdras","Zorobabel","Mordecai"],"Neemias 1.11; 2.1-5","Neemias servia o vinho ao rei. Ficou triste com Jerusalém destruída, orou, e o rei deixou ele ir reconstruir os muros."],
+["Que sacerdote e mestre da Lei leu o Livro da Lei para o povo reunido na praça?",["Esdras","Neemias","Eli","Arão"],"Neemias 8.1-3","Esdras leu desde o amanhecer até o meio-dia, e o povo ouviu com atenção. Muitos choraram ao entender a Palavra."],
+["Qual rei de Judá foi castigado com uma doença de pele por queimar incenso no Templo, coisa que só os sacerdotes podiam fazer?",["Uzias","Ezequias","Josias","Joás"],"2 Crônicas 26.16-21","Uzias ficou orgulhoso por causa do seu poder e entrou no Templo para queimar incenso. Os sacerdotes o avisaram, e ele foi castigado."],
+["Que profeta fez o machado de ferro boiar na água?",["Eliseu","Elias","Isaías","Jeremias"],"2 Reis 6.5-7","Um discípulo perdeu um machado emprestado no rio Jordão. Eliseu jogou um pedaço de pau na água e o machado subiu."],
+["Qual mulher de Suném recebeu um quarto para o profeta Eliseu e depois viu o filho ser ressuscitado?",["A sunamita","Abigail","Hulda","Raabe"],"2 Reis 4.8-37","A sunamita preparou um quartinho para Eliseu. Deus deu a ela um filho e, quando o menino morreu, Eliseu orou e ele voltou a viver."],
+["Qual rei de Israel tomou a vinha de Nabote depois que Jezabel armou contra ele?",["Acabe","Jeú","Omri","Jeroboão"],"1 Reis 21.1-16","Nabote não quis vender a herança da família. Jezabel armou uma acusação falsa, e Acabe ficou com a vinha. Elias anunciou o castigo."],
+["Quem foi o primeiro rei do reino do Norte, depois da divisão de Israel?",["Jeroboão","Roboão","Acabe","Omri"],"1 Reis 12.20","Dez tribos não aceitaram Roboão e fizeram Jeroboão rei de Israel. Roboão ficou só com Judá e Benjamim."],
+["Qual juiz pediu sinais a Deus com um pedaço de lã?",["Gideão","Sansão","Jefté","Eúde"],"Juízes 6.36-40","Gideão pediu que a lã ficasse molhada e o chão seco, e depois o contrário. Deus atendeu e Gideão teve coragem de ir à batalha."],
+["Que mulher sábia evitou que Davi se vingasse do marido dela, Nabal?",["Abigail","Mical","Bate-Seba","Ana"],"1 Samuel 25.23-35","Nabal foi grosseiro com os homens de Davi. Abigail levou comida e falou com sabedoria, e Davi agradeceu a Deus por ter sido impedido."],
+["Em que cidade os discípulos estavam reunidos quando o Espírito Santo desceu no Pentecostes?",["Jerusalém","Antioquia","Cafarnaum","Damasco"],"Atos 1.4; 2.1-5","Jesus mandou os discípulos esperarem em Jerusalém. Ali eles receberam o Espírito Santo e falaram em outras línguas para gente de muitos países."]],"curioso":[["Quantos anos Noé tinha quando entrou na barca?",["600","120","950","100"],"Gênesis 7.6-7","Na carta de Gênesis, o número curioso é 600: idade de Noé quando ele entrou na barca. Confira em Gênesis 7.6-7.",1],
+["Quantos anos os israelitas viveram no Egito?",["430","40","70","1.000"],"Êxodo 12.40","Na carta de Êxodo, o número curioso é 430: anos que os israelitas viveram no Egito. Confira em Êxodo 12.40.",2],
+["Em que dia do mês começa a Festa dos Pães sem Fermento?",["15","1","7","30"],"Levítico 23.6","Na carta de Levítico, o número curioso é 15: dia em que começa a Festa dos Pães sem Fermento. Confira em Levítico 23.6.",3],
+["Quantos homens foram espionar a Terra Prometida?",["12","2","40","70"],"Números 14.38","Na carta de Números, o número curioso é 12: homens que foram espionar a Terra Prometida. Confira em Números 14.38.",4],
+["Com quantos anos Moisés morreu?",["120","80","100","175"],"Deuteronômio 34.7","Na carta de Deuteronômio, o número curioso é 120: idade de Moisés quando ele morreu. Confira em Deuteronômio 34.7.",5],
+["Quantas voltas o exército israelita deu em Jericó num só dia?",["7","1","3","12"],"Josué 6.15","Na carta de Josué, o número curioso é 7: voltas que o exército israelita deu em Jericó num só dia. Confira em Josué 6.15.",6],
+["Quantos homens estavam com Gideão na batalha contra os midianitas?",["300","3.000","10.000","32.000"],"Juízes 7.7","Na carta de Juízes, o número curioso é 300: homens com Gideão na batalha contra os midianitas. Confira em Juízes 7.7.",7],
+["Quantos quilos de grãos Rute apanhou na plantação de Boaz?",["25","5","100","2"],"Rute 2.17","Na carta de Rute, o número curioso é 25: quilos de grãos apanhados por Rute na plantação de Boaz. Confira em Rute 2.17.",8],
+["Quantas pedras lisas Davi pegou para enfrentar Golias?",["5","1","3","7"],"1 Samuel 17.40","Na carta de 1 Samuel, o número curioso é 5: pedras lisas que Davi pegou para enfrentar Golias. Confira em 1 Samuel 17.40.",9],
+["Quantos eram os soldados famosos de Davi?",["37","12","30","300"],"2 Samuel 23.24-39","Na carta de 2 Samuel, o número curioso é 37: total de soldados famosos de Davi. Confira em 2 Samuel 23.24-39.",10],
+["Durante quantos anos Davi foi rei de Israel?",["40","7","33","70"],"1 Reis 2.11","Na carta de 1 Reis, o número curioso é 40: anos que Davi foi rei de Israel. Confira em 1 Reis 2.11.",11],
+["Quantas vezes Naamã precisou se lavar no rio Jordão?",["7","3","1","12"],"2 Reis 5.10","Na carta de 2 Reis, o número curioso é 7: vezes que Naamã precisou se lavar no rio Jordão. Confira em 2 Reis 5.10.",12],
+["Quantas toneladas de ouro foram separadas para construir o Templo?",["3.400","34","340","34.000"],"1 Crônicas 22.14","Na carta de 1 Crônicas, o número curioso é 3.400: toneladas de ouro usadas para construir o Templo. Confira em 1 Crônicas 22.14.",13],
+["Quantos estrangeiros viviam em Israel no tempo de Salomão?",["153.600","15.360","1.536","1.536.000"],"2 Crônicas 2.17","Na carta de 2 Crônicas, o número curioso é 153.600: estrangeiros que viviam em Israel. Confira em 2 Crônicas 2.17.",14],
+["Quantos israelitas voltaram da Babilônia?",["42.360","4.236","423.600","12.000"],"Esdras 2.64","Na carta de Esdras, o número curioso é 42.360: israelitas que voltaram da Babilônia. Confira em Esdras 2.64.",15],
+["Em quantos dias as muralhas de Jerusalém foram reconstruídas?",["52","40","7","100"],"Neemias 6.15","Na carta de Neemias, o número curioso é 52: dias de trabalho para reconstruir as muralhas de Jerusalém. Confira em Neemias 6.15.",16],
+["Quanto tempo durava o tratamento de beleza das moças no palácio do rei?",["1 ano","3 anos","7 anos","40 dias"],"Ester 2.12","Na carta de Ester, o número curioso é 1: anos que durava o tratamento de beleza das moças. Confira em Ester 2.12.",17],
+["Quantos filhos Jó tinha?",["10","2","12","20"],"Jó 1.2","Na carta de Jó, o número curioso é 10: filhos que Jó tinha. Confira em Jó 1.2.",18],
+["Por quanto tempo a Bíblia diz que Deus é Deus?",["Para sempre","1.000 anos","7 gerações","40 anos"],"Salmos 90.2","Na carta de Salmos, o número curioso é infinito: tempo em que a Bíblia diz que Deus é Deus. Confira em Salmos 90.2.",19],
+["Quantos provérbios dos sábios foram selecionados para você?",["30","10","7","100"],"Provérbios 22.20-21","Na carta de Provérbios, o número curioso é 30: provérbios dos sábios selecionados para você. Confira em Provérbios 22.20-21.",20],
+["Quantos cordões tem a corda que é difícil de arrebentar?",["3","2","7","12"],"Eclesiastes 4.12","Na carta de Eclesiastes, o número curioso é 3: cordões de uma corda que a tornam difícil de arrebentar. Confira em Eclesiastes 4.12.",21],
+["Quantas barras de prata recebiam os que cuidavam da plantação?",["200","500","20","100"],"Cântico dos Cânticos 8.12","Na carta de Cântico dos Cânticos, o número curioso é 200: barras de prata que os lavradores recebiam. Confira em Cântico dos Cânticos 8.12.",22],
+["Quantos soldados foram derrotados por um anjo?",["185.000","18.500","1.850","1.000.000"],"Isaías 37.36","Na carta de Isaías, o número curioso é 185.000: soldados derrotados por um anjo. Confira em Isaías 37.36.",23],
+["Quantos prisioneiros Nabucodonosor levou?",["4.600","460","46.000","600"],"Jeremias 52.28-30","Na carta de Jeremias, o número curioso é 4.600: prisioneiros levados por Nabucodonosor. Confira em Jeremias 52.28-30.",24],
+["Segundo Lamentações, até quando duram o amor e a bondade de Deus?",["Não têm fim","Até o fim do dia","70 anos","Uma geração"],"Lamentações 3.22","Na carta de Lamentações, o número curioso é infinito: o amor de Deus não se acaba, e a sua bondade não tem fim. Confira em Lamentações 3.22.",25],
+["Quantos dias Ezequiel ficou deitado do lado esquerdo?",["390","40","7","365"],"Ezequiel 4.4-5","Na carta de Ezequiel, o número curioso é 390: dias que Ezequiel ficou deitado do lado esquerdo. Confira em Ezequiel 4.4-5.",26],
+["Quantos homens Nabucodonosor viu andando dentro da fornalha?",["4","3","7","1"],"Daniel 3.24-25","Na carta de Daniel, o número curioso é 4: homens que Nabucodonosor viu andando dentro da fornalha. Confira em Daniel 3.24-25.",27],
+["Quantos chefes os povos de Judá e de Israel vão escolher?",["1","2","12","3"],"Oseias 1.11","Na carta de Oseias, o número curioso é 1: chefe que os povos de Judá e de Israel vão escolher. Confira em Oseias 1.11.",28],
+["Quantos dias de jejum foram anunciados na reunião no Templo?",["1","3","7","40"],"Joel 1.14","Na carta de Joel, o número curioso é 1: dia de jejum anunciado na reunião no Templo. Confira em Joel 1.14.",29],
+["Quantos anos antes do terremoto Amós recebeu a mensagem de Deus?",["2","10","40","7"],"Amós 1.1","Na carta de Amós, o número curioso é 2: anos antes do terremoto em que Amós recebeu a mensagem de Deus. Confira em Amós 1.1.",30],
+["Quantos inteligentes e sábios vão ficar no país depois do castigo de Edom?",["Nenhum","7","100","1.000"],"Obadias v.8","Na carta de Obadias, o número curioso é 0: inteligentes e sábios que vão ficar no país depois do castigo de Edom. Confira em Obadias v.8.",31],
+["Quantos dias levava para atravessar a cidade de Nínive a pé?",["3","1","7","40"],"Jonas 3.3","Na carta de Jonas, o número curioso é 3: dias para atravessar a cidade de Nínive a pé. Confira em Jonas 3.3.",32],
+["Quantas atitudes Deus espera que tenhamos, segundo Miqueias?",["3","10","7","1"],"Miqueias 6.8","Na carta de Miqueias, o número curioso é 3: atitudes que Deus espera que tenhamos. Confira em Miqueias 6.8.",33],
+["Na carta de Naum, qual é o número de vezes que ninguém se levanta contra Deus?",["2","7","1","3"],"Naum 1.9","Na carta de Naum, o número curioso é 2: vezes que ninguém se levanta contra Deus. Confira em Naum 1.9.",34],
+["De quantos alimentos precisamos ter para continuar louvando ao Senhor, segundo Habacuque?",["Nenhum","3","7","12"],"Habacuque 3.17-18","Na carta de Habacuque, o número curioso é 0: alimentos que precisamos ter para continuar louvando ao Senhor. Confira em Habacuque 3.17-18.",35],
+["Quantas pessoas são citadas no primeiro versículo de Sofonias?",["7","3","1","12"],"Sofonias 1.1","Na carta de Sofonias, o número curioso é 7: pessoas citadas no primeiro versículo de Sofonias. Confira em Sofonias 1.1.",36],
+["Em que dia do nono mês Deus falou com o profeta Ageu?",["24","1","10","15"],"Ageu 2.10","Na carta de Ageu, o número curioso é 24: dia do nono mês em que Deus falou com o profeta Ageu. Confira em Ageu 2.10.",37],
+["Quantas visões proféticas foram reveladas ao profeta Zacarias?",["8","7","12","3"],"Zacarias 1-6","Na carta de Zacarias, o número curioso é 8: visões proféticas reveladas ao profeta Zacarias. Confira em Zacarias 1-6.",38],
+["Segundo Malaquias, marido e mulher formam quantos seres de carne e espírito?",["1","2","3","7"],"Malaquias 2.15","Na carta de Malaquias, o número curioso é 1: ser que Deus criou de carne e espírito. Confira em Malaquias 2.15.",39],
+["Quantas gerações houve desde Abraão até Davi?",["14","12","7","40"],"Mateus 1.17","Na carta de Mateus, o número curioso é 14: gerações desde Abraão até Davi. Confira em Mateus 1.17.",40],
+["Quantos dias Jesus ficou no deserto?",["40","3","7","12"],"Marcos 1.12-13","Na carta de Marcos, o número curioso é 40: dias que Jesus ficou no deserto. Confira em Marcos 1.12-13.",41],
+["Com que idade aproximada Jesus começou o seu ministério?",["30","12","33","40"],"Lucas 3.23","Na carta de Lucas, o número curioso é 30: idade aproximada de Jesus ao começar o seu ministério. Confira em Lucas 3.23.",42],
+["Quantos cestos ficaram cheios com as sobras dos cinco pães?",["12","5","7","2"],"João 6.13","Na carta de João, o número curioso é 12: cestos cheios com as sobras dos cinco pães. Confira em João 6.13.",43],
+["Quantas pessoas se juntaram aos seguidores de Jesus no dia de Pentecostes?",["3.000","300","120","500"],"Atos 2.41","Na carta de Atos, o número curioso é 3.000: pessoas que se juntaram aos seguidores de Jesus. Confira em Atos 2.41.",44],
+["Por meio de quantas pessoas o pecado entrou no mundo?",["1","7","12","3"],"Romanos 5.12","Na carta de Romanos, o número curioso é 1: pessoa por meio da qual o pecado entrou no mundo. Confira em Romanos 5.12.",45],
+["Quantos seguidores viram Jesus ressuscitado de uma só vez?",["500","12","5.000","70"],"1 Coríntios 15.6","Na carta de 1 Coríntios, o número curioso é 500: seguidores que viram Jesus ressuscitado de uma só vez. Confira em 1 Coríntios 15.6.",46],
+["Quantas horas Paulo ficou boiando no mar depois de um naufrágio?",["24","3","12","40"],"2 Coríntios 11.25","Na carta de 2 Coríntios, o número curioso é 24: horas que Paulo ficou boiando no mar depois de um naufrágio. Confira em 2 Coríntios 11.25.",47],
+["Quantas qualidades o fruto do Espírito produz?",["9","7","12","3"],"Gálatas 5.22-23","Na carta de Gálatas, o número curioso é 9: qualidades que o fruto do Espírito produz. Confira em Gálatas 5.22-23.",48],
+["Quantas vezes devemos agradecer a Deus por todas as coisas?",["Sempre","3 vezes por dia","7 vezes","1 vez por semana"],"Efésios 5.20","Na carta de Efésios, o número curioso é infinito: vezes que devemos agradecer a Deus por todas as coisas. Confira em Efésios 5.20.",49],
+["Quantas pessoas escreveram a carta aos moradores de Filipos?",["2","1","3","12"],"Filipenses 1.1","Na carta de Filipenses, o número curioso é 2: pessoas que escreveram a carta aos moradores de Filipos. Confira em Filipenses 1.1.",50],
+["Quantos judeus convertidos trabalhavam com Paulo pelo Reino de Deus?",["3","2","12","7"],"Colossenses 4.10-11","Na carta de Colossenses, o número curioso é 3: judeus convertidos que trabalham com Paulo pelo Reino de Deus. Confira em Colossenses 4.10-11.",51],
+["Quantas pessoas escreveram a carta à igreja de Tessalônica?",["3","1","2","12"],"1 Tessalonicenses 1.1","Na carta de 1 Tessalonicenses, o número curioso é 3: pessoas que escreveram a carta à igreja de Tessalônica. Confira em 1 Tessalonicenses 1.1.",52],
+["Quantas vezes devemos nos cansar de fazer o bem?",["Nenhuma","7","70","3"],"2 Tessalonicenses 3.13","Na carta de 2 Tessalonicenses, o número curioso é 0: vezes que devemos nos cansar de fazer o bem. Confira em 2 Tessalonicenses 3.13.",53],
+["Qual era a idade mínima para entrar na lista das viúvas?",["60","40","70","50"],"1 Timóteo 5.9","Na carta de 1 Timóteo, o número curioso é 60: idade mínima para entrar na lista das viúvas. Confira em 1 Timóteo 5.9.",54],
+["Quantos falsos mestres abandonaram o caminho da verdade, segundo 2 Timóteo?",["2","7","12","3"],"2 Timóteo 2.17-18","Na carta de 2 Timóteo, o número curioso é 2: falsos mestres que abandonaram o caminho da verdade. Confira em 2 Timóteo 2.17-18.",55],
+["Quantas pessoas escreveram a carta para Tito?",["1","2","3","12"],"Tito 1.1","Na carta de Tito, o número curioso é 1: pessoa que escreveu a carta para Tito. Confira em Tito 1.1.",56],
+["Quantos pedidos Paulo fez a Filemom em favor de Onésimo?",["1","3","7","10"],"Filemom v.10","Na carta de Filemom, o número curioso é 1: pedido que Paulo fez a Filemom em favor de Onésimo. Confira em Filemom v.10.",57],
+["Quanto tempo dura a aliança de Deus selada pelo sangue de Jesus?",["Para sempre","1.000 anos","70 anos","7 anos"],"Hebreus 13.20-21","Na carta de Hebreus, o número curioso é infinito: tempo de duração da aliança de Deus selada pelo sangue de Jesus. Confira em Hebreus 13.20-21.",58],
+["Quantas pessoas foram tentadas por Deus, segundo Tiago?",["Nenhuma","1","12","7"],"Tiago 1.13","Na carta de Tiago, o número curioso é 0: pessoas que foram tentadas por Deus. Confira em Tiago 1.13.",59],
+["Por quanto tempo devemos viver de acordo com a vontade de Deus?",["Sempre","40 anos","Até crescer","7 anos"],"1 Pedro 4.2","Na carta de 1 Pedro, o número curioso é infinito: tempo que devemos viver de acordo com a vontade de Deus. Confira em 1 Pedro 4.2.",60],
+["Para Deus, quantos anos são como um dia?",["1.000","100","7","40"],"2 Pedro 3.8","Na carta de 2 Pedro, o número curioso é 1.000: anos que para Deus são como um dia. Confira em 2 Pedro 3.8.",61],
+["Qual é o tamanho do amor de Deus por nós?",["Infinito","1.000","7","100"],"1 João 3.1","Na carta de 1 João, o número curioso é infinito: tamanho do amor de Deus por nós. Confira em 1 João 3.1.",62],
+["Quantas senhoras receberam a segunda carta de João?",["1","2","7","3"],"2 João v.1","Na carta de 2 João, o número curioso é 1: senhora que recebeu a carta do presbítero. Confira em 2 João v.1.",63],
+["A quantos amigos a terceira carta de João foi enviada?",["1","2","3","12"],"3 João vs.1-2","Na carta de 3 João, o número curioso é 1: amigo a quem a terceira carta de João foi enviada. Confira em 3 João vs.1-2.",64],
+["Quantas gerações houve de Adão até Enoque?",["7","3","10","12"],"Judas v.14","Na carta de Judas, o número curioso é 7: gerações de Adão até Enoque. Confira em Judas v.14.",65],
+["Quantos portões tem a nova Jerusalém?",["12","7","4","24"],"Apocalipse 21.12","Na carta de Apocalipse, o número curioso é 12: portões da nova Jerusalém. Confira em Apocalipse 21.12.",66]]};
 const NIVEL_TXT={facil:"Fácil",medio:"Médio",dificil:"Difícil"};
 const TIMES=[{n:"Azul",c:"#2b8fe0"},{n:"Vermelho",c:"#ff5d6c"},{n:"Verde",c:"#2fa35a"},{n:"Amarelo",c:"#f7b52c"}];
 const LETRAS=["A","B","C","D"];
 const $=id=>document.getElementById(id);
 const embaralha=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
-let nivel="facil",segs=30,nTimes=2,pts=[0,0,0,0],saco=[],atual=null,num=0,estado="pronto",escolha=null,relogio=null,resta=0,marcou=false,acertos=0,ordem=[],vez=0,timeVez=-1;
+let tipo="geral",nivel="facil",segs=30,nTimes=2,pts=[0,0,0,0],saco=[],atual=null,num=0,estado="pronto",escolha=null,relogio=null,resta=0,marcou=false,acertos=0,ordem=[],vez=0,timeVez=-1;
 
-function lerPref(){try{const p=JSON.parse(localStorage.getItem("bkb-quiz")||"{}");if(Q[p.nivel])nivel=p.nivel;if([0,15,30,45,60].includes(p.segs))segs=p.segs;if([0,2,3,4].includes(p.times))nTimes=p.times}catch(e){}}
-function salvarPref(){try{localStorage.setItem("bkb-quiz",JSON.stringify({nivel,segs,times:nTimes}))}catch(e){}}
-function encher(){saco=embaralha(Q[nivel].map((x,i)=>i))}
+function lerPref(){try{const p=JSON.parse(localStorage.getItem("bkb-quiz")||"{}");if(Q[p.nivel]&&p.nivel!=="curioso")nivel=p.nivel;if(p.tipo==="curioso")tipo="curioso";if([0,15,30,45,60].includes(p.segs))segs=p.segs;if([0,2,3,4].includes(p.times))nTimes=p.times}catch(e){}}
+function salvarPref(){try{localStorage.setItem("bkb-quiz",JSON.stringify({nivel,tipo,segs,times:nTimes}))}catch(e){}}
+const banco=()=>tipo==="curioso"?"curioso":nivel;
+const rotulo=()=>tipo==="curioso"?"Números curiosos":NIVEL_TXT[nivel];
+const KU="bkb-quiz-usadas-v2";
+function usadas(){try{return JSON.parse(localStorage.getItem(KU)||"{}")}catch(e){return {}}}
+function marcarUsada(b,i){const u=usadas();(u[b]=u[b]||[]).push(i);try{localStorage.setItem(KU,JSON.stringify(u))}catch(e){}}
+/* nunca repete: só volta a sortear uma pergunta depois que todas as do nível saírem, mesmo de um jogo para outro */
+function encher(){const b=banco(),u=new Set(usadas()[b]||[]);let livres=Q[b].map((x,i)=>i).filter(i=>!u.has(i));
+  if(!livres.length){const all=usadas();all[b]=[];try{localStorage.setItem(KU,JSON.stringify(all))}catch(e){}livres=Q[b].map((x,i)=>i)}
+  saco=embaralha(livres)}
 function pararRelogio(){clearInterval(relogio);relogio=null}
 
 function anel(){
@@ -2632,12 +2915,12 @@ function placar(){
 
 function mostrarPergunta(){
   if(!saco.length)encher();
-  const i=saco.pop(),d=Q[nivel][i];num++;
-  atual={p:d[0],ops:embaralha(d[1].map((t,k)=>({t,certa:k===0}))),ref:d[2],pq:d[3]};
+  const b=banco(),i=saco.pop(),d=Q[b][i];num++;marcarUsada(b,i);
+  atual={p:d[0],ops:embaralha(d[1].map((t,k)=>({t,certa:k===0}))),ref:d[2],pq:d[3],carta:d[4]||null};
   escolha=null;marcou=false;
   if(nTimes){timeVez=ordem[vez%nTimes];vez++}else timeVez=-1;
   $("qz-num").textContent="Pergunta "+num;
-  $("qz-nv").textContent=NIVEL_TXT[nivel];
+  $("qz-nv").textContent=rotulo();
   $("qz-perg").textContent=atual.p;
   $("qz-ops").innerHTML=atual.ops.map((o,k)=>`<button type="button" class="qz-op" data-op="${k}" style="--i:${k}"><span class="qz-letra">${LETRAS[k]}</span><span class="qz-txt"></span></button>`).join("");
   [...$("qz-ops").children].forEach((b,k)=>b.querySelector(".qz-txt").textContent=atual.ops[k].t);
@@ -2672,6 +2955,7 @@ function revelar(){
     $("qz-resp").innerHTML=`<span class="qz-letra">${LETRAS[certa]}</span><span></span>`;$("qz-resp").lastChild.textContent=atual.ops[certa].t;
     $("qz-rev-p").textContent=atual.p;
     $("qz-ref").textContent=atual.ref;
+    const ci=$("qz-carta");if(ci){if(atual.carta&&typeof cartaP==="function"&&typeof img==="function"){ci.src=img(cartaP(atual.carta));ci.hidden=false}else{ci.hidden=true;ci.removeAttribute("src")}}
     $("qz-pq").textContent=atual.pq;
     $("qz-palco").classList.add("revelado");
     $("qz-rev").hidden=false;$("qz-tempo").hidden=true;
@@ -2702,7 +2986,7 @@ function sortear(){
     $("qz-acao").textContent="Primeira pergunta";estado="ordem";travado=false;placar()},1800);
 }
 function zerar(){pararRelogio();pts=[0,0,0,0];num=0;acertos=0;estado="pronto";ordem=[];vez=0;timeVez=-1;encher();
-  $("qz-palco").classList.add("vazio");$("qz-num").textContent="Bora jogar";$("qz-nv").textContent=NIVEL_TXT[nivel];
+  $("qz-palco").classList.add("vazio");$("qz-num").textContent="Bora jogar";$("qz-nv").textContent=rotulo();
   $("qz-perg").textContent=nTimes?"Separe a turma em "+nTimes+" times e toque em Começar. O app sorteia quem começa e as perguntas vão passando de time em time.":"Escolha o nível e toque em Começar.";$("qz-ops").innerHTML="";$("qz-rev").hidden=true;$("qz-palco").classList.remove("revelado");travado=false;$("qz-tempo").hidden=true;
   $("qz-chamada").textContent="Prepare a turma!";$("qz-acao").textContent="Começar quiz";resta=segs;anel();placar()}
 
@@ -2735,6 +3019,7 @@ function montar(){
           <div class="qz-rev-tit">Resposta certa</div>
           <div class="qz-resp" id="qz-resp"></div>
           <div class="qz-ref"><img src="arte/ntlh.webp" alt=""><span id="qz-ref"></span></div>
+          <img class="qz-carta" id="qz-carta" alt="" hidden>
           <p class="qz-pq"><b>Por quê?</b> <span id="qz-pq"></span></p>
           <div class="qz-marcar" id="qz-marcar"></div>
         </div>
@@ -2746,9 +3031,11 @@ function montar(){
       <h2>Placar</h2>
       <div class="qz-placar" id="qz-placar"></div>
       <div class="qz-cfg">
-        <h3>Nível</h3>
+        <h3>Perguntas</h3>
+        <div class="qz-seg" role="group" aria-label="Tipo de perguntas"><button type="button" data-qtipo="geral" aria-pressed="${tipo==="geral"}">Gerais</button><button type="button" data-qtipo="curioso" aria-pressed="${tipo==="curioso"}">Números curiosos</button></div>
+        <div id="qz-bloco-nivel"${tipo==="curioso"?" hidden":""}><h3>Nível</h3>
         <div class="qz-seg" role="group" aria-label="Nível">${Object.keys(NIVEL_TXT).map(k=>`<button type="button" data-qnivel="${k}" aria-pressed="${k===nivel}">${NIVEL_TXT[k]}</button>`).join("")}</div>
-        <p class="qz-leg" id="qz-leg"></p>
+        </div><p class="qz-leg" id="qz-leg"></p>
         <h3>Tempo por pergunta</h3>
         <div class="qz-seg" role="group" aria-label="Tempo">${[15,30,45,60,0].map(s=>`<button type="button" data-qseg="${s}" aria-pressed="${s===segs}">${s?s+"s":"Livre"}</button>`).join("")}</div>
         <h3>Times</h3>
@@ -2761,7 +3048,8 @@ function montar(){
   legenda();zerar();
   $("qz-acao").addEventListener("click",avancar);
   $("qz-ops").addEventListener("click",e=>{const b=e.target.closest("[data-op]");if(b)escolher(+b.dataset.op)});
-  document.querySelectorAll("[data-qnivel]").forEach(b=>b.addEventListener("click",()=>{nivel=b.dataset.qnivel;salvarPref();marcarGrupo("qnivel",nivel);legenda();encher();if(estado!=="pergunta")$("qz-nv").textContent=NIVEL_TXT[nivel]}));
+  document.querySelectorAll("[data-qnivel]").forEach(b=>b.addEventListener("click",()=>{nivel=b.dataset.qnivel;salvarPref();marcarGrupo("qnivel",nivel);legenda();encher();if(estado!=="pergunta")$("qz-nv").textContent=rotulo()}));
+  document.querySelectorAll("[data-qtipo]").forEach(b=>b.addEventListener("click",()=>{tipo=b.dataset.qtipo;salvarPref();marcarGrupo("qtipo",tipo);$("qz-bloco-nivel").hidden=tipo==="curioso";legenda();encher();if(estado!=="pergunta")$("qz-nv").textContent=rotulo()}));
   document.querySelectorAll("[data-qseg]").forEach(b=>b.addEventListener("click",()=>{segs=+b.dataset.qseg;salvarPref();marcarGrupo("qseg",String(segs));if(estado!=="pergunta"){resta=segs;anel()}}));
   document.querySelectorAll("[data-qtimes]").forEach(b=>b.addEventListener("click",()=>{nTimes=+b.dataset.qtimes;salvarPref();marcarGrupo("qtimes",String(nTimes));zerar()}));
   $("qz-zerar").addEventListener("click",zerar);
@@ -2776,13 +3064,159 @@ function montar(){
   });
 }
 function marcarGrupo(k,v){document.querySelectorAll("[data-"+k+"]").forEach(x=>x.setAttribute("aria-pressed",x.dataset[k]===v))}
-function legenda(){const t={facil:"Para crianças menores e quem está começando a conhecer a Bíblia.",medio:"Para quem já conhece as histórias principais.",dificil:"Para quem lê a Bíblia faz tempo. Desafio de verdade!"};const l=$("qz-leg");if(l)l.textContent=t[nivel]}
+function legenda(){if(tipo==="curioso"){const l=$("qz-leg");if(l)l.textContent="As 66 perguntas saem dos números curiosos das cartas do Biblikaboom. A resposta certa é a que está na carta.";return}const t={facil:"Para crianças menores e quem está começando a conhecer a Bíblia.",medio:"Para quem já conhece as histórias principais.",dificil:"Para quem lê a Bíblia faz tempo. Desafio de verdade!"};const l=$("qz-leg");if(l)l.textContent=t[nivel]}
 document.addEventListener("keydown",e=>{if(F!=="quiz"||document.querySelector(".confirma"))return;
   if(e.code==="Space"&&e.target.tagName!=="BUTTON"){e.preventDefault();avancar()}
   const k="ABCD".indexOf(e.key.toUpperCase());if(k>=0&&k<4&&!e.ctrlKey&&!e.metaKey&&atual&&k<atual.ops.length)escolher(k)});
 return {montar,parar:pararRelogio,_certa:()=>atual?atual.ops.findIndex(o=>o.certa):-1,total:()=>Q.facil.length+Q.medio.length+Q.dificil.length};
 })();
 function quizInicio(){document.documentElement.classList.remove("fast-tv","quiz-tv");if(!liberar("quiz"))return;limpar();F="quiz";camada.innerHTML="";SOM.volumeMusica(.35);QUIZ.montar();topo();}
+
+/* ================= Duelo com vários jogadores (Mega, Origem, Revelação contra adversários) =================
+   Quantos cabem: cada jogador precisa começar com pelo menos 9 cartas para a partida ter graça.
+   Mega 66 cartas → até 6 jogadores (11 cada) · Origem 39 → até 4 (9 ou 10 cada) · Revelação 27 → até 3 (9 cada). */
+const MULTI_MAX={mega:6,origem:4,revelacao:3};
+let M=null,MSEL_T=null;
+function multiNovo(modo,nivel,nAdv){
+  const cartas=embaralhar(CARTAS.filter(MODOS[modo].filtro));
+  const rivais=sortearRivais(nAdv);
+  const jog=[{eu:true,nome:(typeof PERFIL!=="undefined"&&PERFIL.nome)||"Você",src:typeof PERFIL!=="undefined"?omdoSrc(PERFIL.av):"",mao:[],usado:new Set()}]
+    .concat(rivais.map(r=>({eu:false,nome:r.n,src:avatarSrc(r.a),a:r.a,mao:[],usado:new Set()})));
+  const n=jog.length,porJog=Math.floor(cartas.length/n);
+  cartas.slice(0,porJog*n).forEach((c,i)=>jog[i%n].mao.push(c));
+  return {modo,nivel,jog,pote:cartas.slice(porJog*n),vez:Math.floor(Math.random()*n),cartas,rodada:0,ult:null};
+}
+const mVivos=()=>M.jog.map((j,i)=>i).filter(i=>M.jog[i].mao.length);
+function mProxVivo(i){for(let k=0;k<M.jog.length;k++){const x=(i+k)%M.jog.length;if(M.jog[x].mao.length)return x}return 0}
+function mBkb(j,c){return MODOS[M.modo].bkb.includes(c.n)&&!M.jog[j].usado.has(c.n)}
+function mRoboEscolhe(c){
+  const todos=ATRIBUTOS.map(a=>a.k),melhor=todos.slice().sort((a,b)=>forca(c,b,M.cartas)-forca(c,a,M.cartas))[0],aleat=todos[Math.floor(Math.random()*todos.length)];
+  if(M.nivel==="facil")return Math.random()<.25?melhor:aleat;if(M.nivel==="medio")return Math.random()<.65?melhor:aleat;return melhor;
+}
+/* resolve a rodada: quem tem o melhor número leva; carta Biblikaboom com poder vence; empate decide na próxima carta (menor posição) */
+function mResolver(k){
+  const vivos=mVivos(),top=Object.fromEntries(vivos.map(i=>[i,M.jog[i].mao[0]]));
+  let melhores=[vivos[0]];
+  vivos.slice(1).forEach(i=>{const r=comparar(top[i],top[melhores[0]],k);if(r>0)melhores=[i];else if(r===0)melhores.push(i)});
+  const bk=vivos.filter(i=>mBkb(i,top[i]));let venc=melhores,poder=[];
+  if(bk.length===1){if(!(melhores.length===1&&melhores[0]===bk[0])){venc=[bk[0]];poder=[bk[0]]}}
+  else if(bk.length>1){venc=bk;poder=bk}
+  poder.forEach(i=>M.jog[i].usado.add(top[i].n));
+  vivos.forEach(i=>M.pote.push(M.jog[i].mao.shift()));M.rodada++;
+  let des=null,quem=venc[0];
+  if(venc.length>1){
+    const com=venc.filter(i=>M.jog[i].mao.length);des={};
+    if(com.length){com.forEach(i=>{des[i]=M.jog[i].mao.shift();M.pote.push(des[i])});quem=com.reduce((a,b)=>des[a].p<des[b].p?a:b)}
+  }
+  const ganhou=M.pote.slice();M.jog[quem].mao.push(...M.pote);M.pote=[];M.vez=quem;
+  return {k,top,vivos,melhores,venc,quem,poder,des,ganhou};
+}
+function mPlacarHTML(){
+  return `<span class="pl" style="--c:var(--ouro)"><i></i>Você <b>${M.jog[0].mao.length}</b></span>`+
+    (fimEm?`<span class="pl" style="padding-left:12px">Tempo <b id="relogio">${restante()}</b></span>`:"");
+}
+function mesaMulti({abertas=false,escolher=false,alvo=null,alvoDe="P",m1="",cls="",m2="",botao="",R=null,chega=false}){
+  const v=VISUAL[M.modo],m=MODOS[M.modo],eu=M.jog[0];
+  const meu=R?R.top[0]:eu.mao[0];
+  const rivais=M.jog.slice(1).map((j,x)=>{const i=x+1,c=R?R.top[i]:j.mao[0],vivo=R?R.vivos.includes(i):!!j.mao.length;
+    const est=R&&vivo?(R.quem===i?"vence":"perde"):"";
+    const val=R&&vivo?`<span class="mt-val${R.quem===i?" ok":""}">${R.k==="p"?c.p+"º":fmt(c[R.k])}</span>`:"";
+    return `<div class="mt-riv${vivo?"":" fora"}${M.vez===i&&!R?" vez":""}"><div class="mt-quem"><img src="${j.src}" alt=""><span>${esc(j.nome)}</span><b>${j.mao.length}</b></div>
+      ${vivo&&c?slot(c,{aberta:false,alvo:R?R.k:alvo,alvoDe,dono:"R",estado:est,qtd:Math.min(2,j.mao.length),chega}):`<div class="mt-fora">Fora</div>`}${val}</div>`}).join("");
+  tela.innerHTML=`<div class="miolo jogo duelo multi">
+  <div class="barra">
+    <div class="emblema" style="--fundo:${v.fundo};--cor:${v.cor}"><span class="disco ic"><img src="arte/ic/${M.modo}.webp" alt=""></span><b>${m.nome}</b></div>
+    <div class="placar">${mPlacarHTML()}<button type="button" class="sair" id="sair"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>Sair</button></div>
+  </div>
+  <div class="mt-rivais" style="--n:${M.jog.length-1}">${rivais}</div>
+  <div class="msg-linha">${escolher?`<div class="sup-rel" id="r-rel" role="timer" aria-label="Tempo para escolher"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19" class="trilho"/><circle cx="22" cy="22" r="19" class="arco"/></svg><b>${SEG_NIVEL[M.nivel]||40}</b><span>seg</span></div>`:""}<div class="mensagem" aria-live="polite"><div class="m1 ${cls}">${m1}</div><div class="m2">${m2}</div></div></div>
+  <div class="mt-eu">${eu.mao.length||R&&R.vivos.includes(0)?`<div class="lado"><div class="quem">${typeof PERFIL!=="undefined"&&PERFIL.nome?`<span class="av av-foto" style="--c:var(--ouro)"><img src="${omdoSrc(PERFIL.av)}" alt=""></span>${esc(PERFIL.nome)}`:"Você"}</div>
+    ${meu?slot(meu,{escolher,alvo:R?R.k:alvo,alvoDe,dono:"P",estado:R?(R.quem===0?"vence":"perde"):"",qtd:Math.min(2,eu.mao.length-(R?0:1)),dica:false,chega})+(meu&&mBkb(0,meu)&&!R?`<span class="poder">Carta Biblikaboom: poder pronto</span>`:""):""}</div>`:`<div class="mt-fora grande">Você ficou sem cartas. Assista ao final!</div>`}</div>
+  <div class="comando">${botao}</div>
+  <p class="dica-baixo">${escolher?"Toque na linha mais forte e depois em Confirmar. Dá para trocar enquanto o tempo corre.":"&nbsp;"}</p>
+  </div>`;
+  if(R)requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll(".mt-riv .interno").forEach(x=>x.classList.remove("fechada"))));
+}
+function mRelogio(){
+  clearInterval(MSEL_T);const T=(SEG_NIVEL[M.nivel]||40)*1000;let fim=performance.now()+T,ult=99,ant=performance.now();
+  MSEL_T=setInterval(()=>{if(F!=="m-escolher"){clearInterval(MSEL_T);return}
+    const ag=performance.now();if(document.querySelector(".confirma")){fim+=ag-ant;ant=ag;return}ant=ag;
+    const rest=Math.max(0,fim-ag),seg=Math.ceil(rest/1000),r=$("#r-rel");
+    if(r){r.style.setProperty("--p",(rest/T).toFixed(3));r.querySelector("b").textContent=seg;r.classList.toggle("urgente",seg<=3)}
+    if(seg!==ult){ult=seg;if(seg<=3&&seg>0)SOM.tic()}
+    if(rest<=0){clearInterval(MSEL_T);const al=[...document.querySelectorAll(".alvo.pode")];if(!al.length)return;
+      const k=ATR_SEL||al[Math.floor(Math.random()*al.length)].dataset.atr;if(!ATR_SEL)SOM.perdeu();mRevelar(k,0)}},100);
+}
+function multiInicio(nAdv){
+  if(!liberar("multi-"+PREF.modo))return;
+  limpar();camada.innerHTML="";J=null;M=multiNovo(PREF.modo,PREF.nivel,nAdv);
+  M.cartas.forEach(c=>{const i=new Image();i.src=img(c)});
+  fimEm=PREF.tempo!=="0"?Date.now()+Number(PREF.tempo)*60000:null;
+  if(fimEm)relogio=setInterval(()=>{const el=$("#relogio");if(el)el.textContent=restante();
+    if(Date.now()>=fimEm&&(F==="m-escolher"||F==="m-robo"))mFim(true)},500);
+  topo();SOM.embaralhar();SOM.volumeMusica(.28);depois(420,mRodada);
+}
+function mRodada(){
+  ATR_SEL=null;const vivos=mVivos();
+  if(vivos.length<=1||!M.jog[0].mao.length)return mFim(false);
+  if(fimEm&&Date.now()>=fimEm)return mFim(true);
+  M.vez=mProxVivo(M.vez);SOM.distribuir();const tok=M.tok=(M.tok||0)+1;
+  if(M.vez===0){
+    F="m-escolher";
+    mesaMulti({escolher:true,chega:true,m1:"Sua vez!",m2:`Escolha um item da sua carta. Vale contra ${vivos.length-1} adversário${vivos.length>2?"s":""}.`});
+    mRelogio();
+  }else{
+    F="m-robo";const j=M.jog[M.vez];
+    mesaMulti({chega:true,m1:`<span class="pensando">${esc(j.nome)} está pensando</span>`,m2:M.jog[0].mao.length?"Enquanto isso, confira a sua carta.":""});
+    depois(1300,()=>{if(F!=="m-robo"||M.tok!==tok)return;const k=mRoboEscolhe(j.mao[0]);SOM.escolher();
+      mesaMulti({alvo:k,alvoDe:"R",m1:esc(j.nome)+" escolheu: "+ATR[k].r,m2:ATR[k].menor?"Vence a menor posição na Bíblia.":"Vence o maior valor."});
+      depois(1300,()=>{if(F==="m-robo"&&M.tok===tok)mRevelar(k,M.vez)})});
+  }
+}
+function mRevelar(k,quemEsc){
+  clearInterval(MSEL_T);ATR_SEL=null;F="m-revelado";
+  const R=mResolver(k);M.ult=R;const eu=R.quem===0,nome=i=>i===0?"Você":esc(M.jog[i].nome);
+  let m1,cls=eu?"ganhou":"perdeu",m2=`${ATR[k].r}: você ${k==="p"?R.top[0].p+"º":fmt(R.top[0][k])}`;
+  if(R.poder.length>1){m1="Biblikaboom duplo!";m2="Mais de uma carta Biblikaboom. A próxima carta decide: menor posição na Bíblia."}
+  else if(R.poder.length===1)m1=eu?"Biblikaboom! Você venceu":"Biblikaboom de "+nome(R.poder[0])+"!";
+  else if(R.venc.length>1)m1=eu?"Empate, e você levou no desempate!":"Empate! "+nome(R.quem)+" levou no desempate";
+  else m1=eu?"Você venceu a rodada!":nome(R.quem)+" venceu a rodada";
+  if(R.des)m2+=` · Desempate pela posição: ${Object.entries(R.des).map(([i,c])=>`${nome(+i)} ${c.p}º`).join(", ")}`;
+  m2+=` · ${eu?"Você leva":nome(R.quem)+" leva"} ${R.ganhou.length} cartas.`;
+  mesaMulti({R,alvoDe:quemEsc===0?"P":"R",m1,cls,m2,botao:`<button type="button" class="botao" id="m-continuar">Continuar</button>`});
+  SOM.virar();
+  if(R.poder.length)boom();else depois(380,()=>{eu?SOM.ganhou():SOM.perdeu()});
+  if(eu&&typeof progEv==="function"){const outras=R.vivos.filter(i=>i!==0).map(i=>R.top[i]);
+    setTimeout(()=>{progEv("rodada",{cartas:[R.top[0],outras[0]],k,poder:R.poder.includes(0)});if(typeof capturar==="function")outras.slice(1).forEach(capturar)},900)}
+  const b=$("#m-continuar");if(b)b.focus({preventScroll:true});
+}
+function mFim(porTempo){
+  const vivos=mVivos();let quem=vivos[0];
+  if(porTempo||vivos.length>1){const mx=Math.max(...M.jog.map(j=>j.mao.length));const top=M.jog.map((j,i)=>i).filter(i=>M.jog[i].mao.length===mx);
+    quem=top.length===1?top[0]:top.reduce((a,b)=>M.jog[a].mao[0].p<M.jog[b].mao[0].p?a:b)}
+  limpar();clearInterval(MSEL_T);F="fim";const g=quem===0;
+  if(typeof progEv==="function"){progEv("partida",{modo:M.modo});if(g)progEv("vitoria",{modo:M.modo})}
+  const j=M.jog[quem];depois(150,()=>{g?SOM.vitoria():SOM.derrota()});
+  const lista=M.jog.map((x,i)=>({i,n:x.eu?"Você":x.nome,c:x.mao.length})).sort((a,b)=>b.c-a.c);
+  camada.innerHTML=`<div class="fim${g?"":" perdeu"}" role="dialog" aria-modal="true" aria-labelledby="fim-t"><div class="caixa">
+    <img src="arte/vencedor.webp" alt="">
+    <h2 id="fim-t">${g?"Você venceu!":esc(j.nome)+" venceu"}</h2>
+    <p>${porTempo?"O tempo acabou. ":""}${lista.map((x,k)=>`${k+1}º ${esc(x.n)}: ${x.c} cartas`).join(" · ")}</p>
+    <div class="botoes"><button type="button" class="botao" id="m-denovo">Revanche</button><button type="button" class="botao sec" id="inicio">Trocar duelo</button></div>
+  </div></div>`;
+  $("#m-denovo").focus();
+}
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.atr&&F==="m-escolher")marcarAtr(b.dataset.atr);
+  else if(b.id==="confirmar-atr"&&F==="m-escolher"&&ATR_SEL)mRevelar(ATR_SEL,0);
+  else if(b.id==="m-continuar"&&F==="m-revelado")mRodada();
+  else if(b.id==="m-denovo"){camada.innerHTML="";multiInicio(M.jog.length-1)}
+});
+document.addEventListener("keydown",e=>{
+  if(F==="m-escolher"){const al=[...document.querySelectorAll(".alvo.pode")];const n="12345".indexOf(e.key);if(n>=0&&al[n]){e.preventDefault();al[n].click()}
+    else if((e.key==="Enter"||e.key===" ")&&ATR_SEL&&!e.target.closest("button")){e.preventDefault();$("#confirmar-atr")?.click()}}
+  else if(F==="m-revelado"&&(e.key==="Enter"||e.key===" ")&&!e.target.closest("button")){e.preventDefault();$("#m-continuar")?.click()}
+});
 
 /* ================= Online fora do Claude: salas ponto a ponto (PeerJS) =================
    Dentro do Claude usamos o banco do próprio Claude. Fora dele (site/app instalado),
@@ -3013,13 +3447,13 @@ function desenhar(d,novo){
   if(d.fase==="escolher"){
     const p=J.P[0],r=J.R[0];if(novo)SOM.distribuir();
     if(J.vez==="P"){
-      mesa({p,r,aberta:false,escolher:true,chega:novo,m1:"Sua vez!",m2:`Escolha um item da sua carta. ${RN()} está esperando.`});
+      ATR_SEL=null;mesa({p,r,aberta:false,escolher:true,chega:novo,m1:"Sua vez!",m2:`Escolha um item da sua carta. ${RN()} está esperando.`});
       const T=(d.seg||40)*1000;ON.fimT=performance.now()+T;ON.ult=99;ON.timer=setInterval(()=>{
         if(document.querySelector(".confirma")){ON.fimT+=100;return}
         const rest=Math.max(0,ON.fimT-performance.now()),seg=Math.ceil(rest/1000),el=$("#r-rel");
         if(el){el.style.setProperty("--p",(rest/T).toFixed(3));el.querySelector("b").textContent=seg;el.classList.toggle("urgente",seg<=3)}
         if(seg!==ON.ult){ON.ult=seg;if(seg<=3&&seg>0)SOM.tic()}
-        if(rest<=0){paraTimer();const al=[...document.querySelectorAll(".alvo.pode")];if(al.length)escolherOnline(al[Math.floor(Math.random()*al.length)].dataset.atr)}
+        if(rest<=0){paraTimer();const al=[...document.querySelectorAll(".alvo.pode")];if(al.length)escolherOnline(ATR_SEL||al[Math.floor(Math.random()*al.length)].dataset.atr)}
       },100);
     }else mesa({p,r,aberta:false,chega:novo,m1:`<span class="pensando">${RN()} está escolhendo</span>`,m2:"Enquanto isso, confira a sua carta."});
     return;
@@ -3035,7 +3469,7 @@ function desenhar(d,novo){
     else if(u.res===-1){m1=RN()+" venceu a rodada";cls="perdeu"}
     else{m1="Empate!";cls="empate";m2+=". A próxima carta decide."}
     J.P.unshift?0:0;
-    mesa({p:cp,r:cr,aberta:false,alvo:k,estP:u.res===1?"vence":u.res===-1?"perde":"",estR:u.res===-1?"vence":u.res===1?"perde":"",m1,cls,m2,mostrarPoderR:true,
+    mesa({p:cp,r:cr,aberta:false,alvo:k,alvoDe:d.ult.por===ON.papel?"P":"R",estP:u.res===1?"vence":u.res===-1?"perde":"",estR:u.res===-1?"vence":u.res===1?"perde":"",m1,cls,m2,mostrarPoderR:true,
       botao:`<button type="button" class="botao" id="on-cont">${u.res===0?"Desempatar":"Continuar"}</button>`});
     requestAnimationFrame(()=>requestAnimationFrame(()=>{const i=document.querySelectorAll(".interno")[1];if(i)i.classList.remove("fechada")}));
     if(novo){SOM.virar();if(u.pUsa||u.rUsa)boom();else depois(380,()=>{cls==="ganhou"?SOM.ganhou():cls==="perdeu"?SOM.perdeu():SOM.empate()})}
@@ -3087,7 +3521,8 @@ document.addEventListener("click",e=>{
   else if(b.id==="on-criar")onlineCriar();
   else if(b.id==="on-entrar")entrarCodigo($("#on-cod").value);
   else if(b.id==="on-copiar"){navigator.clipboard?.writeText(ON.cod).then(()=>{b.textContent="Copiado!"},()=>{b.textContent=ON.cod})}
-  else if(b.dataset.atr&&F==="online")escolherOnline(b.dataset.atr);
+  else if(b.dataset.atr&&F==="online")marcarAtr(b.dataset.atr);
+  else if(b.id==="confirmar-atr"&&F==="online"&&ATR_SEL){const k=ATR_SEL;ATR_SEL=null;escolherOnline(k)}
   else if(b.id==="on-cont")continuarOnline();
   else if(b.id==="on-revanche"){const d=ON.d;const J0=novoJogo(d.modo,"medio");camada.innerHTML="";escrever({estado:estadoDe(J0),fase:"escolher",ult:null,des:null,venc:null,porTempo:null,fimEm:d.dur?Date.now()+d.dur*60000:null})}
   else if(b.id==="on-fim-sair"){camada.innerHTML="";onlineSair();inicio()}
@@ -3549,7 +3984,7 @@ document.addEventListener("click",async e=>{
 /* ================= Progresso da criança: XP, níveis, álbum, medalhas, avatares, desafio do dia, sequência, baú ================= */
 const PROG=(()=>{
   const K="bkb-prog";
-  const base={xp:0,album:{},med:{},vit:0,rod:0,bkb:0,poder:0,part:0,seq:{dia:null,n:0},bau:null,des:{dia:null,c:{},feito:false},novas:0};
+  const base={xp:0,album:{},cap:{},med:{},vit:0,rod:0,bkb:0,poder:0,part:0,seq:{dia:null,n:0},bau:null,des:{dia:null,c:{},feito:false},novas:0};
   let S;try{S=Object.assign({},base,JSON.parse(localStorage.getItem(K)||"{}"))}catch(e){S=Object.assign({},base)}
   const salvar=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}if(typeof ligaSync==="function")ligaSync()};
   return {S,salvar};
@@ -3566,12 +4001,12 @@ const GR_ALBUM=[["pent","Pentateuco"],["hist","Históricos"],["poet","Poéticos"
 const grupoDe=c=>c.g==="atos"||c.g==="apoc"?"atap":c.g;
 const MEDALHAS=[
   {id:"v1",tier:"bronze",ic:"🏆",t:"Primeira vitória",d:"Ganhe sua primeira partida",ok:S=>S.vit>=1},
-  {id:"v10",tier:"prata",ic:"🥇",t:"Campeão",d:"Ganhe 10 partidas",ok:S=>S.vit>=10},
-  {id:"v50",tier:"ouro",ic:"👑",t:"Lenda do Biblikaboom",d:"Ganhe 50 partidas",ok:S=>S.vit>=50},
-  {id:"bk1",tier:"prata",ic:"💥",t:"Biblikaboom!",d:"Feche os 3 grupos no Supremo",ok:S=>S.bkb>=1},
-  {id:"pd",tier:"bronze",ic:"⚡",t:"Poder ativado",d:"Vença uma rodada com uma carta Biblikaboom",ok:S=>S.poder>=1},
-  {id:"s3",tier:"bronze",ic:"🔥",t:"Pegando fogo",d:"Jogue 3 dias seguidos",ok:S=>S.seq.n>=3},
-  {id:"s7",tier:"prata",ic:"🌟",t:"Semana completa",d:"Jogue 7 dias seguidos",ok:S=>S.seq.n>=7},
+  {id:"v10",tier:"prata",ic:"🥇",t:"Campeão",d:"Ganhe 25 partidas",ok:S=>S.vit>=25},
+  {id:"v50",tier:"ouro",ic:"👑",t:"Lenda do Biblikaboom",d:"Ganhe 100 partidas",ok:S=>S.vit>=100},
+  {id:"bk1",tier:"prata",ic:"💥",t:"Biblikaboom!",d:"Vença 5 partidas de Supremo gritando Biblikaboom",ok:S=>S.bkb>=5},
+  {id:"pd",tier:"bronze",ic:"⚡",t:"Poder ativado",d:"Vença 10 rodadas com uma carta Biblikaboom",ok:S=>S.poder>=10},
+  {id:"s3",tier:"bronze",ic:"🔥",t:"Pegando fogo",d:"Jogue 5 dias seguidos",ok:S=>S.seq.n>=5},
+  {id:"s7",tier:"prata",ic:"🌟",t:"Semana completa",d:"Jogue 14 dias seguidos",ok:S=>S.seq.n>=14},
   ...GR_ALBUM.map(([g,n])=>({id:"g-"+g,tier:["hist","prof","cart"].includes(g)?"prata":"bronze",ic:"📜",t:{pent:"Guardião da Lei",hist:"Herói dos Reis",poet:"Coração de Salmista",prof:"Voz dos Profetas",evan:"Pescador de Gente",atap:"Fogo do Espírito",cart:"Mensageiro das Cartas"}[g],d:"Complete os "+n+" no álbum",ok:S=>albumGrupo(g).every(c=>S.album[c.p])})),
   {id:"expert",tier:"ouro",ic:"🎓",t:"Expert da Bíblia",d:"Complete o álbum com os 66 livros",ok:S=>Object.keys(S.album).length>=66,cert:true}
 ];
@@ -3581,7 +4016,7 @@ const DESAFIOS=[
   {id:"rod3",t:"Vença 3 rodadas",meta:3,k:"rod"},
   {id:"pos",t:"Vença uma rodada escolhendo Posição na Bíblia",meta:1,k:"pos"},
   {id:"vit",t:"Ganhe uma partida",meta:1,k:"vit"},
-  {id:"nova2",t:"Coloque 2 cartas novas no álbum",meta:2,k:"nova"},
+  {id:"nova2",t:"Coloque 1 carta nova no álbum",meta:1,k:"nova"},
   {id:"prof",t:"Vença uma rodada com uma carta dos Proféticos",meta:1,k:"prof"},
   {id:"sup",t:"Jogue uma partida de Supremo",meta:1,k:"sup"},
   {id:"cur",t:"Vença 2 rodadas com Números Curiosos",meta:2,k:"cur"},
@@ -3606,23 +4041,34 @@ function ganharXP(n,motivo){const S=PROG.S,antes=nivelDe(S.xp);S.xp+=n;const dep
 function checarMedalhas(){const S=PROG.S;MEDALHAS.forEach(m=>{if(!S.med[m.id]&&m.ok(S)){S.med[m.id]=hoje();toast(`Troféu de ${m.tier}: <b>${m.t}</b>`,{img:`arte/trofeu/${m.id}.webp`,cls:"grande"});SOM.ganhou();S.xp+=40}})}
 function marcarDia(){const S=PROG.S,d=hoje();if(S.seq.dia===d)return;
   S.seq.n=S.seq.dia&&diaN(d)-diaN(S.seq.dia)===1?S.seq.n+1:1;S.seq.dia=d;if(S.seq.n>1)toast(`<b>${S.seq.n} dias seguidos!</b> Continue assim`,{ic:"🔥"})}
+/* álbum: cada livro entra no álbum depois de ser conquistado do adversário em 3 partidas diferentes */
+const CAP_META=3;let CAP_JOGO=null,CAP_VISTOS=new Set();
+function capturar(c){
+  if(!c)return;const S=PROG.S;if(!S.cap)S.cap={};
+  const jogo=typeof SP!=="undefined"&&SP&&F&&String(F).startsWith("sup")?SP:(typeof J!=="undefined"?J:null);
+  if(jogo!==CAP_JOGO){CAP_JOGO=jogo;CAP_VISTOS=new Set()}
+  if(S.album[c.p]||CAP_VISTOS.has(c.p))return;CAP_VISTOS.add(c.p);
+  S.cap[c.p]=(S.cap[c.p]||0)+1;
+  if(S.cap[c.p]>=CAP_META){S.album[c.p]=1;S.novas++;toast(`Nova carta no álbum: <b>${c.n}</b>`,{img:img(c)});S.xp+=15;desafioConta("nova")}
+  else toast(`<b>${c.n}</b>: ${S.cap[c.p]} de ${CAP_META} conquistas para o álbum`,{img:img(c)});
+}
 /* eventos vindos do jogo */
 function progEv(tipo,dados={}){
   if(typeof TUT!=="undefined"&&TUT.on&&tipo!=="rodada")return;
   const S=PROG.S;
   if(tipo==="rodada"){S.rod++;ganharXP(5);desafioConta("rod");
-    (dados.cartas||[]).forEach(c=>{if(c&&!S.album[c.p]){S.album[c.p]=1;S.novas++;toast(`Nova carta no álbum: <b>${c.n}</b>`,{img:img(c)});S.xp+=15;desafioConta("nova")}});
+    capturar(dados.cartas&&dados.cartas[1]);
     const cp=dados.cartas&&dados.cartas[0];if(cp){if(cp.g==="prof")desafioConta("prof");if(cp.g==="evan")desafioConta("evan")}
     if(dados.k==="p")desafioConta("pos");if(dados.k==="cur")desafioConta("cur");if(dados.poder){S.poder++}}
   else if(tipo==="partida"){S.part++;marcarDia();ganharXP(10);if(dados.modo==="supremo")desafioConta("sup")}
   else if(tipo==="vitoria"){S.vit++;ganharXP(30,"pela vitória");desafioConta("vit")}
-  else if(tipo==="biblikaboom"){S.bkb++;ganharXP(60,"Biblikaboom!");(dados.cartas||[]).forEach(c=>{if(!S.album[c.p]){S.album[c.p]=1;toast(`Nova carta no álbum: <b>${c.n}</b>`,{img:img(c)});S.xp+=15;desafioConta("nova")}})}
+  else if(tipo==="biblikaboom"){S.bkb++;ganharXP(60,"Biblikaboom!");(dados.cartas||[]).slice(0,3).forEach(capturar)}
   checarMedalhas();PROG.salvar();
 }
 /* baú do dia: primeira visita do dia · baú do estilo O Mundo de Otávio, suspense e uma carta com o prêmio */
 function bauPremio(){
   const S=PROG.S,falta=CARTAS.filter(c=>!S.album[c.p]);
-  if(falta.length&&Math.random()<.5){const c=falta[Math.floor(Math.random()*falta.length)];return {tipo:"carta",c,xp:15}}
+  if(falta.length&&Math.random()<.25){const c=falta[Math.floor(Math.random()*falta.length)];return {tipo:"carta",c,xp:15}}
   return {tipo:"xp",xp:[20,30,30,40,50][Math.floor(Math.random()*5)]};
 }
 function bauDoDia(){const S=PROG.S,d=hoje();if(S.bau===d||!S.part)return;if(document.querySelector(".bau"))return;
@@ -3677,10 +4123,10 @@ function albumTela(){
   limpar();F="album";camada.innerHTML="";const S=PROG.S,n=Object.keys(S.album).length;
   tela.innerHTML=`<div class="regras-topo"><div class="miolo"><span class="marcas">${logo("110px")}</span><button type="button" class="sair" id="voltar">Voltar</button></div></div>
   <section class="on-capa"><div class="miolo"><h1 class="titulo"><span class="c1">Meu álbum</span><span class="c2">${n} de 66 livros</span></h1>
-    <div class="alb-barra"><i style="width:${n/66*100}%"></i></div><p>Vença rodadas para colecionar os livros da Bíblia. Toque numa carta para ver a curiosidade dela.</p></div></section>
+    <div class="alb-barra"><i style="width:${n/66*100}%"></i></div><p>Para um livro entrar no álbum, você precisa ganhar essa carta do adversário em 3 partidas diferentes. Toque numa carta para ver a curiosidade dela.</p></div></section>
   <section class="on-corpo"><div class="miolo">${GR_ALBUM.map(([g,nome])=>{const cs=albumGrupo(g),t=cs.filter(c=>S.album[c.p]).length;
     return `<h2 class="alb-gt" style="--c:${GRUPOS[g==="atap"?"atos":g][1]}">${nome} <small>${t}/${cs.length}</small>${t===cs.length?" ✔":""}</h2>
-    <div class="alb-grade">${cs.map(c=>S.album[c.p]?`<button type="button" class="alb-c" data-alb="${c.p}"><img src="${img(c)}" alt="${c.n}" loading="lazy"><span>${c.n}</span></button>`:`<div class="alb-c vazio"><span class="alb-q">?</span><span>${c.p}º livro</span></div>`).join("")}</div>`}).join("")}
+    <div class="alb-grade">${cs.map(c=>S.album[c.p]?`<button type="button" class="alb-c" data-alb="${c.p}"><img src="${img(c)}" alt="${c.n}" loading="lazy"><span>${c.n}</span></button>`:`<div class="alb-c vazio"><span class="alb-q">?</span><span>${c.p}º livro</span>${S.cap&&S.cap[c.p]?`<small class="alb-prog">${S.cap[c.p]}/${CAP_META}</small>`:""}</div>`).join("")}</div>`}).join("")}
   </div></section>`;topo();
 }
 function albumCarta(p){const c=cartaP(p);
@@ -3970,11 +4416,11 @@ function iniciar(){
   topo();SOM.embaralhar();SOM.volumeMusica(.28);depois(420,rodada);
 }
 function restante(){if(!fimEm)return "";const s=Math.max(0,Math.ceil((fimEm-Date.now())/1000));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
-function slot(c,{aberta=true,escolher=false,alvo=null,dono,estado="",qtd=0,dica=false,chega=false}){
+function slot(c,{aberta=true,escolher=false,alvo=null,alvoDe="P",dono,estado="",qtd=0,dica=false,chega=false}){
   const alvos=c?ATRIBUTOS.map(a=>{
     const top=(LINHA_Y[a.k]*100-3.3).toFixed(1)+"%";
     if(escolher)return `<button type="button" class="alvo pode" id="atr-${a.k}" data-atr="${a.k}" style="top:${top}" aria-label="Escolher ${a.r}: ${a.k==="p"?c.p+"º":fmt(c[a.k])}"></button>`;
-    if(alvo===a.k)return `<span class="alvo marcado" style="top:${top}"></span>`;
+    if(alvo===a.k)return `<span class="alvo marcado${alvoDe==="R"?" adv":""}" style="top:${top}"></span>`;
     return "";}).join(""):"";
   return `<div class="slot ${estado}">${qtd>1?'<div class="pilha p2"></div>':""}${qtd>0?'<div class="pilha p1"></div>':""}
     <div class="giro ${chega?(dono==="R"?"chega-r":"chega"):""}" ${dono==="P"?"data-tilt":""}><div class="interno${aberta?"":" fechada"}">
@@ -3986,9 +4432,9 @@ function poderHTML(c,dono){
   const gasto=J.usado[dono].has(c.n);
   return `<span class="poder${gasto?" gasto":""}">${gasto?"Poder Biblikaboom usado":"Carta Biblikaboom: poder pronto"}</span>`;
 }
-function mesa({p,r,aberta,escolher=false,alvo=null,estP="",estR="",m1="",cls="",m2="",botao="",mostrarPoderR=false,chega=false}){
+function mesa({p,r,aberta,escolher=false,alvo=null,alvoDe="P",estP="",estR="",m1="",cls="",m2="",botao="",mostrarPoderR=false,chega=false}){
   const v=VISUAL[J.modo],m=MODOS[J.modo];
-  tela.innerHTML=`<div class="miolo jogo">
+  tela.innerHTML=`<div class="miolo jogo duelo">
   <div class="barra">
     <div class="emblema" style="--fundo:${v.fundo};--cor:${v.cor}"><span class="disco ic"><img src="arte/ic/${J.modo}.webp" alt=""></span><b>${m.nome}</b></div>
     <div class="placar">
@@ -4002,13 +4448,13 @@ function mesa({p,r,aberta,escolher=false,alvo=null,estP="",estR="",m1="",cls="",
   <div class="msg-linha">${escolher?`<div class="sup-rel" id="r-rel" role="timer" aria-label="Tempo para escolher"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19" class="trilho"/><circle cx="22" cy="22" r="19" class="arco"/></svg><b>${SEG_NIVEL[PREF.nivel]||40}</b><span>seg</span></div>`:""}<div class="mensagem" aria-live="polite"><div class="m1 ${cls}">${m1}</div><div class="m2">${m2}</div></div></div>
   <div class="mesa">
     <div class="lado"><div class="quem">${typeof PERFIL!=="undefined"&&PERFIL.nome?`<span class="av av-foto" style="--c:var(--ouro)"><img src="${omdoSrc(PERFIL.av)}" alt=""></span>${esc(PERFIL.nome)}`:`<span class="av" style="--c:var(--ouro)">${ICONE_VOCE}</span>Você`}</div>
-      ${slot(p,{escolher,alvo,dono:"P",estado:estP,qtd:J.P.length-1,dica:escolher,chega})}${poderHTML(p,"P")}</div>
+      ${slot(p,{escolher,alvo,alvoDe,dono:"P",estado:estP,qtd:J.P.length-1,dica:escolher,chega})}${poderHTML(p,"P")}</div>
     <div class="vs" aria-hidden="true">VS</div>
     <div class="lado"><div class="quem"><span class="av av-foto" style="--c:var(--lilas)"><img src="${J.rival.src||avatarSrc(J.rival.a)}" alt=""></span>${RN()}</div>
-      ${slot(r,{aberta,alvo,dono:"R",estado:estR,qtd:J.R.length-1,chega})}${mostrarPoderR?poderHTML(r,"R"):""}</div>
+      ${slot(r,{aberta,alvo,alvoDe,dono:"R",estado:estR,qtd:J.R.length-1,chega})}${mostrarPoderR?poderHTML(r,"R"):""}</div>
   </div>
   <div class="comando">${botao}</div>
-  <p class="dica-baixo">${escolher?"Toque na linha da sua carta que você acha mais forte.":"&nbsp;"}</p>
+  <p class="dica-baixo">${escolher?"Toque na linha mais forte e depois em Confirmar. Dá para trocar enquanto o tempo corre.":"&nbsp;"}</p>
   <p class="tv-dica">${escolher?"Controle: setas para escolher a linha e OK para confirmar. Ou as teclas 1 a 5.":"Controle: OK para continuar."}</p>
   </div>`;
 }
@@ -4025,9 +4471,16 @@ function rodTick(){
   if(r){r.style.setProperty("--p",(rest/(RODADA_SEG*1000)).toFixed(3));r.querySelector("b").textContent=seg;r.classList.toggle("urgente",seg<=3)}
   if(seg!==rodUlt){rodUlt=seg;if(seg<=3&&seg>0)SOM.tic()}
   if(rest<=0){rodRelParar();const al=[...document.querySelectorAll(".alvo.pode")];if(!al.length)return;
-    const k=al[Math.floor(Math.random()*al.length)].dataset.atr;J.tempoAcabou=true;SOM.perdeu();revelar(k)}
+    const k=ATR_SEL||al[Math.floor(Math.random()*al.length)].dataset.atr;if(!ATR_SEL){J.tempoAcabou=true;SOM.perdeu()}revelar(k)}
+}
+let ATR_SEL=null;
+function marcarAtr(k){
+  ATR_SEL=k;SOM.escolher();
+  document.querySelectorAll(".alvo.pode").forEach(x=>{const on=x.dataset.atr===k;x.classList.toggle("escolhido",on);x.setAttribute("aria-pressed",on)});
+  const c=document.querySelector(".comando");if(c){c.innerHTML=`<button type="button" class="botao confirmar-atr" id="confirmar-atr">Confirmar: ${ATR[k].r}</button>`;if(!calmo)c.firstChild.animate([{transform:"scale(.8)"},{transform:"scale(1.06)"},{transform:"scale(1)"}],{duration:280})}
 }
 function rodada(){
+  ATR_SEL=null;
   if(!J.R.length)return terminar("P");
   if(!J.P.length)return terminar("R");
   if(fimEm&&Date.now()>=fimEm)return terminar(fimPorTempo(J),true);
@@ -4045,12 +4498,12 @@ function rodada(){
     mesa({p,r,aberta:false,chega:true,m1:`<span class="pensando">${RN()} está pensando</span>`,m2:"Enquanto isso, confira a sua carta."});
     if(TUT.on)tutVezDele();
     depois(1300,()=>{if(F!=="robo")return;const k=roboEscolhe(J);SOM.escolher();
-      mesa({p,r,aberta:false,alvo:k,m1:RN()+" escolheu: "+ATR[k].r,m2:ATR[k].menor?"Vence a menor posição na Bíblia.":"Vence o maior valor."});
+      mesa({p,r,aberta:false,alvo:k,alvoDe:"R",m1:RN()+" escolheu: "+ATR[k].r,m2:ATR[k].menor?"Vence a menor posição na Bíblia.":"Vence o maior valor."});
       depois(1200,()=>{if(F==="robo")revelar(k)});});
   }
 }
 function revelar(k){
-  rodRelParar();F="revelado";const R=resolver(J,k);ULT=R;
+  rodRelParar();const quemEscolheu=J.vez;ATR_SEL=null;F="revelado";const R=resolver(J,k);ULT=R;
   if(R.res===1&&typeof progEv==="function")setTimeout(()=>progEv("rodada",{cartas:[R.cp,R.cr],k,poder:R.pUsa}),900);
   const v=x=>k==="p"?x.p+"º":fmt(x[k]);
   let m1,cls,m2=`${ATR[k].r}: você ${v(R.cp)} × ${RN()} ${v(R.cr)}`;
@@ -4061,7 +4514,7 @@ function revelar(k){
   else if(R.res===1){m1="Você venceu a rodada!";cls="ganhou"}
   else if(R.res===-1){m1=RN()+" venceu a rodada";cls="perdeu"}
   else{m1="Empate!";cls="empate";m2+=". A próxima carta decide."}
-  mesa({p:R.cp,r:R.cr,aberta:false,alvo:k,estP:R.res===1?"vence":R.res===-1?"perde":"",estR:R.res===-1?"vence":R.res===1?"perde":"",m1,cls,m2,mostrarPoderR:true,
+  mesa({p:R.cp,r:R.cr,aberta:false,alvo:k,alvoDe:quemEscolheu,estP:R.res===1?"vence":R.res===-1?"perde":"",estR:R.res===-1?"vence":R.res===1?"perde":"",m1,cls,m2,mostrarPoderR:true,
     botao:`<button type="button" class="botao" id="continuar">${R.res===0?"Desempatar":"Continuar"}</button>`});
   requestAnimationFrame(()=>requestAnimationFrame(()=>{const i=document.querySelectorAll(".interno")[1];if(i)i.classList.remove("fechada")}));
   SOM.virar();
@@ -4126,7 +4579,8 @@ document.addEventListener("click",e=>{
   else if(b.id==="abrir-quiz")quizInicio();
   else if(b.id==="voltar"||b.id==="voltar2"||b.id==="inicio")inicio();
   else if(b.id==="continuar")continuar();
-  else if(b.dataset.atr&&F==="escolher")revelar(b.dataset.atr);
+  else if(b.dataset.atr&&F==="escolher")marcarAtr(b.dataset.atr);
+  else if(b.id==="confirmar-atr"&&F==="escolher"&&ATR_SEL)revelar(ATR_SEL);
 });
 
 
@@ -4155,6 +4609,7 @@ document.addEventListener("keydown",e=>{
   if(F==="escolher"){
     const alvos=[...document.querySelectorAll(".alvo.pode")];if(!alvos.length)return;
     const n="12345".indexOf(e.key);if(n>=0){e.preventDefault();alvos[n].click();return}
+    if((e.key==="Enter"||e.key===" ")&&ATR_SEL&&!e.target.closest(".alvo")){e.preventDefault();const c=$("#confirmar-atr");if(c)c.click();return}
     if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();let i=alvos.indexOf(document.activeElement);
       i=i<0?0:(i+(e.key==="ArrowDown"?1:-1)+alvos.length)%alvos.length;alvos[i].focus();}
   }else if((F==="revelado"||F==="desempate")&&(e.key==="Enter"||e.key===" ")&&!e.target.closest("button")){e.preventDefault();const b=$("#continuar");if(b)b.click()}
@@ -4171,7 +4626,7 @@ function confirmarSaida(){
   document.body.appendChild(d);$("#sair-nao").focus();
 }
 function fecharConfirma(){const d=document.querySelector(".confirma");if(d)d.remove();if(confirmaFoco&&document.contains(confirmaFoco))confirmaFoco.focus({preventScroll:true})}
-document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(document.querySelector(".confirma"))fecharConfirma();else if(["sup","fast","escolher","revelado","desempate","robo"].includes(F)&&document.querySelector("#sair"))confirmarSaida()}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(document.querySelector(".confirma"))fecharConfirma();else if(["sup","fast","escolher","revelado","desempate","robo","m-escolher","m-robo","m-revelado"].includes(F)&&document.querySelector("#sair"))confirmarSaida()}});
 /* ---------- Biblioteca roxa de fundo ---------- */
 function desenharBiblioteca(){
   const cv=$("#biblioteca"),dpr=Math.min(window.devicePixelRatio||1,2),W=innerWidth,H=innerHeight;
@@ -4298,6 +4753,7 @@ function jrRender(){
       <span class="jr-estrelas">${"★".repeat(i+1)}<i>${"★".repeat(2-i)}</i></span><b>${t}</b><span>${sup?["Robôs tranquilos. Ótimo para aprender.","Robôs espertos. Desafio na medida.","Robôs afiados. Para quem conhece a Bíblia!"][i]:JR.com==="amigos"?dA:dB}</span></button>`).join("")}</div>
     ${!sup&&JR.com!=="amigos"?`<div class="jr-tempo"><p class="jr-sub">Duração da partida</p><div class="jr-tempos" role="radiogroup" aria-label="Duração da partida">${[["5","5 min","Rapidinha"],["10","10 min","Partida normal"],["0","Até o fim","Até alguém ficar com todas"]].map(([v,t,dd])=>`<button type="button" class="jr-tp" data-jrtempo="${v}" role="radio" aria-checked="${PREF.tempo===v}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><b>${t}</b><span>${dd}</span></button>`).join("")}</div></div>`:""}
     ${!sup&&JR.com==="amigos"?`<div class="jr-tempo"><p class="jr-sub">Duração da partida</p>${tempoAmHTML("data-jrtempoam","am2")}</div>`:""}
+    ${!sup&&JR.com!=="amigos"?`<div class="jr-tempo"><p class="jr-sub">Quantos adversários</p><div class="jr-qtd" role="radiogroup" aria-label="Quantos adversários">${Array.from({length:MULTI_MAX[modo]-1},(_,i)=>i+1).map(n=>`<button type="button" class="jr-q" data-jrqtd="${n}" role="radio" aria-checked="${(PREF.adv||1)===n}"><b>${n}</b><span>${n===1?"Duelo":(n+1)+" jogadores"}</span></button>`).join("")}</div><p class="jr-nota">${MODOS[modo].nome}: ${CARTAS.filter(MODOS[modo].filtro).length} cartas, até ${MULTI_MAX[modo]} jogadores para cada um começar com pelo menos 9 cartas.</p></div>`:""}
     ${!sup?`<button type="button" class="botao jr-seguir" id="jr-seguir">Continuar</button>`:""}`;
   }else{
     corpo=`<div class="jr-perfil">
@@ -4321,7 +4777,7 @@ function jrIr(){
   const {modo,com,nivel}=JR;fecharComQuem();SOM.brilho();
   if(modo==="supremo"){SUPPREF.nivel=nivel;salvarSup();return com==="amigos"?supOnInicio():supIniciar()}
   PREF.modo=modo;PREF.nivel=nivel;salvarPref();
-  if(com==="amigos")onlineInicio(modo);else iniciar();
+  if(com==="amigos")onlineInicio(modo);else{const n=Math.min(PREF.adv||1,MULTI_MAX[modo]-1);n>1?multiInicio(n):iniciar()}
 }
 function fecharComQuem(){const d=document.querySelector(".cq");if(d)d.remove()}
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||!b.closest(".cq"))return;
@@ -4331,6 +4787,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||
   else if(b.dataset.jrcom){JR.com=b.dataset.jrcom;JR.passo=2;SOM.selecionar();jrRender()}
   else if(b.dataset.jrnivel){JR.nivel=b.dataset.jrnivel;SOM.selecionar();if(document.querySelector(".jr-tempo")){document.querySelectorAll("[data-jrnivel]").forEach(x=>x.setAttribute("aria-checked",x===b))}else{JR.passo=3;jrRender()}}
   else if(b.dataset.jrtempoam!==undefined){PREF.tempoAm=b.dataset.jrtempoam;try{salvarPref()}catch(e){}SOM.selecionar();document.querySelectorAll("[data-jrtempoam]").forEach(x=>x.setAttribute("aria-checked",x===b))}
+  else if(b.dataset.jrqtd!==undefined){PREF.adv=Number(b.dataset.jrqtd);try{salvarPref()}catch(e){}SOM.selecionar();document.querySelectorAll("[data-jrqtd]").forEach(x=>x.setAttribute("aria-checked",x===b))}
   else if(b.dataset.jrtempo!==undefined){PREF.tempo=b.dataset.jrtempo;try{salvarPref()}catch(e){}SOM.selecionar();document.querySelectorAll("[data-jrtempo]").forEach(x=>x.setAttribute("aria-checked",x===b))}
   else if(b.id==="jr-seguir"){SOM.clique();JR.passo=3;jrRender()}
   else if(b.dataset.jrav!==undefined){PERFIL.av=Number(b.dataset.jrav);document.querySelectorAll("[data-jrav]").forEach(x=>x.setAttribute("aria-checked",x===b));$("#jr-img").src=omdoSrc(PERFIL.av);SOM.selecionar();
