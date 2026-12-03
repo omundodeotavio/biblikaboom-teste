@@ -3856,6 +3856,7 @@ window.bkbAssinatura=function(ateISO){ls.set("bkb-assinatura-ate",ateISO||null);
 function liberar(modo){
   if(!PAGO.ativo||ehPremium()||(typeof TUT!=="undefined"&&TUT.on)){bkbConta(modo);return true}
   if(!jaAssinou()&&emDegustacao()){marcarInicio();pagoSelo();bkbConta(modo);return true}
+  if(modo==="mega"){bkbConta(modo);return true} /* depois da degustação, o Duelo Mega contra o computador continua grátis */
   bkbConta("trava");paywall();return false;
 }
 /* Contagem anônima para a Área do desenvolvedor: aparelho (código aleatório), plataforma, idioma, situação e modo jogado.
@@ -3874,7 +3875,7 @@ function pagoSelo(){const cb=document.querySelector("#bkb-codigo");if(cb)cb.hidd
   if(ehPremium()){s.innerHTML=`<b>★</b> Biblikaboom Completo · ${st==="cancelada"?"liberado até":"renova em"} ${dataBR(validaAte())}`;s.classList.add("premium");return}
   s.classList.remove("premium");
   if(st!=="aguardando"&&!jaAssinou()&&emDegustacao()){s.hidden=true;return}
-  s.innerHTML=st==="aguardando"?`Aguardando o pagamento · <b>toque para pagar</b>`:jaAssinou()?`Sua assinatura venceu · <b>renove para continuar</b>`:emDegustacao()?(diasDegusta()>1?`<b>Degustação grátis:</b> mais ${diasDegusta()} dias com tudo liberado!`:`<b>Degustação grátis:</b> hoje é o último dia, jogue à vontade!`):`Quer continuar jogando? <b>Assine por ${reais(PAGO.preco)} por ano</b>`;}
+  s.innerHTML=st==="aguardando"?`Aguardando o pagamento · <b>toque para pagar</b>`:jaAssinou()?`Sua assinatura venceu · <b>renove para continuar</b>`:emDegustacao()?(diasDegusta()>1?`<b>Degustação grátis:</b> mais ${diasDegusta()} dias com tudo liberado!`:`<b>Degustação grátis:</b> hoje é o último dia, jogue à vontade!`):`Duelo Mega grátis · <b>assine por ${reais(PAGO.preco)} por ano e libere tudo</b>`;}
 
 /* ---- tela de assinar ---- */
 const PW_LISTA=`<ul><li>Jogue <b>todos os dias</b>, sem limite</li><li>Todos os modos: Mega, Origem, Revelação, Supremo e Fast</li><li><b>Álbum dos 66 livros</b> com as curiosidades de cada um</li><li>Troféus das missões e certificado de <b>Expert da Bíblia</b></li><li>16 personagens bíblicos para liberar</li><li>Desafio do dia e baú de prêmios</li><li><b>Ranking com os amigos</b> e partidas online</li><li><b>Novidades durante o ano</b>: temporadas, troféus e novas formas de jogar</li></ul>`;
