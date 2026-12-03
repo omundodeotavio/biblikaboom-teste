@@ -3816,7 +3816,7 @@ function vitoriaShow({src,retrato,nome,frase,voce},depois){
 
 /* ================= Assinatura anual do Biblikaboom (R$ 49,90/ano, renovação automática) =================
    Igual ao app O Mundo de Otávio: cobrança pelo Asaas (Pix, boleto ou cartão), função "bkb-assinatura" no Supabase.
-   3 dias de degustação grátis com tudo liberado; depois, só assinantes.
+   7 dias de degustação grátis com tudo liberado; depois, só assinantes.
    O jogo não tem login: quem assina recebe um código de acesso guardado no aparelho (bkb-acesso).
    Em outro aparelho: "Já assinei" com e-mail + CPF.
    A trava só liga quando o servidor diz cobranca_ativa (app_config.bkb_cobranca_ativa). Sem resposta, ninguém é travado. */
@@ -3829,7 +3829,7 @@ function ehPremium(){const v=validaAte();return !!v&&new Date(v+"T23:59:59").get
 function jaAssinou(){return !!ls.get("bkb-acesso")}
 const dataBR=iso=>iso?String(iso).slice(0,10).split("-").reverse().join("/"):"";
 function diaInicio(){return ls.get("bkb-degusta")}
-const DIAS_DEGUSTA=3; function diasDegusta(){const d=diaInicio();if(!d)return DIAS_DEGUSTA;const n=s=>{const [a,m,x]=String(s).split("-").map(Number);return Math.floor(Date.UTC(a,m-1,x)/864e5)};return Math.max(0,DIAS_DEGUSTA-(n(hoje())-n(d)))} function emDegustacao(){return diasDegusta()>0}
+const DIAS_DEGUSTA=7; function diasDegusta(){const d=diaInicio();if(!d)return DIAS_DEGUSTA;const n=s=>{const [a,m,x]=String(s).split("-").map(Number);return Math.floor(Date.UTC(a,m-1,x)/864e5)};return Math.max(0,DIAS_DEGUSTA-(n(hoje())-n(d)))} function emDegustacao(){return diasDegusta()>0}
 function marcarInicio(){if(!diaInicio())ls.set("bkb-degusta",hoje())}
 
 /* ---- conversa com o servidor ---- */
