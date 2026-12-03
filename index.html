@@ -209,6 +209,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--ouro);outline-offse
 .pago-selo{cursor:pointer}
 
 .pf-av.bloq{opacity:.45;filter:grayscale(.8);cursor:not-allowed;position:relative}.pf-av.bloq::after{content:"🔒";position:absolute;top:4px;right:6px;font-size:14px}
+.bkb-cod-wrap{margin:2px 0 0;text-align:center}.bkb-cod-wrap .pw-link{color:var(--ouro);margin-top:0}
 .pw-link{margin-top:8px;background:none;border:0;color:var(--roxo);font:inherit;font-weight:800;font-size:13px;text-decoration:underline;cursor:pointer}
 .pw-letra{margin:6px 0 0;font-size:11px;line-height:1.4;color:#6b5a80;max-width:36ch}
 .pw-de{margin:2px 0 -6px;color:#6b5a80;font-weight:700}.pw-de s{color:#c2185b}
@@ -3813,13 +3814,13 @@ function vitoriaShow({src,retrato,nome,frase,voce},depois){
   o.addEventListener("click",ir);setTimeout(ir,3600);
 }
 
-/* ================= Assinatura anual do Biblikaboom (R$ 39,90/ano, renovação automática) =================
+/* ================= Assinatura anual do Biblikaboom (R$ 49,90/ano, renovação automática) =================
    Igual ao app O Mundo de Otávio: cobrança pelo Asaas (Pix, boleto ou cartão), função "bkb-assinatura" no Supabase.
    3 dias de degustação grátis com tudo liberado; depois, só assinantes.
    O jogo não tem login: quem assina recebe um código de acesso guardado no aparelho (bkb-acesso).
    Em outro aparelho: "Já assinei" com e-mail + CPF.
    A trava só liga quando o servidor diz cobranca_ativa (app_config.bkb_cobranca_ativa). Sem resposta, ninguém é travado. */
-const PAGO={ativo:false,preco:39.9,fn:"https://nfgycataqudorkwnnjxg.supabase.co/functions/v1/bkb-assinatura",chave:"sb_publishable_UYArfoJjJ6kYy4b4IMfUYQ_hQlM05A3",termos:"termos-assinatura.html",sit:null};
+const PAGO={ativo:false,preco:49.9,fn:"https://nfgycataqudorkwnnjxg.supabase.co/functions/v1/bkb-assinatura",chave:"sb_publishable_UYArfoJjJ6kYy4b4IMfUYQ_hQlM05A3",termos:"termos-assinatura.html",sit:null};
 const reais=n=>"R$ "+Number(n).toFixed(2).replace(".",",");
 function hoje(){const d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
 const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
@@ -3866,14 +3867,14 @@ function bkbConta(modo){try{if(typeof TUT!=="undefined"&&TUT.on&&modo!=="trava")
   fetch(PAGO.fn.replace("/functions/v1/bkb-assinatura","/rest/v1/rpc/bkb_ping"),{method:"POST",keepalive:true,headers:{"Content-Type":"application/json",apikey:PAGO.chave,Authorization:"Bearer "+PAGO.chave},
     body:JSON.stringify({p_uid:p2pUid(),p_modo:modo||null,p_info:{plataforma:bkbPlataforma(),instalado:inst,idioma:(navigator.language||"").slice(0,10),situacao:bkbSituacao(),cortesia:ls.get("bkb-cortesia")||null,degusta:diaInicio()?diaInicio().split("-").map((x,i)=>i?x.padStart(2,"0"):x).join("-"):null}})}).catch(()=>{})}catch(e){}}
 setTimeout(()=>bkbConta(null),4000);
-function pagoSelo(){const s=document.querySelector("#pago-selo");if(!s)return;
+function pagoSelo(){const cb=document.querySelector("#bkb-codigo");if(cb)cb.hidden=!PAGO.ativo||ehPremium();const s=document.querySelector("#pago-selo");if(!s)return;
   if(!PAGO.ativo&&!ehPremium()){s.hidden=true;return}s.hidden=false;
   const st=PAGO.sit&&PAGO.sit.status;
   if(ehPremium()&&st==="cortesia"){s.innerHTML=`<b>★</b> Biblikaboom Completo · cortesia`;s.classList.add("premium");return}
   if(ehPremium()){s.innerHTML=`<b>★</b> Biblikaboom Completo · ${st==="cancelada"?"liberado até":"renova em"} ${dataBR(validaAte())}`;s.classList.add("premium");return}
   s.classList.remove("premium");
   if(st!=="aguardando"&&!jaAssinou()&&emDegustacao()){s.hidden=true;return}
-  s.innerHTML=st==="aguardando"?`Aguardando o pagamento · <b>toque para pagar</b>`:jaAssinou()?`Sua assinatura venceu · <b>renove para continuar</b>`:emDegustacao()?(diasDegusta()>1?`<b>Degustação grátis:</b> mais ${diasDegusta()} dias com tudo liberado!`:`<b>Degustação grátis:</b> hoje é o último dia, jogue à vontade!`):`Quer continuar jogando? <b>Assine por R$ 39,90 por ano</b>`;}
+  s.innerHTML=st==="aguardando"?`Aguardando o pagamento · <b>toque para pagar</b>`:jaAssinou()?`Sua assinatura venceu · <b>renove para continuar</b>`:emDegustacao()?(diasDegusta()>1?`<b>Degustação grátis:</b> mais ${diasDegusta()} dias com tudo liberado!`:`<b>Degustação grátis:</b> hoje é o último dia, jogue à vontade!`):`Quer continuar jogando? <b>Assine por ${reais(PAGO.preco)} por ano</b>`;}
 
 /* ---- tela de assinar ---- */
 const PW_LISTA=`<ul><li>Jogue <b>todos os dias</b>, sem limite</li><li>Todos os modos: Mega, Origem, Revelação, Supremo e Fast</li><li><b>Álbum dos 66 livros</b> com as curiosidades de cada um</li><li>Troféus das missões e certificado de <b>Expert da Bíblia</b></li><li>16 personagens bíblicos para liberar</li><li>Desafio do dia e baú de prêmios</li><li><b>Ranking com os amigos</b> e partidas online</li><li><b>Novidades durante o ano</b>: temporadas, troféus e novas formas de jogar</li></ul>`;
@@ -3891,10 +3892,10 @@ function paywall(){
     <h2 id="pw-t">${jaAssinou()?"Que saudade!":"Que jogador!"}</h2>
     <p class="pw-sub">${jaAssinou()?"A sua assinatura do Biblikaboom venceu. Renove e continue de onde parou: seus troféus, álbum e personagens estão guardados.":"Quer continuar jogando? Assine o Biblikaboom Completo e jogue o ano inteiro, com todos os modos, troféus e o álbum dos 66 livros."}</p>
     <div class="pw-oferta"><span class="pw-selo">Biblikaboom Completo</span>${PW_LISTA}
-      <p class="pw-preco">${reais(PAGO.preco)}<small> por ano</small></p><span class="pw-lanc">menos de R$ 3,40 por mês</span>
+      <p class="pw-preco">${reais(PAGO.preco)}<small> por ano</small></p><span class="pw-lanc">menos de ${reais(Math.ceil(PAGO.preco/12*10)/10)} por mês</span>
       <button type="button" class="botao" id="pw-assinar">${jaAssinou()?"Renovar por 1 ano":"Assinar por 1 ano"}</button>
       <button type="button" class="pw-link" id="pw-ja">Já assinei: liberar neste aparelho</button>
-      <button type="button" class="pw-link" id="pw-cod">Tenho um código de cortesia</button>
+      <button type="button" class="pw-link" id="pw-cod">Tenho um código</button>
       <p class="pw-letra">Assinatura anual com renovação automática de ${reais(PAGO.preco)} por ano. Cancele quando quiser pelo próprio jogo; nos primeiros 7 dias depois do pagamento, você recebe o valor de volta.</p></div>`);
   SOM.brilho();
 }
@@ -3929,7 +3930,7 @@ function pwJaAssinei(){
       <p class="pw-erro" id="pw-erro" role="alert"></p><button type="submit" class="botao">Liberar neste aparelho</button></form>`);
 }
 function pwCortesia(){
-  pwCaixa(`<h2 id="pw-t">Código de cortesia</h2><p class="pw-sub">Digite o código que você recebeu.</p>
+  pwCaixa(`<h2 id="pw-t">Tenho um código</h2><p class="pw-sub">Digite o código que você recebeu.</p>
     <form class="pw-form" id="pw-form-cod" novalidate>
       <label>Código<input id="pw-codigo" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="30" required style="text-transform:uppercase;letter-spacing:.08em"></label>
       <p class="pw-erro" id="pw-erro" role="alert"></p><button type="submit" class="botao">Liberar o jogo</button></form>`);
@@ -3969,6 +3970,7 @@ document.addEventListener("submit",async e=>{
     }catch(err){pwErro(err.message)}}
 });
 document.addEventListener("click",async e=>{
+  if(e.target.closest("#bkb-codigo")){SOM.clique();pwCortesia();return}
   if(e.target.closest("#pago-selo")&&PAGO.ativo){SOM.clique();(ehPremium()||jaAssinou())?pwMinha():paywall();return}
   const b=e.target.closest("button");if(!b||!b.closest(".paywall"))return;if(b.type==="submit")return;e.stopImmediatePropagation();SOM.clique();
   if(b.id==="pw-fechar"){document.querySelector(".paywall").remove();pagoSelo();if(F!=="inicio"&&!ehPremium())inicio()}
@@ -4314,6 +4316,7 @@ function inicio(){
 
   <section class="faixa-roxa pos-hero"><div class="miolo">
     <p class="pago-selo" id="pago-selo"></p>
+    <p class="bkb-cod-wrap"><button type="button" class="pw-link" id="bkb-codigo" hidden>Tenho um código</button></p>
     ${typeof progFaixaHTML==="function"?progFaixaHTML():""}
     <h2 class="titulo"><span class="c1">Escolha o</span><span class="c2">seu duelo</span></h2>
     <div class="modos">${Object.entries(MODOS).map(([k,m])=>{const v=VISUAL[k];return `
