@@ -953,6 +953,59 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--ouro);outline-offse
 .qz-confete i{position:absolute;top:-30px;left:var(--x);animation:qzcai var(--d) var(--a) cubic-bezier(.2,.6,.4,1) forwards;opacity:0}
 @keyframes qzcai{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:1;transform:translate(var(--dx),110vh) rotate(var(--r))}}
 @media (prefers-reduced-motion:reduce){.qz-rev{animation:none!important}.qz-pisca{animation-duration:.01s}}
+
+/* ---------- Quizzes de época (Natal e Páscoa) ---------- */
+:root.quiz-natal .quiz-fundo{background:
+  linear-gradient(180deg,#0b1430 0,#0b1430 calc(150px + env(safe-area-inset-top,0px)),rgba(11,20,48,0) calc(230px + env(safe-area-inset-top,0px))),
+  linear-gradient(0deg,rgba(6,12,32,.96) 0%,rgba(6,12,32,.75) 38%,rgba(6,12,32,0) 62%),
+  url("arte/quiz-palco-natal.webp") 18% calc(140px + env(safe-area-inset-top,0px))/auto 54vh no-repeat,#0b1430}
+:root.quiz-pascoa .quiz-fundo{background:
+  linear-gradient(180deg,#2c1a46 0,#2c1a46 calc(150px + env(safe-area-inset-top,0px)),rgba(44,26,70,0) calc(230px + env(safe-area-inset-top,0px))),
+  linear-gradient(0deg,rgba(30,16,44,.96) 0%,rgba(30,16,44,.75) 38%,rgba(30,16,44,0) 62%),
+  url("arte/quiz-palco-pascoa.webp") 18% calc(140px + env(safe-area-inset-top,0px))/auto 54vh no-repeat,#2c1a46}
+@media (min-width:1000px) and (min-aspect-ratio:5/4){
+  /* a arte de época é 16:9: fica presa embaixo e à esquerda, sem crescer demais, para o Otávio não ficar atrás das perguntas */
+  :root.quiz-natal .quiz-fundo{background:linear-gradient(90deg,rgba(6,12,32,0) 0%,rgba(6,12,32,0) 30%,rgba(6,12,32,.45) 54%,rgba(6,12,32,.62) 100%),linear-gradient(180deg,#0b1430 0,rgba(11,20,48,0) calc(100% - max(90vh,56.25vw) + 12vh)),url("arte/quiz-palco-natal.webp") left bottom/auto max(90vh,56.25vw) no-repeat,#0b1430}
+  :root.quiz-pascoa .quiz-fundo{background:linear-gradient(90deg,rgba(30,16,44,0) 0%,rgba(30,16,44,0) 30%,rgba(30,16,44,.45) 54%,rgba(30,16,44,.6) 100%),linear-gradient(180deg,#2c1a46 0,rgba(44,26,70,0) calc(100% - max(90vh,56.25vw) + 12vh)),url("arte/quiz-palco-pascoa.webp") left bottom/auto max(90vh,56.25vw) no-repeat,#2c1a46}
+  :root.quiz-natal #quiz .app,:root.quiz-pascoa #quiz .app{padding-left:clamp(280px,33vw,700px)!important}
+}
+.qz-enfeite{display:none;position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+:root.quiz-natal .qz-enfeite,:root.quiz-pascoa .qz-enfeite{display:block}
+.qz-enfeite::before{content:"";position:absolute;inset:0 0 45% 0;background:
+  radial-gradient(circle,#fff 0 1.5px,transparent 2.5px) 12% 18%/170px 130px,
+  radial-gradient(circle,#ffe9a8 0 1px,transparent 2px) 60% 8%/110px 90px,
+  radial-gradient(circle,#fff 0 1px,transparent 2px) 30% 40%/230px 160px;opacity:.55;animation:qzpisc 3.2s ease-in-out infinite alternate}
+:root.quiz-pascoa .qz-enfeite::before{opacity:.25}
+@keyframes qzpisc{to{opacity:.15}}
+.qz-enfeite i{position:absolute;top:-24px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;
+  background:radial-gradient(circle,#fffbe6 0 22%,rgba(255,214,102,.85) 40%,rgba(255,214,102,0) 70%);
+  animation:qzcaibrilho var(--d) linear var(--a) infinite;opacity:0}
+:root.quiz-pascoa .qz-enfeite i{background:radial-gradient(circle,#fff 0 22%,rgba(255,236,190,.8) 40%,rgba(255,236,190,0) 70%)}
+@keyframes qzcaibrilho{0%{transform:translate(0,0);opacity:0}12%{opacity:.95}85%{opacity:.6}100%{transform:translate(var(--dx),108vh);opacity:0}}
+@media (prefers-reduced-motion:reduce){.qz-enfeite i{display:none}.qz-enfeite::before{animation:none}}
+:root.quiz-natal #quiz .qz-marca span{color:#ffd76a}
+:root.quiz-pascoa #quiz .qz-marca span{color:#ffe7a3}
+:root.quiz-natal .qz-perg{box-shadow:0 8px 0 var(--tinta),0 0 70px rgba(255,214,102,.45)}
+:root.quiz-natal .qz-perg::before{content:"★";background:#ffd76a;color:#b3122e;font-size:30px}
+:root.quiz-pascoa .qz-perg{box-shadow:0 8px 0 var(--tinta),0 0 70px rgba(255,231,163,.5)}
+:root.quiz-natal .qz-op:nth-child(1){--cor:#c8243c}:root.quiz-natal .qz-op:nth-child(2){--cor:#1f8a4c}:root.quiz-natal .qz-op:nth-child(3){--cor:#2b5fc0}:root.quiz-natal .qz-op:nth-child(4){--cor:#d98a12}
+:root.quiz-pascoa .qz-op:nth-child(1){--cor:#8a4fd0}:root.quiz-pascoa .qz-op:nth-child(2){--cor:#2fa35a}:root.quiz-pascoa .qz-op:nth-child(3){--cor:#e8851f}:root.quiz-pascoa .qz-op:nth-child(4){--cor:#d9447f}
+:root.quiz-natal .qz-lado{background:rgba(10,22,54,.86);border-color:#2c4a86}
+:root.quiz-natal .qz-seg,:root.quiz-natal #quiz .icone{background:#102552;border-color:#2c4a86}
+:root.quiz-natal .qz-rev{background:radial-gradient(ellipse at 50% 0%,#1d4a8a 0%,#0b1838 72%)!important}
+:root.quiz-natal .qz-luzes{background:radial-gradient(circle,#ffd76a 0 3px,transparent 4px) 0 0/28px 28px,radial-gradient(circle,#ff5a6e 0 3px,transparent 4px) 14px 14px/28px 28px}
+:root.quiz-pascoa .qz-lado{background:rgba(48,28,74,.86);border-color:#6a4a92}
+:root.quiz-pascoa .qz-rev{background:radial-gradient(ellipse at 50% 0%,#7a4aa8 0%,#2e1848 72%)!important}
+.qz-seg.qz-tipos{border-radius:18px}.qz-seg.qz-tipos button{flex:1 1 40%;border-radius:14px}
+.qz-tipos .qz-gratis{font-size:10px;font-weight:900;letter-spacing:.04em;margin-left:4px;padding:1px 6px;border-radius:99px;background:#1f8a4c;color:#fff;vertical-align:1px}
+.qz-confete i.estrela{clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);border-radius:0!important}
+.outro.outro-natal{grid-column:1/-1;grid-template-columns:minmax(0,320px) minmax(0,1fr)!important;background:linear-gradient(135deg,#0e1d45,#1b3a7a 60%,#7a1e2e);color:#fff;border-color:var(--tinta);position:relative}
+.outro.outro-natal img.outro-ic{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;border:3px solid #ffd76a;filter:none;box-shadow:0 0 30px rgba(255,214,102,.45)}
+.outro.outro-natal h3{color:#ffd76a;-webkit-text-stroke:.04em var(--tinta);paint-order:stroke fill}
+.outro.outro-natal p{color:#e8eeff}
+.outro-natal .selo-presente{display:inline-block;margin-bottom:6px;font:900 12px var(--texto);letter-spacing:.06em;text-transform:uppercase;background:#c8243c;color:#fff;border:2px solid #fff;border-radius:99px;padding:3px 10px;rotate:-2deg}
+.outro-natal .botao{background:linear-gradient(180deg,#ffe08a,#f7b52c)}
+@media (max-width:720px){.outro.outro-natal{grid-template-columns:1fr!important}}
 /* ---------- Fast ---------- */
 #fast{--roxo-fundo:#1f1033;--roxo-carta:#2e1a4a;--roxo-linha:#4a3270;--ftexto:#f6f0ff;--laranja:#ff8a1f;--display:var(--cartoon);--corpo:var(--texto);color:var(--ftexto)}
 #fast .app{padding-left:0;padding-right:0}
@@ -1839,6 +1892,7 @@ const SOM=(()=>{
     brilho(){const t=t0();[88,91,95,100,103].forEach((n,i)=>tom(N(n),{t:t+i*.045,dur:.4,tipo:"sine",vol:.08}))},
     vitoria(){const t=t0();const m=[[72,.0],[76,.12],[79,.24],[84,.36],[79,.52],[84,.62]];m.forEach(([n,d])=>tom(N(n),{t:t+d,dur:.35,tipo:"square",vol:.09}));
       [60,64,67,72].forEach(n=>tom(N(n),{t:t+.62,dur:1.2,tipo:"triangle",vol:.12}));ruido({t:t+.62,dur:1,vol:.12,f:7000,q:.5})},
+    sinos(){const t=t0();[[96,0],[91,.12],[88,.24],[84,.36],[91,.5],[96,.62]].forEach(([n,d])=>{tom(N(n),{t:t+d,dur:1.1,tipo:"sine",vol:.09});tom(N(n)*2.76,{t:t+d,dur:.35,tipo:"sine",vol:.025})})},
     derrota(){const t=t0();[[67,0],[66,.25],[65,.5],[64,.75]].forEach(([n,d])=>tom(N(n),{t:t+d,dur:.32,tipo:"triangle",vol:.16,det:-15}));tom(N(52),{t:t+1,dur:.9,tipo:"sine",vol:.18})}
   };
   /* trilha: suave e acolhedora (Fá maior, 84 bpm): piano elétrico, pad quente, baixo macio e uma melodia de sininho que aparece de vez em quando */
@@ -1864,7 +1918,7 @@ const SOM=(()=>{
     g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.018,t+.9);g.gain.setValueAtTime(.018,t+dur-.4);g.gain.linearRampToValueAtTime(0,t+dur+.6);
     o.connect(g);g.connect(padBus);o.start(t);o.stop(t+dur+.7)})})}
   function agenda(){
-    prepararTrilha();
+    prepararTrilha();if(tema==="natal")return agendaNatal();
     while(proxTempo<ctx.currentTime+.3){
       const bar=Math.floor(passo/8),c=bar%8,i=passo%8,t=proxTempo,[baixo,ac]=PROG[c],volta=Math.floor(bar/8)%4;
       if(i===0){pad(ac,t,SEM*8);nota(N(baixo),{t,dur:SEM*5,vol:.16,ataque:.02,molhado:.1})}
@@ -1874,6 +1928,23 @@ const SOM=(()=>{
       if(volta>=1){const m=FRASES[c][i];if(m){nota(N(m+12),{t,dur:1.3,vol:.032,ataque:.006,molhado:.9});nota(N(m+24),{t,dur:.5,vol:.008,ataque:.003,molhado:.9})}}
       if(volta!==3&&i%2===1)ruido({t,dur:.05,vol:.012,tipo:"highpass",f:8000,q:.4,bus:busMus});
       proxTempo+=SEM;passo++;
+    }
+  }
+  /* trilha de Natal: Noite Feliz (Franz Gruber, 1818, domínio público) em 6/8, com sininhos */
+  let tema=null;const NSEM=60/50/6;
+  const ACN={C:[48,[60,64,67]],G:[43,[59,62,65,67]],F:[41,[60,65,69]]};
+  const NOITE=[["C",{0:67,3:69,4:67,6:64}],["C",{0:67,3:69,4:67,6:64}],["G",{0:74,4:74,6:71}],["C",{0:72,4:72,6:67}],
+    ["F",{0:69,4:69,6:72,9:71,10:69}],["C",{0:67,3:69,4:67,6:64}],["F",{0:69,4:69,6:72,9:71,10:69}],["C",{0:67,3:69,4:67,6:64}],
+    ["G",{0:74,4:74,6:77,9:74,10:71}],["C",{0:72,6:76}],["C",{0:72,3:67,4:64,6:67,9:65,10:62}],["C",{0:60}],["F",{}],["G",{}]];
+  function agendaNatal(){
+    while(proxTempo<ctx.currentTime+.3){
+      const bar=Math.floor(passo/12)%NOITE.length,i=passo%12,t=proxTempo,[cn,mel]=NOITE[bar],[baixo,ac]=ACN[cn];
+      if(i===0){pad(ac,t,NSEM*12);nota(N(baixo),{t,dur:NSEM*8,vol:.15,ataque:.02,molhado:.1})}
+      if(i===6)nota(N(baixo+7),{t,dur:NSEM*5,vol:.07,ataque:.02,molhado:.1});
+      if(i%2===0){const k=[0,1,2,1,2,1][i/2];piano(ac[k%ac.length]+12,t,i===0?.04:.026)}
+      const m=mel[i];if(m){nota(N(m+12),{t,dur:2,vol:.05,ataque:.006,molhado:.8});nota(N(m+24),{t,dur:.6,vol:.012,ataque:.003,molhado:.9})}
+      if(i===3||i===9)ruido({t,dur:.06,vol:.01,tipo:"highpass",f:9000,q:.5,bus:busMus});
+      proxTempo+=NSEM;passo++;
     }
   }
   function musica(lig){
@@ -1886,6 +1957,7 @@ const SOM=(()=>{
   const api={};
   Object.keys(fx).forEach(k=>api[k]=()=>{if(!fxOn)return;if(!iniciar())return;try{fx[k]()}catch(e){}});
   api.iniciar=iniciar;api.volumeMusica=volumeMusica;
+  api.tema=t=>{t=t==="natal"?t:null;if(t!==tema){tema=t;passo=0}};
   api.alternarMusica=()=>{musOn=!musOn;salvar();if(iniciar())musica(musOn);return musOn};
   api.alternarFx=()=>{fxOn=!fxOn;salvar();if(iniciar())busFx.gain.setTargetAtTime(fxOn?.8:0,ctx.currentTime,.05);return fxOn};
   api.estado=()=>({mus:musOn,fx:fxOn});
@@ -2568,6 +2640,20 @@ let FAST_WL=null;
 function fastInicio(){document.documentElement.classList.remove("fast-tv");if(!liberar("fast"))return;limpar();F="fast";camada.innerHTML="";SOM.volumeMusica(.35);FAST.montar();topo();}
 
 /* ================= Quiz Bíblico (ao vivo, com líder, times e cronômetro) ================= */
+/* ================= Quizzes de época =================
+   Para LIGAR ou DESLIGAR um quiz de época, troque "ligado" (true/false).
+   "desde" (opcional, AAAA-MM-DD) liga sozinho a partir dessa data. "ate" (opcional) desliga sozinho depois dessa data.
+   "gratis": true deixa o quiz aberto para todos, mesmo sem assinatura (presente).
+   Para ver um quiz desligado antes de abrir para todos: app.biblikaboom.com/?previa=pascoa */
+const TEMAS={
+  natal:{nome:"Natal",titulo:"Quiz de Natal",ligado:true,gratis:true},
+  pascoa:{nome:"Páscoa",titulo:"Quiz de Páscoa",ligado:false,desde:null,gratis:false}
+};
+function temaLigado(k){const t=TEMAS[k];if(!t)return false;
+  try{if(new URLSearchParams(location.search).get("previa")===k)return true}catch(e){}
+  const d=new Date(),h=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+  if(t.ate&&h>t.ate)return false;
+  return !!t.ligado||(!!t.desde&&h>=t.desde)}
 const QUIZ=(()=>{
 /* [pergunta, [alternativas, a primeira é a certa], referência, por quê] */
 /* [pergunta, [alternativas, a primeira é a certa], referência, por quê, (carta)] · revisadas */
@@ -2868,18 +2954,95 @@ const Q={"facil":[["Quem construiu uma arca enorme para salvar a família e os a
 ["A quantos amigos a terceira carta de João foi enviada?",["1","2","3","12"],"3 João vs.1-2","Na carta de 3 João, o número curioso é 1: amigo a quem a terceira carta de João foi enviada. Confira em 3 João vs.1-2.",64],
 ["Quantas gerações houve de Adão até Enoque?",["7","3","10","12"],"Judas v.14","Na carta de Judas, o número curioso é 7: gerações de Adão até Enoque. Confira em Judas v.14.",65],
 ["Quantos portões tem a nova Jerusalém?",["12","7","4","24"],"Apocalipse 21.12","Na carta de Apocalipse, o número curioso é 12: portões da nova Jerusalém. Confira em Apocalipse 21.12.",66]]};
+/* Quizzes de época: Natal e Páscoa. Referências e explicações com base na NTLH. Formato igual ao dos outros bancos. */
+Q.natal=[["Em que cidade Jesus nasceu?",["Belém","Nazaré","Jerusalém","Jericó"],"Lucas 2.4-7","José e Maria saíram de Nazaré e foram até Belém, a cidade de Davi. Foi lá que Jesus nasceu, como os profetas tinham anunciado."],
+["Qual anjo levou a Maria a notícia de que ela seria a mãe de Jesus?",["Gabriel","Miguel","Rafael","Um anjo sem nome"],"Lucas 1.26-31","Deus enviou o anjo Gabriel a Nazaré. Ele disse a Maria que ela ia ter um filho e que daria a ele o nome de Jesus."],
+["Em que cidade Maria morava quando o anjo apareceu para ela?",["Nazaré","Belém","Cafarnaum","Jerusalém"],"Lucas 1.26-27","Maria morava em Nazaré, uma cidade pequena da Galileia. Ela estava noiva de José, um descendente do rei Davi."],
+["Que nome o anjo mandou dar ao bebê?",["Jesus","Emanuel","Davi","João"],"Mateus 1.21","O anjo disse a José que o menino se chamaria Jesus, porque ele salvaria o seu povo dos seus pecados."],
+["Onde Maria deitou o bebê Jesus depois que ele nasceu?",["Numa manjedoura","Num berço de ouro","Numa cama do palácio","Num cesto no rio"],"Lucas 2.7","Maria enrolou o bebê em panos e o deitou numa manjedoura, o cocho onde os animais comiam. O Rei dos reis nasceu num lugar bem simples."],
+["Por que Maria colocou Jesus numa manjedoura?",["Não havia lugar para eles na pensão","Era costume dos reis","Os pastores pediram","O anjo mandou"],"Lucas 2.7","Belém estava cheia de gente por causa do recenseamento e não havia lugar para eles na pensão. Jesus chegou ao mundo de um jeito humilde."],
+["Quem recebeu primeiro a notícia do nascimento de Jesus, dada por um anjo?",["Pastores que cuidavam das ovelhas","Os sacerdotes do Templo","O rei Herodes","Os soldados romanos"],"Lucas 2.8-11","Naquela noite, pastores cuidavam dos rebanhos no campo. Um anjo apareceu e anunciou uma notícia de grande alegria para todo o povo."],
+["Que sinal o anjo deu aos pastores para encontrarem o Salvador?",["Um bebê enrolado em panos, deitado numa manjedoura","Uma coroa brilhando no céu","Um trovão sobre a cidade","Um cordeiro branco na porta"],"Lucas 2.12","O anjo disse que eles iam encontrar um bebê enrolado em panos e deitado numa manjedoura. E foi assim mesmo que os pastores o encontraram."],
+["Como o anjo chamou o bebê quando falou com os pastores?",["O Salvador, o Cristo, o Senhor","O novo rei de Roma","O grande sacerdote","O profeta Elias"],"Lucas 2.11","O anjo anunciou que na cidade de Davi tinha nascido o Salvador, que é Cristo, o Senhor. Era a boa notícia que o povo esperava havia séculos."],
+["O que a multidão de anjos cantava depois do anúncio aos pastores?",["Glória a Deus nas alturas e paz na terra","Viva o rei Herodes","Santo, santo é o Templo","Acordem, pastores, acordem"],"Lucas 2.13-14","De repente, apareceu uma multidão de anjos louvando a Deus. Eles cantavam glória a Deus nas maiores alturas e paz na terra para as pessoas a quem ele quer bem."],
+["O que os pastores fizeram depois de ver o menino Jesus?",["Contaram a todos e voltaram louvando a Deus","Ficaram calados com medo","Voltaram a dormir","Foram avisar o rei Herodes"],"Lucas 2.17-20","Os pastores contaram o que o anjo tinha dito sobre o menino, e todos ficaram admirados. Depois voltaram para o campo louvando a Deus."],
+["O que Maria fazia com tudo o que estava acontecendo?",["Guardava tudo no coração e pensava muito","Escrevia num livro","Contava só para José","Esquecia logo"],"Lucas 2.19","Maria guardava todas essas coisas no coração e pensava muito nelas. Ela sabia que Deus estava fazendo algo muito especial."],
+["O que guiou os visitantes do Oriente até Jesus?",["Uma estrela","Um anjo montado num camelo","Um mapa antigo","Uma nuvem de fogo"],"Mateus 2.1-2,9","Os visitantes do Oriente viram a estrela do menino e vieram adorá-lo. A estrela foi na frente deles e parou em cima do lugar onde o menino estava."],
+["Quais presentes os visitantes do Oriente deram a Jesus?",["Ouro, incenso e mirra","Ouro, prata e bronze","Pão, vinho e azeite","Roupas, sandálias e brinquedos"],"Mateus 2.11","Eles se ajoelharam, adoraram o menino e abriram os seus cofres. Ofereceram ouro, incenso e mirra, presentes dignos de um rei."],
+["De onde vieram os visitantes que seguiram a estrela?",["Do Oriente","Do Egito","De Roma","Da Grécia"],"Mateus 2.1","A Bíblia diz que eles vieram do Oriente, de longe. Eram homens que estudavam as estrelas e foram a Jerusalém perguntar pelo rei que tinha nascido."],
+["Quando os visitantes do Oriente encontraram Jesus, onde ele estava?",["Numa casa, com Maria, a sua mãe","Ainda na manjedoura","No Templo de Jerusalém","No palácio de Herodes"],"Mateus 2.11","Mateus conta que eles entraram na casa e viram o menino com Maria. Por isso muita gente acredita que a visita foi algum tempo depois do nascimento."],
+["Qual rei ficou preocupado quando soube que o Rei dos judeus tinha nascido?",["Herodes","Davi","Salomão","Faraó"],"Mateus 2.1-3","Herodes governava a Judeia e ficou muito preocupado com a notícia. Ele tinha medo de perder o trono para o menino."],
+["Por que os visitantes do Oriente voltaram para casa por outro caminho?",["Deus os avisou num sonho para não voltar a Herodes","A estrela sumiu","O caminho estava alagado","Queriam conhecer outras cidades"],"Mateus 2.12","Herodes queria saber onde estava o menino para matá-lo. Deus avisou os visitantes num sonho, e eles voltaram por outro caminho."],
+["Para onde José fugiu com Maria e o menino Jesus?",["Egito","Babilônia","Roma","Nínive"],"Mateus 2.13-14","Um anjo apareceu a José num sonho e mandou fugir para o Egito, porque Herodes ia procurar o menino. José levantou de noite e partiu com a família."],
+["Depois que voltaram do Egito, em que cidade a família de Jesus foi morar?",["Nazaré","Belém","Jerusalém","Betânia"],"Mateus 2.22-23","Depois da morte de Herodes, a família voltou e foi morar em Nazaré, na Galileia. Por isso Jesus ficou conhecido como Jesus de Nazaré."],
+["O nome Emanuel, dado a Jesus, quer dizer o quê?",["Deus está conosco","Deus é forte","Filho do rei","Luz do mundo"],"Mateus 1.23","Mateus lembra a profecia de Isaías: o menino seria chamado Emanuel, que quer dizer Deus está conosco. No Natal, Deus veio morar no meio de nós."],
+["Quem era o noivo de Maria?",["José","Zacarias","Simeão","João"],"Mateus 1.18-20","Maria estava noiva de José. Ele era um homem bom, e um anjo lhe disse em sonho para não ter medo de receber Maria como esposa."],
+["Por que José e Maria viajaram de Nazaré para Belém?",["Para se registrar no recenseamento do imperador","Para fugir de Herodes","Para a festa da Páscoa","Para visitar os pastores"],"Lucas 2.1-4","O imperador Augusto mandou fazer um recenseamento, e cada um tinha de se registrar na sua cidade de origem. José era da família de Davi, então foi para Belém."],
+["Qual imperador romano mandou fazer o recenseamento na época do nascimento de Jesus?",["Augusto","Nero","Júlio César","Tibério"],"Lucas 2.1","Lucas conta que o imperador Augusto ordenou o recenseamento de todo o império. Deus usou até essa ordem para Jesus nascer em Belém."],
+["José era descendente de qual rei de Israel?",["Davi","Saul","Salomão","Ezequias"],"Lucas 2.4; Mateus 1.20","José era da família de Davi. Deus tinha prometido que um descendente de Davi reinaria para sempre, e essa promessa se cumpre em Jesus."],
+["Qual profeta anunciou que o Salvador nasceria em Belém?",["Miqueias","Jonas","Elias","Malaquias"],"Miqueias 5.2; Mateus 2.5-6","Centenas de anos antes, o profeta Miqueias escreveu que de Belém sairia aquele que guiaria o povo de Deus. Os sacerdotes mostraram essa profecia a Herodes."],
+["Qual profeta anunciou que o menino seria chamado de Príncipe da Paz?",["Isaías","Jeremias","Daniel","Amós"],"Isaías 9.6","Isaías anunciou que um menino ia nascer e seria chamado Conselheiro Maravilhoso, Deus Poderoso, Pai Eterno, Príncipe da Paz."],
+["Qual parente de Maria ficou grávida de João Batista já idosa?",["Isabel","Ana","Marta","Raquel"],"Lucas 1.36","O anjo contou a Maria que Isabel, sua parente, também esperava um filho, mesmo sendo idosa. E disse: para Deus nada é impossível."],
+["O que aconteceu com o bebê na barriga de Isabel quando Maria chegou para visitá-la?",["Ele se mexeu de alegria","Ele dormiu","Ele chorou","Nada aconteceu"],"Lucas 1.41-44","Quando Isabel ouviu a saudação de Maria, o bebê se mexeu de alegria na sua barriga. Isabel, cheia do Espírito Santo, chamou Maria de abençoada."],
+["Qual sacerdote ficou sem falar até o nascimento do filho, João Batista?",["Zacarias","Eli","Arão","Simeão"],"Lucas 1.18-20,64","Zacarias duvidou da notícia do anjo e ficou sem poder falar. Quando João nasceu e ele escreveu o nome do menino, voltou a falar e louvou a Deus."],
+["O que o anjo disse a Maria quando ela perguntou como aquilo poderia acontecer?",["Para Deus nada é impossível","Você vai entender quando crescer","Pergunte a José","Isso é um segredo"],"Lucas 1.37","Maria quis entender, e o anjo explicou que o Espírito Santo viria sobre ela. E terminou dizendo: para Deus nada é impossível."],
+["Como Maria respondeu ao anjo Gabriel?",["Eu sou serva do Senhor; que aconteça como você disse","Não posso aceitar","Preciso pensar uns dias","Vou perguntar aos sacerdotes"],"Lucas 1.38","Maria confiou em Deus e aceitou o plano dele. A resposta dela é um exemplo de fé e obediência."],
+["Qual homem idoso pegou Jesus no colo no Templo e louvou a Deus?",["Simeão","Zacarias","Nicodemos","Eli"],"Lucas 2.25-32","Deus tinha prometido a Simeão que ele não morreria antes de ver o Messias. Quando viu Jesus no Templo, pegou o menino no colo e agradeceu a Deus."],
+["Qual profetisa idosa falou do menino Jesus a todos no Templo?",["Ana","Débora","Miriã","Hulda"],"Lucas 2.36-38","Ana era uma profetisa de idade bem avançada, que vivia no Templo adorando a Deus. Ela agradeceu a Deus e falou do menino a todos que esperavam a salvação."],
+["Com quantos dias de vida o bebê recebeu o nome de Jesus?",["8 dias","3 dias","30 dias","40 dias"],"Lucas 2.21","Uma semana depois, no oitavo dia, o menino foi circuncidado e recebeu o nome de Jesus, como o anjo tinha dito antes de ele nascer."],
+["No começo do evangelho de João, como Jesus é chamado?",["A Palavra","O Pastor","O Leão","O Carpinteiro"],"João 1.1,14","João diz que, no começo, a Palavra já existia e que a Palavra se tornou um ser humano e morou entre nós. Essa Palavra é Jesus."],
+["Segundo João 3.16, por que Deus deu o seu único Filho?",["Porque amou o mundo","Porque o mundo era perfeito","Para castigar o mundo","Porque os anjos pediram"],"João 3.16","Deus amou o mundo de tal maneira que deu o seu único Filho, para que todo aquele que nele crer não morra, mas tenha a vida eterna. Esse é o maior presente do Natal."],
+["Segundo Paulo, quando Deus enviou o seu Filho ao mundo?",["Quando chegou o tempo certo","No dia em que Adão pecou","Depois do dilúvio","No tempo de Moisés"],"Gálatas 4.4","Paulo escreve que, quando chegou o tempo certo, Deus enviou o seu Filho, que nasceu de uma mulher. Deus cumpre as promessas no tempo dele."]];
+
+Q.pascoa=[["Em que dia da semana Jesus ressuscitou?",["No domingo, o primeiro dia da semana","Na sexta-feira","No sábado","Na quarta-feira"],"Lucas 24.1-6","Bem cedo, no primeiro dia da semana, as mulheres foram ao túmulo. Os anjos disseram que Jesus não estava ali: ele tinha ressuscitado!"],
+["Em que animal Jesus entrou em Jerusalém, e o povo o recebeu com festa?",["Num jumentinho","Num cavalo branco","Num camelo","Numa carruagem"],"Mateus 21.5-7; João 12.14-15","Jesus entrou em Jerusalém montado num jumentinho, como o profeta Zacarias tinha anunciado. Era um rei humilde, que vinha trazer paz."],
+["O que o povo gritava quando Jesus entrou em Jerusalém?",["Hosana!","Viva César!","Aleluia, Herodes!","Fora daqui!"],"Mateus 21.9","A multidão gritava: Hosana ao Filho de Davi! Bendito o que vem em nome do Senhor! Hosana era um grito de louvor e de pedido de salvação."],
+["O que o povo segurou e espalhou pelo caminho para receber Jesus?",["Ramos de palmeira e capas","Tapetes de ouro","Flores de lírio","Pedras preciosas"],"Mateus 21.8; João 12.13","Muita gente estendeu as capas no caminho, e outros cortavam ramos das árvores. Por isso esse dia ficou conhecido como Domingo de Ramos."],
+["Qual festa os judeus celebravam na semana em que Jesus morreu?",["A Páscoa","O Pentecostes","A festa das Cabanas","O Ano Novo"],"Lucas 22.1,7-8","Era a festa da Páscoa, quando os judeus lembravam a libertação do Egito. Jesus mandou Pedro e João prepararem a ceia da Páscoa."],
+["Na primeira Páscoa, no Egito, o que as famílias passaram nas portas das casas?",["O sangue de um cordeiro","Óleo perfumado","Tinta vermelha","Água do rio Nilo"],"Êxodo 12.7,13","Deus mandou cada família sacrificar um cordeiro e passar o sangue nos batentes das portas. Onde havia o sangue, a morte passava por cima da casa."],
+["Como João Batista chamou Jesus ao vê-lo chegando?",["O Cordeiro de Deus","O Leão de Judá","O Rei de Roma","O Mestre da Lei"],"João 1.29","João disse: aí está o Cordeiro de Deus, que tira o pecado do mundo! Assim como o cordeiro da Páscoa, Jesus daria a vida para salvar o povo."],
+["Na última ceia, o que Jesus disse que o pão representava?",["O seu corpo","A sua coroa","A terra prometida","O maná do deserto"],"Lucas 22.19","Jesus partiu o pão e disse: isto é o meu corpo, que é entregue em favor de vocês. Façam isto em memória de mim."],
+["Na última ceia, o que Jesus disse que o cálice representava?",["A nova aliança, feita com o seu sangue","O vinho da festa de Caná","As lágrimas de Maria","A água do batismo"],"Lucas 22.20","Depois da ceia, Jesus pegou o cálice e disse que ele era a nova aliança de Deus, garantida pelo seu sangue derramado em favor deles."],
+["O que Jesus fez com os discípulos antes da ceia, para ensinar a servir?",["Lavou os pés deles","Deu um presente a cada um","Cortou o cabelo deles","Ensinou uma música"],"João 13.4-5,14-15","Jesus pegou uma toalha e uma bacia e lavou os pés dos discípulos. Ele mostrou que quem ama serve, e pediu que fizessem o mesmo uns pelos outros."],
+["Por quantas moedas de prata Judas aceitou entregar Jesus?",["30","10","40","100"],"Mateus 26.14-15","Judas foi aos chefes dos sacerdotes e perguntou quanto pagariam. Eles combinaram trinta moedas de prata."],
+["Que sinal Judas usou para mostrar aos soldados quem era Jesus?",["Um beijo","Um abraço","Apontou com o dedo","Tocou uma trombeta"],"Mateus 26.48-49","Judas combinou que o homem que ele beijasse seria Jesus. Ele chegou, cumprimentou Jesus e o beijou."],
+["Em qual jardim Jesus orou antes de ser preso?",["Getsêmani","Éden","Jardim do rei","Jardim de Betânia"],"Mateus 26.36-39","Jesus foi com os discípulos a um lugar chamado Getsêmani. Lá ele orou com muita tristeza: que não seja feito o que eu quero, mas o que tu queres."],
+["Quantas vezes Pedro disse que não conhecia Jesus?",["3","1","7","12"],"Mateus 26.69-75","Pedro tinha dito que nunca abandonaria Jesus. Mas, com medo, negou três vezes que o conhecia, exatamente como Jesus tinha avisado."],
+["Que animal cantou logo depois que Pedro negou Jesus?",["Um galo","Um pássaro","Uma ovelha","Um jumento"],"Mateus 26.74-75","Logo que Pedro negou pela terceira vez, um galo cantou. Pedro lembrou do que Jesus tinha dito e chorou muito."],
+["Qual governador romano julgou Jesus?",["Pôncio Pilatos","Herodes","César Augusto","Félix"],"Mateus 27.1-2,11","Os líderes levaram Jesus ao governador Pôncio Pilatos. Ele não encontrou culpa em Jesus, mas cedeu à pressão da multidão."],
+["Qual prisioneiro a multidão pediu para soltar no lugar de Jesus?",["Barrabás","Simão","Lázaro","Malco"],"Mateus 27.15-21","Na festa, o governador costumava soltar um preso. A multidão escolheu Barrabás, e Jesus, que não tinha culpa, foi condenado."],
+["O que os soldados colocaram na cabeça de Jesus para zombar dele?",["Uma coroa de espinhos","Uma coroa de ouro","Um capacete de ferro","Um véu branco"],"Mateus 27.29","Os soldados fizeram uma coroa de espinhos, puseram na cabeça de Jesus e zombavam dele, dizendo: viva o Rei dos Judeus!"],
+["Quem foi obrigado a ajudar a carregar a cruz de Jesus?",["Simão de Cirene","Simão Pedro","José de Arimateia","João"],"Lucas 23.26","No caminho, os soldados pegaram um homem chamado Simão, da cidade de Cirene, e o obrigaram a carregar a cruz atrás de Jesus."],
+["Como se chamava o lugar onde Jesus foi crucificado?",["Gólgota, o lugar da Caveira","Monte Sinai","Monte das Oliveiras","Vale do Jordão"],"João 19.17-18","Jesus saiu carregando a cruz até o lugar chamado Caveira, que em hebraico se diz Gólgota. Ali ele foi crucificado."],
+["O que estava escrito na placa colocada na cruz de Jesus?",["Jesus de Nazaré, o Rei dos Judeus","Filho do carpinteiro","Inimigo de Roma","Mestre da Galileia"],"João 19.19-20","Pilatos mandou escrever uma placa: Jesus de Nazaré, o Rei dos Judeus. Ela foi escrita em três línguas para todos poderem ler."],
+["O que Jesus pediu a Deus pelas pessoas que o crucificaram?",["Que o Pai as perdoasse","Que fossem castigadas","Que caísse fogo do céu sobre elas","Que fossem para longe"],"Lucas 23.34","Mesmo sofrendo na cruz, Jesus orou: Pai, perdoa esta gente! Eles não sabem o que estão fazendo. É o maior exemplo de perdão."],
+["O que Jesus prometeu ao criminoso arrependido crucificado ao lado dele?",["Que hoje ele estaria com Jesus no paraíso","Que ele seria solto","Que seria rei","Que viveria mais 10 anos"],"Lucas 23.42-43","O homem pediu: Jesus, lembre de mim quando vier como Rei. Jesus respondeu que naquele mesmo dia ele estaria com ele no paraíso."],
+["O que aconteceu com a cortina do Templo quando Jesus morreu?",["Rasgou-se de cima até embaixo","Pegou fogo","Ficou branca","Caiu no chão inteira"],"Mateus 27.50-51","Quando Jesus morreu, a cortina do Templo se rasgou em duas partes, de cima até embaixo. Por meio de Jesus, o caminho até Deus ficou aberto."],
+["Quem pediu o corpo de Jesus a Pilatos e o colocou num túmulo novo?",["José de Arimateia","Pedro","Tiago","Judas"],"Mateus 27.57-60","José, um homem rico da cidade de Arimateia e seguidor de Jesus, pediu o corpo a Pilatos. Ele o enrolou num lençol de linho e o colocou no seu túmulo novo."],
+["Com o que fecharam a entrada do túmulo de Jesus?",["Uma pedra grande","Uma porta de madeira","Uma grade de ferro","Um muro de tijolos"],"Mateus 27.60,66","Rolaram uma pedra grande para fechar a entrada. Depois, a pedra foi lacrada e soldados ficaram vigiando o túmulo."],
+["Quem tirou a pedra da entrada do túmulo?",["Um anjo do Senhor","Os discípulos","Os soldados","As mulheres"],"Mateus 28.2","Houve um grande terremoto, e um anjo do Senhor desceu do céu, rolou a pedra e sentou em cima dela. Os guardas tremeram de medo."],
+["O que os anjos perguntaram às mulheres no túmulo vazio?",["Por que procuram entre os mortos quem está vivo?","Quem são vocês?","Onde está Pedro?","Trouxeram os perfumes?"],"Lucas 24.5-6","As mulheres levaram perfumes para o corpo, mas os anjos disseram: por que vocês estão procurando entre os mortos quem está vivo? Ele não está aqui, ressuscitou!"],
+["Quem foi a primeira pessoa a ver Jesus ressuscitado?",["Maria Madalena","Pedro","Tomé","Maria, mãe de Jesus"],"Marcos 16.9; João 20.14-16","Jesus apareceu primeiro a Maria Madalena. Ela chorava perto do túmulo, e reconheceu Jesus quando ele a chamou pelo nome."],
+["Com quem Maria Madalena confundiu Jesus ressuscitado?",["Com o jardineiro","Com um soldado","Com um anjo","Com Pedro"],"João 20.15-16","Maria pensou que Jesus fosse o jardineiro e perguntou onde tinham colocado o corpo. Quando Jesus disse: Maria!, ela o reconheceu na hora."],
+["Qual discípulo disse que só acreditaria se tocasse nas feridas de Jesus?",["Tomé","André","Filipe","Bartolomeu"],"João 20.24-28","Tomé não estava com os outros quando Jesus apareceu. Uma semana depois, Jesus mostrou as mãos e o lado, e Tomé disse: meu Senhor e meu Deus!"],
+["Para qual povoado iam os dois discípulos que caminharam com Jesus sem reconhecê-lo?",["Emaús","Betânia","Caná","Naim"],"Lucas 24.13-16","No mesmo dia da ressurreição, dois discípulos iam para Emaús. Jesus caminhou e conversou com eles, mas eles não o reconheceram."],
+["Quando os discípulos de Emaús reconheceram Jesus?",["Quando ele partiu o pão","Quando viram um milagre","Quando ele cantou","Quando chegaram a Jerusalém"],"Lucas 24.30-31","À mesa, Jesus pegou o pão, deu graças, partiu e entregou a eles. Nessa hora os olhos deles se abriram e eles o reconheceram."],
+["Durante quantos dias Jesus apareceu aos discípulos depois de ressuscitar?",["40 dias","3 dias","7 dias","12 dias"],"Atos 1.3","Depois de ressuscitar, Jesus apareceu muitas vezes aos apóstolos durante quarenta dias e falou sobre o Reino de Deus. Depois subiu ao céu."],
+["Complete o que Jesus disse a Marta: Eu sou a ___ e a vida.",["Ressurreição","Luz","Porta","Videira"],"João 11.25","Antes de ressuscitar Lázaro, Jesus disse: eu sou a ressurreição e a vida. Quem crê em mim, ainda que morra, viverá."],
+["Segundo Paulo, qual é a notícia mais importante do evangelho?",["Cristo morreu pelos nossos pecados, foi sepultado e ressuscitou","Que devemos guardar a Lei","Que o Templo é santo","Que os anjos existem"],"1 Coríntios 15.3-4","Paulo diz que o mais importante é isto: Cristo morreu pelos nossos pecados, foi sepultado e ressuscitou no terceiro dia, como dizem as Escrituras."]];
+
 const NIVEL_TXT={facil:"Fácil",medio:"Médio",dificil:"Difícil"};
 const TIMES=[{n:"Azul",c:"#2b8fe0"},{n:"Vermelho",c:"#ff5d6c"},{n:"Verde",c:"#2fa35a"},{n:"Amarelo",c:"#f7b52c"}];
 const LETRAS=["A","B","C","D"];
 const $=id=>document.getElementById(id);
 const embaralha=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
-let tipo="geral",nivel="facil",segs=30,nTimes=2,pts=[0,0,0,0],saco=[],atual=null,num=0,estado="pronto",escolha=null,relogio=null,resta=0,marcou=false,acertos=0,ordem=[],vez=0,timeVez=-1;
+let presente=false,tipo="geral",nivel="facil",segs=30,nTimes=2,pts=[0,0,0,0],saco=[],atual=null,num=0,estado="pronto",escolha=null,relogio=null,resta=0,marcou=false,acertos=0,ordem=[],vez=0,timeVez=-1;
 
-function lerPref(){try{const p=JSON.parse(localStorage.getItem("bkb-quiz")||"{}");if(Q[p.nivel]&&p.nivel!=="curioso")nivel=p.nivel;if(p.tipo==="curioso")tipo="curioso";if([0,15,30,45,60].includes(p.segs))segs=p.segs;if([0,2,3,4].includes(p.times))nTimes=p.times}catch(e){}}
+function lerPref(){try{const p=JSON.parse(localStorage.getItem("bkb-quiz")||"{}");if(Q[p.nivel]&&p.nivel!=="curioso")nivel=p.nivel;if(p.tipo==="curioso"||(TEMAS[p.tipo]&&temaLigado(p.tipo)))tipo=p.tipo;if([0,15,30,45,60].includes(p.segs))segs=p.segs;if([0,2,3,4].includes(p.times))nTimes=p.times}catch(e){}}
 function salvarPref(){try{localStorage.setItem("bkb-quiz",JSON.stringify({nivel,tipo,segs,times:nTimes}))}catch(e){}}
-const banco=()=>tipo==="curioso"?"curioso":nivel;
-const rotulo=()=>tipo==="curioso"?"Números curiosos":NIVEL_TXT[nivel];
+const banco=()=>tipo==="geral"?nivel:tipo;
+const rotulo=()=>tipo==="curioso"?"Números curiosos":TEMAS[tipo]?TEMAS[tipo].nome:NIVEL_TXT[nivel];
 const KU="bkb-quiz-usadas-v2";
 function usadas(){try{return JSON.parse(localStorage.getItem(KU)||"{}")}catch(e){return {}}}
 function marcarUsada(b,i){const u=usadas();(u[b]=u[b]||[]).push(i);try{localStorage.setItem(KU,JSON.stringify(u))}catch(e){}}
@@ -2939,9 +3102,11 @@ function escolher(k){
 }
 function confete(){
   if(calmo)return;const c=document.createElement("div");c.className="qz-confete";c.setAttribute("aria-hidden","true");
-  const cores=["#f7b52c","#e8327c","#2b8fe0","#3ddc84","#ffffff","#a874ff","#ff8a1f"];
+  const cores=tipo==="natal"?["#ffd76a","#f7b52c","#d62839","#1f8a4c","#ffffff","#ff5a6e"]:tipo==="pascoa"?["#ffe7a3","#ffffff","#b98cf0","#7fd99a","#f7b52c","#ffb3cf"]:["#f7b52c","#e8327c","#2b8fe0","#3ddc84","#ffffff","#a874ff","#ff8a1f"];
+  const estrelas=tipo==="natal"||tipo==="pascoa";
   for(let k=0;k<140;k++){const i=document.createElement("i");const lado=k%2?1:-1;
     i.style.cssText=`--x:${(Math.random()*100).toFixed(1)}vw;--dx:${(lado*(10+Math.random()*30)).toFixed(1)}vw;--r:${Math.round(Math.random()*1080-540)}deg;--d:${(1.6+Math.random()*1.6).toFixed(2)}s;--a:${(Math.random()*.5).toFixed(2)}s;background:${cores[k%cores.length]};width:${6+Math.random()*10|0}px;height:${8+Math.random()*14|0}px;border-radius:${Math.random()<.3?"50%":"2px"}`;
+    if(estrelas&&k%3===0){i.className="estrela";i.style.width=i.style.height=(12+Math.random()*10|0)+"px"}
     c.appendChild(i)}
   document.body.appendChild(c);setTimeout(()=>c.remove(),4200);
 }
@@ -2960,7 +3125,7 @@ function revelar(){
     $("qz-pq").textContent=atual.pq;
     $("qz-palco").classList.add("revelado");
     $("qz-rev").hidden=false;$("qz-tempo").hidden=true;
-    if(acertou){acertos++;SOM.festa();confete();$("qz-rev").classList.add("festa");if(timeVez>=0)pts[timeVez]++}else{$("qz-rev").classList.remove("festa");if(!errou)SOM.virar()}
+    if(acertou){acertos++;SOM.festa();if(tipo==="natal"&&SOM.sinos)setTimeout(()=>SOM.sinos(),350);confete();$("qz-rev").classList.add("festa");if(timeVez>=0)pts[timeVez]++}else{$("qz-rev").classList.remove("festa");if(!errou)SOM.virar()}
     const tn=timeVez>=0?`<span style="color:${TIMES[timeVez].c}">Time ${TIMES[timeVez].n}</span>`:"";
     $("qz-chamada").innerHTML=escolha==null?"A resposta é...":(acertou?(tn?"Ponto para o "+tn+"!":"Acertou!"):(tn?tn+" não pontuou":"Não foi dessa vez!"));
     $("qz-acao").textContent="Próxima pergunta";
@@ -2989,11 +3154,15 @@ function sortear(){
 function zerar(){pararRelogio();pts=[0,0,0,0];num=0;acertos=0;estado="pronto";ordem=[];vez=0;timeVez=-1;encher();
   $("qz-palco").classList.add("vazio");$("qz-num").textContent="Bora jogar";$("qz-nv").textContent=rotulo();
   $("qz-perg").textContent=nTimes?"Separe a turma em "+nTimes+" times e toque em Começar. O app sorteia quem começa e as perguntas vão passando de time em time.":"Escolha o nível e toque em Começar.";$("qz-ops").innerHTML="";$("qz-rev").hidden=true;$("qz-palco").classList.remove("revelado");travado=false;$("qz-tempo").hidden=true;
-  $("qz-chamada").textContent="Prepare a turma!";$("qz-acao").textContent="Começar quiz";resta=segs;anel();placar()}
+  $("qz-chamada").textContent=tipo==="natal"?"Feliz Natal! Prepare a turma!":tipo==="pascoa"?"Feliz Páscoa! Prepare a turma!":"Prepare a turma!";$("qz-acao").textContent="Começar quiz";resta=segs;anel();placar()}
+function aplicarTema(){const r=document.documentElement;r.classList.toggle("quiz-natal",tipo==="natal");r.classList.toggle("quiz-pascoa",tipo==="pascoa");
+  const m=document.querySelector(".qz-marca span");if(m)m.textContent=TEMAS[tipo]?TEMAS[tipo].titulo:"Quiz Bíblico";
+  if(SOM.tema)SOM.tema(TEMAS[tipo]?tipo:null)}
+function enfeites(){let h="";for(let k=0;k<26;k++)h+=`<i style="--x:${(Math.random()*100).toFixed(1)}vw;--dx:${(Math.random()*16-8).toFixed(1)}vw;--s:${4+Math.random()*7|0}px;--d:${(7+Math.random()*9).toFixed(1)}s;--a:${(-Math.random()*14).toFixed(1)}s"></i>`;return h}
 
-function montar(){
-  lerPref();
-  tela.innerHTML=`<div class="quiz-fundo" aria-hidden="true"></div><div class="miolo jogo" id="quiz"><div class="app">
+function montar(op){
+  lerPref();presente=!!(op&&op.presente);if(op&&op.tema&&temaLigado(op.tema))tipo=op.tema;
+  tela.innerHTML=`<div class="quiz-fundo" aria-hidden="true"></div><div class="qz-enfeite" aria-hidden="true">${calmo?"":enfeites()}</div><div class="miolo jogo" id="quiz"><div class="app">
   <div class="barra">
     <div class="qz-marca"><img src="arte/logo.webp" alt="Biblikaboom!"><span>Quiz Bíblico</span></div>
       <div class="placar">
@@ -3033,8 +3202,8 @@ function montar(){
       <div class="qz-placar" id="qz-placar"></div>
       <div class="qz-cfg">
         <h3>Perguntas</h3>
-        <div class="qz-seg" role="group" aria-label="Tipo de perguntas"><button type="button" data-qtipo="geral" aria-pressed="${tipo==="geral"}">Gerais</button><button type="button" data-qtipo="curioso" aria-pressed="${tipo==="curioso"}">Números curiosos</button></div>
-        <div id="qz-bloco-nivel"${tipo==="curioso"?" hidden":""}><h3>Nível</h3>
+        <div class="qz-seg qz-tipos" role="group" aria-label="Tipo de perguntas"><button type="button" data-qtipo="geral" aria-pressed="${tipo==="geral"}">Gerais</button><button type="button" data-qtipo="curioso" aria-pressed="${tipo==="curioso"}">Números curiosos</button>${Object.keys(TEMAS).filter(temaLigado).map(k=>`<button type="button" data-qtipo="${k}" aria-pressed="${tipo===k}">${TEMAS[k].nome}${TEMAS[k].gratis&&presente?`<span class="qz-gratis">grátis</span>`:""}</button>`).join("")}</div>
+        <div id="qz-bloco-nivel"${tipo!=="geral"?" hidden":""}><h3>Nível</h3>
         <div class="qz-seg" role="group" aria-label="Nível">${Object.keys(NIVEL_TXT).map(k=>`<button type="button" data-qnivel="${k}" aria-pressed="${k===nivel}">${NIVEL_TXT[k]}</button>`).join("")}</div>
         </div><p class="qz-leg" id="qz-leg"></p>
         <h3>Tempo por pergunta</h3>
@@ -3046,11 +3215,15 @@ function montar(){
     </aside>
   </div>
 </div></div>`;
-  legenda();zerar();
+  legenda();zerar();aplicarTema();
   $("qz-acao").addEventListener("click",avancar);
   $("qz-ops").addEventListener("click",e=>{const b=e.target.closest("[data-op]");if(b)escolher(+b.dataset.op)});
   document.querySelectorAll("[data-qnivel]").forEach(b=>b.addEventListener("click",()=>{nivel=b.dataset.qnivel;salvarPref();marcarGrupo("qnivel",nivel);legenda();encher();if(estado!=="pergunta")$("qz-nv").textContent=rotulo()}));
-  document.querySelectorAll("[data-qtipo]").forEach(b=>b.addEventListener("click",()=>{tipo=b.dataset.qtipo;salvarPref();marcarGrupo("qtipo",tipo);$("qz-bloco-nivel").hidden=tipo==="curioso";legenda();encher();if(estado!=="pergunta")$("qz-nv").textContent=rotulo()}));
+  document.querySelectorAll("[data-qtipo]").forEach(b=>b.addEventListener("click",()=>{const novo=b.dataset.qtipo;
+    if(presente&&!(TEMAS[novo]&&TEMAS[novo].gratis)){if(!liberar("quiz"))return;presente=false;document.querySelectorAll(".qz-gratis").forEach(x=>x.remove())}
+    const mudouTema=!!(TEMAS[novo]||TEMAS[tipo])&&novo!==tipo;
+    tipo=novo;salvarPref();marcarGrupo("qtipo",tipo);$("qz-bloco-nivel").hidden=tipo!=="geral";legenda();encher();aplicarTema();
+    if(mudouTema&&estado!=="pergunta")zerar();else if(estado!=="pergunta")$("qz-nv").textContent=rotulo()}));
   document.querySelectorAll("[data-qseg]").forEach(b=>b.addEventListener("click",()=>{segs=+b.dataset.qseg;salvarPref();marcarGrupo("qseg",String(segs));if(estado!=="pergunta"){resta=segs;anel()}}));
   document.querySelectorAll("[data-qtimes]").forEach(b=>b.addEventListener("click",()=>{nTimes=+b.dataset.qtimes;salvarPref();marcarGrupo("qtimes",String(nTimes));zerar()}));
   $("qz-zerar").addEventListener("click",zerar);
@@ -3065,13 +3238,22 @@ function montar(){
   });
 }
 function marcarGrupo(k,v){document.querySelectorAll("[data-"+k+"]").forEach(x=>x.setAttribute("aria-pressed",x.dataset[k]===v))}
-function legenda(){if(tipo==="curioso"){const l=$("qz-leg");if(l)l.textContent="As 66 perguntas saem dos números curiosos das cartas do Biblikaboom. A resposta certa é a que está na carta.";return}const t={facil:"Para crianças menores e quem está começando a conhecer a Bíblia.",medio:"Para quem já conhece as histórias principais.",dificil:"Para quem lê a Bíblia faz tempo. Desafio de verdade!"};const l=$("qz-leg");if(l)l.textContent=t[nivel]}
+function legenda(){if(TEMAS[tipo]){const l=$("qz-leg");if(l)l.textContent=tipo==="natal"?"Perguntas sobre o nascimento de Jesus: as profecias, Maria e José, os anjos, os pastores e os visitantes do Oriente."+(presente?" Presente de Natal: liberado para todos!":""):"Perguntas sobre a última semana de Jesus, a cruz e a ressurreição.";return}
+  if(tipo==="curioso"){const l=$("qz-leg");if(l)l.textContent="As 66 perguntas saem dos números curiosos das cartas do Biblikaboom. A resposta certa é a que está na carta.";return}const t={facil:"Para crianças menores e quem está começando a conhecer a Bíblia.",medio:"Para quem já conhece as histórias principais.",dificil:"Para quem lê a Bíblia faz tempo. Desafio de verdade!"};const l=$("qz-leg");if(l)l.textContent=t[nivel]}
 document.addEventListener("keydown",e=>{if(F!=="quiz"||document.querySelector(".confirma"))return;
   if(e.code==="Space"&&e.target.tagName!=="BUTTON"){e.preventDefault();avancar()}
   const k="ABCD".indexOf(e.key.toUpperCase());if(k>=0&&k<4&&!e.ctrlKey&&!e.metaKey&&atual&&k<atual.ops.length)escolher(k)});
 return {montar,parar:pararRelogio,_certa:()=>atual?atual.ops.findIndex(o=>o.certa):-1,total:()=>Q.facil.length+Q.medio.length+Q.dificil.length};
 })();
-function quizInicio(){document.documentElement.classList.remove("fast-tv","quiz-tv");if(!liberar("quiz"))return;limpar();F="quiz";camada.innerHTML="";SOM.volumeMusica(.35);QUIZ.montar();topo();}
+/* o quiz de Natal é presente: abre para todos, mesmo sem assinatura e sem gastar a degustação */
+function quizInicio(tema){document.documentElement.classList.remove("fast-tv","quiz-tv","quiz-natal","quiz-pascoa");
+  const livre=!PAGO.ativo||ehPremium()||(typeof TUT!=="undefined"&&TUT.on)||(!jaAssinou()&&emDegustacao());
+  const gratis=Object.keys(TEMAS).find(k=>TEMAS[k].gratis&&temaLigado(k));
+  let op={};
+  if(tema&&TEMAS[tema]&&TEMAS[tema].gratis&&temaLigado(tema)){op={tema,presente:!livre};if(livre)liberar("quiz");else bkbConta("quiz-"+tema)}
+  else if(!livre&&gratis){op={tema:gratis,presente:true};bkbConta("quiz-"+gratis)}
+  else{if(!liberar("quiz"))return;if(tema)op={tema}}
+  limpar();F="quiz";camada.innerHTML="";SOM.volumeMusica(.35);QUIZ.montar(op);topo();}
 
 /* ================= Duelo com vários jogadores (Mega, Origem, Revelação contra adversários) =================
    Quantos cabem: cada jogador precisa começar com pelo menos 9 cartas para a partida ter graça.
@@ -4296,7 +4478,7 @@ function salvarPref(){try{localStorage.setItem("bkb-duelo",JSON.stringify(PREF))
 
 let J=null,F="inicio",ULT=null,DES=null,fimEm=null,relogio=null,timers=[];
 function depois(ms,fn){const t=setTimeout(fn,ms);timers.push(t);return t}
-function limpar(){document.documentElement.classList.remove("fast-tv","quiz-tv");if(typeof QUIZ!=="undefined")QUIZ.parar();timers.forEach(clearTimeout);timers=[];clearInterval(relogio);if(typeof rodRelParar==="function")rodRelParar()}
+function limpar(){document.documentElement.classList.remove("fast-tv","quiz-tv","quiz-natal","quiz-pascoa");if(window.SOM&&SOM.tema)SOM.tema(null);if(typeof QUIZ!=="undefined")QUIZ.parar();timers.forEach(clearTimeout);timers=[];clearInterval(relogio);if(typeof rodRelParar==="function")rodRelParar()}
 function topo(){scrollTo({top:0})}
 
 /* ---------- Início ---------- */
@@ -4331,6 +4513,7 @@ function inicio(){
   <section class="outros"><div class="miolo">
     <h2 class="titulo"><span class="c1">Mais jeitos</span><span class="c2">de jogar</span></h2>
     <div class="outros-grade">
+      ${temaLigado("natal")?`<div class="outro outro-natal"><img class="outro-ic" src="arte/quiz-palco-natal.webp" alt=""><div><span class="selo-presente">Presente de Natal · grátis para todos</span><h3>Quiz de Natal</h3><p>O nascimento de Jesus em perguntas: as profecias, os anjos, os pastores e a estrela de Belém. Jogue em família, em times ou no telão!</p><button type="button" class="botao" id="abrir-quiz-natal">Jogar Quiz de Natal</button></div></div>`:""}
             <div class="outro"><img class="outro-ic" src="arte/ic/fast.webp" alt=""><div><h3><img class="ic-h3" src="arte/ic/fast.webp" alt="">Fast</h3><p>Para grupos ao vivo: o líder sorteia o livro e ganha quem achar primeiro na Bíblia.</p><button type="button" class="botao" id="abrir-fast">Jogar Fast</button></div></div>
       <div class="outro"><img class="outro-ic" src="arte/ic/quiz.webp" alt=""><div><h3><img class="ic-h3" src="arte/ic/quiz.webp" alt="">Quiz Bíblico</h3><p>Fácil, médio ou difícil, em times, no telão ou no carro. Cada resposta traz a referência e o porquê.</p><button type="button" class="botao" id="abrir-quiz">Jogar Quiz</button></div></div>
       <div class="outro"><span class="outro-fan">${leque([40,41,42,43],"quarteto")}</span><div><h3><img class="ic-h3" src="arte/ic/supremo.webp" alt="">Supremo</h3><p>Mão aberta com 12 cartas: forme 3 grupos de 4 livros do mesmo tipo e grite Biblikaboom.</p><button type="button" class="botao" id="abrir-supremo">Jogar Supremo</button></div></div>
@@ -4581,6 +4764,7 @@ document.addEventListener("click",e=>{
   else if(b.id==="sair-sim"){fecharConfirma();if(SP&&SP.online&&typeof supOnSair==="function"){supOnSair();SP=null}if(typeof onlineSair==="function")onlineSair();if(window.supRelogioParar)supRelogioParar();if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});inicio()}
   else if(b.id==="abrir-fast")fastInicio();
   else if(b.id==="abrir-quiz")quizInicio();
+  else if(b.id==="abrir-quiz-natal")quizInicio("natal");
   else if(b.id==="voltar"||b.id==="voltar2"||b.id==="inicio")inicio();
   else if(b.id==="continuar")continuar();
   else if(b.dataset.atr&&F==="escolher")marcarAtr(b.dataset.atr);
