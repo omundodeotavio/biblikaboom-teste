@@ -429,6 +429,21 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--ouro);outline-offse
 .lg-n{flex:1;min-width:0;display:grid}.lg-n b{font-size:16px;overflow-wrap:anywhere}.lg-n small{font-size:12px;color:var(--lilas)}
 .lg-xp{font-family:var(--cartoon);font-size:26px;color:var(--ouro);display:flex;align-items:baseline;gap:3px}.lg-xp small{font-family:var(--texto);font-size:11px;font-weight:800;color:var(--lilas)}
 .rodape{background:var(--roxo-esc);padding-block:24px 32px;text-align:center}
+.rodape .rodape-legal{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;margin-top:16px}
+.rodape .rl-link{background:none;border:0;padding:4px 2px;font:700 13px/1.3 var(--texto,system-ui),sans-serif;color:#fff;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.rodape p.rodape-empresa{margin:10px auto 0;max-width:62ch;font-size:11px;font-weight:600;letter-spacing:.02em;text-transform:none;line-height:1.5;text-align:center;color:var(--lilas)}
+.rodape p.rodape-empresa a{color:var(--lilas)}
+.lgpd{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:16px;background:rgba(20,6,36,.9);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);overflow:auto}
+.lgpd .pw-caixa{margin-top:0;padding-top:26px}
+.lgpd .lg-quem{margin:14px 0 0;padding:12px 14px;background:rgba(255,255,255,.1);border-radius:16px;text-align:left;font-size:14px;line-height:1.45;color:#efe6ff}
+.lgpd .lg-quem b{color:var(--ouro)}
+.lgpd .lg-ck{display:flex;gap:10px;align-items:flex-start;margin:14px 0 0;text-align:left;font-size:14px;line-height:1.4;cursor:pointer}
+.lgpd .lg-ck input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--ouro)}
+.lgpd .lg-ck a,.lgpd .lg-txt a{color:var(--ouro)}
+.lgpd .lg-txt{margin:10px 0 0;font-size:14px;line-height:1.45;color:#efe6ff;text-align:left}
+.lgpd .lg-acoes{display:grid;gap:10px;margin-top:16px}
+.lgpd .lg-erro{min-height:1.2em;margin:8px 0 0;font-size:13px;color:#ffd1e1}
+.lgpd .lg-letra{margin:12px 0 0;font-size:12px;line-height:1.4;color:#d9cdf3}
 .rodape .linha-r{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap}
 .rodape img{width:34px}
 .rodape p b{color:var(--ouro);font-weight:900;margin-right:2px}
@@ -4045,10 +4060,10 @@ function liberar(modo){
    Sem nome, e-mail ou CPF. Nunca atrapalha o jogo: se falhar, nada acontece. */
 function bkbSituacao(){if(ehPremium())return PAGO.sit&&PAGO.sit.status==="cortesia"?"cortesia":"assinante";if(!PAGO.ativo)return "livre";return !jaAssinou()&&emDegustacao()?"degustacao":"vencido"}
 function bkbPlataforma(){const u=navigator.userAgent||"";if(/smart-?tv|tizen|webos|hbbtv|android tv|aft[a-z]|crkey|bravia/i.test(u))return "tv";if(/ipad|tablet/i.test(u)||(/macintosh/i.test(u)&&navigator.maxTouchPoints>1))return "tablet";if(/iphone|ipod/i.test(u))return "ios";if(/android/i.test(u))return /mobile/i.test(u)?"android":"tablet";if(/windows/i.test(u))return "windows";if(/mac os/i.test(u))return "mac";return "outro"}
-function bkbConta(modo){try{if(typeof TUT!=="undefined"&&TUT.on&&modo!=="trava")modo="tutorial";
+function bkbConta(modo){if(!lgpdAceitou())return;try{if(typeof TUT!=="undefined"&&TUT.on&&modo!=="trava")modo="tutorial";
   const inst=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
   fetch(PAGO.fn.replace("/functions/v1/bkb-assinatura","/rest/v1/rpc/bkb_ping"),{method:"POST",keepalive:true,headers:{"Content-Type":"application/json",apikey:PAGO.chave,Authorization:"Bearer "+PAGO.chave},
-    body:JSON.stringify({p_uid:p2pUid(),p_modo:modo||null,p_info:{plataforma:bkbPlataforma(),instalado:inst,idioma:(navigator.language||"").slice(0,10),situacao:bkbSituacao(),cortesia:ls.get("bkb-cortesia")||null,degusta:diaInicio()?diaInicio().split("-").map((x,i)=>i?x.padStart(2,"0"):x).join("-"):null}})}).catch(()=>{})}catch(e){}}
+    body:JSON.stringify({p_uid:p2pUid(),p_modo:modo||null,p_info:{aceite:lgpdAceite(),plataforma:bkbPlataforma(),instalado:inst,idioma:(navigator.language||"").slice(0,10),situacao:bkbSituacao(),cortesia:ls.get("bkb-cortesia")||null,degusta:diaInicio()?diaInicio().split("-").map((x,i)=>i?x.padStart(2,"0"):x).join("-"):null}})}).catch(()=>{})}catch(e){}}
 setTimeout(()=>bkbConta(null),4000);
 function pagoSelo(){const cb=document.querySelector("#bkb-codigo");if(cb)cb.hidden=!PAGO.ativo||ehPremium();const s=document.querySelector("#pago-selo");if(!s)return;
   if(!PAGO.ativo&&!ehPremium()){s.hidden=true;return}s.hidden=false;
@@ -4093,7 +4108,7 @@ function pwFormulario(){
       <fieldset class="pw-formas"><legend>Como prefere pagar?</legend>
         <label><input type="radio" name="pw-forma" value="pix" checked><span><b>Pix ou boleto</b><small>Todo ano chega uma nova cobrança por e-mail</small></span></label>
         <label><input type="radio" name="pw-forma" value="cartao"><span><b>Cartão de crédito</b><small>Renova sozinho todo ano</small></span></label></fieldset>
-      <label class="pw-aceite"><input type="checkbox" id="pw-aceito"><span>Li e aceito os <a href="${PAGO.termos}" target="_blank" rel="noopener">Termos da assinatura</a>: ${reais(PAGO.preco)} por ano, renova sozinha, cancelo quando quiser e tenho 7 dias para desistir com reembolso.</span></label>
+      <label class="pw-aceite"><input type="checkbox" id="pw-aceito"><span>Li e aceito os <a href="${PAGO.termos}" target="_blank" rel="noopener">Termos da assinatura</a> e a <a href="politica-privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>: ${reais(PAGO.preco)} por ano, renova sozinha, cancelo quando quiser e tenho 7 dias para desistir com reembolso.</span></label>
       <p class="pw-erro" id="pw-erro" role="alert"></p>
       <button type="submit" class="botao" id="pw-ir">Ir para o pagamento</button>
       <p class="pw-letra">Pagamento processado pelo Asaas, instituição autorizada pelo Banco Central. Não guardamos dados de cartão.</p>
@@ -4135,7 +4150,7 @@ async function pwEnviar(){
   if(!$("#pw-aceito").checked)return pwErro("Marque que leu e aceita os Termos da assinatura.");
   const b=$("#pw-ir");b.disabled=true;b.textContent="Abrindo o pagamento…";
   try{const forma=(document.querySelector('input[name="pw-forma"]:checked')||{}).value||"pix";
-    const r=await pagoChamar("criar",{nome:v("#pw-nome"),email:v("#pw-email"),cpf:v("#pw-cpf"),celular:v("#pw-cel"),forma});
+    const r=await pagoChamar("criar",{nome:v("#pw-nome"),email:v("#pw-email"),cpf:v("#pw-cpf"),celular:v("#pw-cel"),forma,aceite:lgpdAceite()});
     pagoAplicar(r);
     if(r.jaAssinante||ehPremium()){pwCaixa(`<h2 id="pw-t">Tudo certo!</h2><p class="pw-sub">Este CPF já é assinante. O Biblikaboom Completo está liberado neste aparelho.</p>`);return}
     abrirFatura(r.fatura);pwAguardando();
@@ -4165,6 +4180,76 @@ document.addEventListener("click",async e=>{
   else if(b.id==="pw-cancelar"){if(!b.dataset.ok){b.dataset.ok="1";b.textContent="Toque de novo para confirmar o cancelamento";return}
     try{const r=await pagoChamar("cancelar");await pagoAtualizar();pwCaixa(`<h2 id="pw-t">Assinatura cancelada</h2><p class="pw-sub">${r.reembolso?"O valor pago volta para você pelo mesmo meio de pagamento.":"Nenhuma nova cobrança será feita"+(r.ate?"; o jogo continua liberado até "+dataBR(r.ate):"")+"."}</p>`)}catch(err){pwErro(err.message)}}
 },true);
+
+
+/* ================= Privacidade (LGPD): aceite do adulto responsável, baixar e apagar os dados =================
+   Checklist "blindar o app antes de lançar": caixinha de aceite, registro de quando aceitou, idade e responsável,
+   nada é enviado ao servidor antes do aceite, a pessoa baixa e apaga os próprios dados. */
+const LGPD_VERSAO="2026-12-13";
+function lgpdAceite(){try{const a=JSON.parse(localStorage.getItem("bkb-aceite")||"null");return a&&a.versao===LGPD_VERSAO?a:null}catch(e){return null}}
+function lgpdAceitou(){return !!lgpdAceite()}
+function lgpdCaixa(html){let d=document.querySelector(".lgpd");if(!d){d=document.createElement("div");d.className="lgpd";d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");d.setAttribute("aria-labelledby","lg-t");document.body.appendChild(d)}
+  d.innerHTML=`<div class="pw-caixa sem-heroi">${html}</div>`;return d}
+function lgpdFechar(){const d=document.querySelector(".lgpd");if(d)d.remove()}
+function lgpdPedirAceite(){
+  if(lgpdAceitou()||document.querySelector(".lgpd"))return;
+  lgpdCaixa(`<h2 id="lg-t">Olá, família!</h2>
+    <p class="pw-sub">Antes de jogar, <b>um adulto responsável</b> precisa ler e aceitar.</p>
+    <div class="lg-quem">A criança joga só com um <b>apelido</b>, sem login, sem foto e sem anúncios. O progresso fica guardado neste aparelho. Não vendemos dados e não usamos os dados para treinar inteligência artificial.</div>
+    <label class="lg-ck"><input type="checkbox" id="lg-adulto"><span>Tenho 18 anos ou mais, ou sou o responsável pela criança que vai jogar.</span></label>
+    <label class="lg-ck"><input type="checkbox" id="lg-aceito"><span>Li e aceito a <a href="politica-privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a> e os <a href="termos-assinatura.html" target="_blank" rel="noopener">Termos</a>.</span></label>
+    <p class="lg-erro" id="lg-erro" role="alert"></p>
+    <div class="lg-acoes"><button type="button" class="botao" id="lg-ok">Aceitar e jogar</button></div>
+    <p class="lg-letra">É criança? Chame um adulto para tocar aqui. 😊</p>`);
+  setTimeout(()=>{const b=document.getElementById("lg-adulto");if(b)b.focus({preventScroll:true})},60);
+}
+function lgpdConfirmar(){
+  const ad=document.getElementById("lg-adulto"),ac=document.getElementById("lg-aceito"),er=document.getElementById("lg-erro");
+  if(!ad.checked){er.textContent="Confirme que um adulto responsável está aceitando.";ad.focus();return}
+  if(!ac.checked){er.textContent="Marque que leu e aceita a Política de Privacidade e os Termos.";ac.focus();return}
+  try{localStorage.setItem("bkb-aceite",JSON.stringify({versao:LGPD_VERSAO,em:new Date().toISOString(),adulto:true}))}catch(e){}
+  lgpdFechar();if(typeof SOM!=="undefined"&&SOM.brilho)SOM.brilho();
+  if(typeof bkbConta==="function")bkbConta(null);
+}
+function lgpdTela(){
+  const a=lgpdAceite();
+  lgpdCaixa(`<h2 id="lg-t">Privacidade</h2>
+    <p class="pw-sub">Os dados do jogo são seus. Aqui você pode baixar ou apagar tudo o que está guardado neste aparelho.</p>
+    ${a?`<p class="lg-txt">Aceite do responsável registrado em <b>${new Date(a.em).toLocaleString("pt-BR")}</b> (versão ${a.versao}).</p>`:""}
+    <div class="lg-acoes">
+      <button type="button" class="botao sec" id="lg-baixar">Baixar meus dados</button>
+      <button type="button" class="botao sec" id="lg-apagar">Apagar meus dados deste aparelho</button>
+    </div>
+    <p class="lg-erro" id="lg-erro" role="status"></p>
+    <p class="lg-txt">Dados de quem paga a assinatura, correções e outros pedidos: escreva para <a href="mailto:omundodeotavio@gmail.com?subject=Privacidade%20Biblikaboom">omundodeotavio@gmail.com</a>. Respondemos em até 15 dias.</p>
+    <p class="lg-txt">Viu algo ofensivo ou que usa conteúdo seu sem autorização? <a href="mailto:omundodeotavio@gmail.com?subject=Den%C3%BAncia%20Biblikaboom">Denuncie aqui</a>.</p>
+    <p class="lg-txt"><a href="politica-privacidade.html" target="_blank" rel="noopener">Ler a Política de Privacidade</a></p>
+    <button type="button" class="sair pw-fechar" id="lg-fechar">Voltar</button>`);
+}
+function lgpdChaves(){const k=[];try{for(let i=0;i<localStorage.length;i++){const c=localStorage.key(i);if(c&&c.startsWith("bkb-")&&c!=="bkb-dev-auth")k.push(c)}}catch(e){}return k}
+function lgpdBaixar(){
+  const dados={};lgpdChaves().forEach(k=>{const v=localStorage.getItem(k);try{dados[k]=JSON.parse(v)}catch(e){dados[k]=v}});
+  const arq={app:"Biblikaboom",gerado_em:new Date().toISOString(),explicacao:"Todos os dados do Biblikaboom guardados neste aparelho: apelido, progresso, preferências, aceite e código de acesso da assinatura.",dados};
+  const url=URL.createObjectURL(new Blob([JSON.stringify(arq,null,2)],{type:"application/json"}));
+  const l=document.createElement("a");l.href=url;l.download="biblikaboom-meus-dados.json";document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);
+  const e=document.getElementById("lg-erro");if(e)e.textContent="Pronto! O arquivo biblikaboom-meus-dados.json foi baixado.";
+}
+function lgpdApagar(b){
+  if(!b.dataset.ok){b.dataset.ok="1";b.textContent="Toque de novo para apagar tudo";const e=document.getElementById("lg-erro");if(e)e.textContent=(jaAssinou()?"Atenção: a assinatura sai deste aparelho, mas continua valendo. Para liberar de novo, use “Já assinei” com o e-mail e o CPF. ":"")+"Apelido, progresso, troféus e álbum deste aparelho serão apagados. Não dá para desfazer.";return}
+  lgpdChaves().forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
+  location.reload();
+}
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.id==="abrir-privacidade"){e.stopImmediatePropagation();if(typeof SOM!=="undefined")SOM.clique();lgpdTela();return}
+  if(!b.closest(".lgpd"))return;e.stopImmediatePropagation();
+  if(b.id==="lg-ok")lgpdConfirmar();
+  else if(b.id==="lg-fechar")lgpdFechar();
+  else if(b.id==="lg-baixar")lgpdBaixar();
+  else if(b.id==="lg-apagar")lgpdApagar(b);
+},true);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.getElementById("lg-fechar"))lgpdFechar()});
+/* o aceite aparece logo depois da abertura cinematográfica (para não brigar com o toque/teclado dela) */
+if(!lgpdAceitou()){const lgEspera=()=>{if(document.getElementById("abertura"))return setTimeout(lgEspera,400);lgpdPedirAceite()};setTimeout(lgEspera,300)}
 
 /* ================= Progresso da criança: XP, níveis, álbum, medalhas, avatares, desafio do dia, sequência, baú ================= */
 const PROG=(()=>{
@@ -4520,7 +4605,7 @@ function inicio(){
     </div>
   </div></section>
 
-  <footer class="rodape"><div class="miolo"><div class="linha-r"><img src="arte/ntlh.webp" alt=""><p><b>NTLH</b> · Baseado na versão bíblica Nova Tradução na Linguagem de Hoje</p></div></div></footer>
+  <footer class="rodape"><div class="miolo"><div class="linha-r"><img src="arte/ntlh.webp" alt=""><p><b>NTLH</b> · Baseado na versão bíblica Nova Tradução na Linguagem de Hoje</p></div><nav class="rodape-legal" aria-label="Informações legais"><button type="button" class="rl-link" id="abrir-privacidade">Privacidade e meus dados</button><a class="rl-link" href="politica-privacidade.html">Política de Privacidade</a><a class="rl-link" href="termos-assinatura.html">Termos da assinatura</a><a class="rl-link" href="mailto:omundodeotavio@gmail.com?subject=Den%C3%BAncia%20Biblikaboom">Denunciar conteúdo</a></nav><p class="rodape-empresa">EVENTOS O MUNDO DE OTAVIO LTDA · CNPJ 33.075.848/0001-39 · Av. Advogado Horácio Raccanello Filho, 6326, sala 2, Zona 01, Maringá/PR · <a href="mailto:omundodeotavio@gmail.com">omundodeotavio@gmail.com</a></p></div></footer>
   </div>`;
   topo();
   if(typeof pagoSelo==="function")pagoSelo();
