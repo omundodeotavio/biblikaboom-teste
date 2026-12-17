@@ -1059,7 +1059,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--ouro);outline-offse
 .bb-lado{display:flex;flex-direction:column;align-items:center;gap:4px}
 .bb-lado.j2{transform:rotate(180deg)}
 .bb-centro{display:flex;flex-direction:column;align-items:center;--t:min(22dvh,60vw,300px)}
-.bb-centro .bb-msg{position:absolute;margin-top:calc(var(--t) / 2 - 15px);pointer-events:none;background:rgba(26,11,43,.85);border-radius:999px;padding:2px 14px}
+.bb-centro{position:relative}.bb-centro .bb-msg{position:absolute;top:50%;margin:0;min-height:0;pointer-events:none;background:rgba(26,11,43,.85);border-radius:999px;padding:14px 3px;writing-mode:vertical-rl;white-space:nowrap;font-size:15px;translate:0 -50%;max-height:calc(var(--t) + 40px);overflow:hidden;text-overflow:ellipsis}.bb-centro .bb-msg,.bb-centro .bb-msg.j0{left:calc(50% + var(--t) / 2 + 8px);rotate:180deg}.bb-centro .bb-msg.j1{left:auto;right:calc(50% + var(--t) / 2 + 8px);rotate:none;transform:none}
 .bb-msg.j1{transform:rotate(180deg)}.bb-msg.j1.on{animation-name:bbMsgR}
 @keyframes bbMsgR{0%{opacity:0}12%{opacity:1}80%{opacity:1}100%{opacity:0}}
 .bb-trio .bb-lead{margin:2px 0 6px}
@@ -3355,7 +3355,7 @@ function quizInicio(tema){document.documentElement.classList.remove("fast-tv","q
 /* ================= BibleZug (achar o símbolo igual entre duas cartas redondas) =================
    Baralho de plano projetivo: quaisquer duas cartas têm exatamente UM símbolo em comum.
    Normal: 57 cartas, 8 símbolos por carta (57 símbolos). Pequenos: 31 cartas, 6 símbolos (os 31 primeiros símbolos, os mais fáceis).
-   Modos: Contra o tempo (60 s, sozinho) · Poço contra o Otávio (computador, 3 níveis) · Duelo a 2 (mesmo aparelho, tela dividida, primeiro a 10)
+   Modos: Contra o tempo (60 s, sozinho) · Desafio do Otávio (computador, 3 níveis) · Duelo a 2 (mesmo aparelho, tela dividida, primeiro a 10)
    · Trio (9 cartas: ache 3 cartas com o mesmo símbolo, 90 s). Símbolos desenhados em SVG, sem imagens externas. */
 const ZUG=(()=>{
 const SIMB=[
@@ -3441,7 +3441,7 @@ function cartaSVG(ids,id){
 
 let modo=null,peq=false,nivel="medio",E=null,tmr=[],relog=null,corpo=null;
 const NIV={facil:[7,10],medio:[4.2,6.2],dificil:[2.4,3.6]};
-const MODOS={tempo:["Contra o tempo","Sozinho: quantos pares você acha em 60 segundos?"],poco:["Poço contra o Otávio","Livre-se das suas cartas antes do Otávio."],
+const MODOS={tempo:["Contra o tempo","Sozinho: quantos pares você acha em 60 segundos?"],poco:["Desafio do Otávio","Ache o símbolo igual antes do Otávio. Quem se livrar das cartas primeiro ganha."],
   duelo:["Duelo a 2","Celular ou tablet deitado na mesa, um jogador de cada lado. Quem chegar a 10 ganha."],trio:["Trio","9 cartas na mesa: ache 3 que tenham o mesmo símbolo. 90 segundos."]};
 function espera(ms,fn){const t=setTimeout(fn,ms);tmr.push(t);return t}
 function pararTudo(){tmr.forEach(clearTimeout);tmr=[];clearInterval(relog);relog=null}
@@ -3461,7 +3461,7 @@ function menu(){
     <p class="bb-lead">Duas cartas sempre têm <b>um só símbolo igual</b>. Ache primeiro e toque nele!</p>
     <div class="bb-ctrl" role="group" aria-label="Cartas"><button type="button" data-peq="0" aria-pressed="${!peq}">Normal · 8 símbolos</button><button type="button" data-peq="1" aria-pressed="${peq}">Pequenos · 6 símbolos</button></div>
     <div class="bb-modos">${Object.entries(MODOS).map(([k,[t,d]])=>`<button type="button" class="bb-modo" data-modo="${k}"><b>${t}</b><span>${d}</span>${k==="tempo"&&r.tempo?`<em>Recorde: ${r.tempo} pares</em>`:k==="trio"&&r.trio?`<em>Recorde: ${r.trio} trios</em>`:k==="poco"&&r.poco?`<em>Vitórias contra o Otávio: ${r.poco}</em>`:""}</button>`).join("")}</div>
-    <div class="bb-ctrl" role="group" aria-label="Nível do Otávio"><span>Otávio no Poço:</span>${["facil","medio","dificil"].map(n=>`<button type="button" data-nivel="${n}" aria-pressed="${nivel===n}">${{facil:"Fácil",medio:"Médio",dificil:"Difícil"}[n]}</button>`).join("")}</div>
+    <div class="bb-ctrl" role="group" aria-label="Nível do Otávio"><span>Nível do Otávio:</span>${["facil","medio","dificil"].map(n=>`<button type="button" data-nivel="${n}" aria-pressed="${nivel===n}">${{facil:"Fácil",medio:"Médio",dificil:"Difícil"}[n]}</button>`).join("")}</div>
     <button type="button" class="bb-link" id="bb-simbolos">Ver os ${peq?31:57} símbolos</button>
   </div>`;
 }
@@ -3488,7 +3488,7 @@ function tempo(){
     else{som("perdeu");marca(card,s,"erro");treme(card);msg(`${nome(s)} não está nas duas`,"mal");E.trava=Date.now()+900}}
 }
 
-/* ---------- Poço contra o Otávio ---------- */
+/* ---------- Desafio do Otávio ---------- */
 function poco(){
   const m=novoMonte(),n=peq?10:12;E={meio:m[0],eu:m.slice(1,1+n),cpu:m.slice(1+n,1+2*n),trava:0,acabou:false};
   corpo.innerHTML=`<div class="bb-mesa bb-poco">
