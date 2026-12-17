@@ -1059,7 +1059,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--ouro);outline-offse
 .bb-lado{display:flex;flex-direction:column;align-items:center;gap:4px}
 .bb-lado.j2{transform:rotate(180deg)}
 .bb-centro{display:flex;flex-direction:column;align-items:center;--t:min(22dvh,60vw,300px)}
-.bb-centro .bb-msg{position:absolute;margin-top:calc(var(--t) / 2 - 15px);pointer-events:none;background:rgba(26,11,43,.85);border-radius:999px;padding:2px 14px}
+.bb-centro{position:relative}.bb-centro .bb-msg{position:absolute;top:50%;margin:0;min-height:0;pointer-events:none;background:rgba(26,11,43,.85);border-radius:999px;padding:14px 3px;writing-mode:vertical-rl;white-space:nowrap;font-size:15px;translate:0 -50%;max-height:calc(var(--t) + 40px);overflow:hidden;text-overflow:ellipsis}.bb-centro .bb-msg,.bb-centro .bb-msg.j0{left:calc(50% + var(--t) / 2 + 8px);rotate:180deg}.bb-centro .bb-msg.j1{left:auto;right:calc(50% + var(--t) / 2 + 8px);rotate:none;transform:none}
 .bb-msg.j1{transform:rotate(180deg)}.bb-msg.j1.on{animation-name:bbMsgR}
 @keyframes bbMsgR{0%{opacity:0}12%{opacity:1}80%{opacity:1}100%{opacity:0}}
 .bb-trio .bb-lead{margin:2px 0 6px}
