@@ -4916,6 +4916,7 @@ function inicio(){
   limpar();if(typeof coachFechar==="function"){coachFechar();TUT.on=false}if(window.SOM)SOM.volumeMusica(.5);F="inicio";J=null;camada.innerHTML="";
   const seg=(nome,ops)=>`<div class="chip-grupo" role="group" aria-label="${nome==="nivel"?"Nível do adversário":"Tempo"}">${ops.map(([v,t])=>`<button type="button" id="op-${nome}-${v}" data-pref="${nome}" data-val="${v}" aria-pressed="${PREF[nome]===v}">${t}</button>`).join("")}</div>`;
   tela.innerHTML=`<div class="inicio">
+  ${typeof appTopoHTML==="function"?appTopoHTML():""}
   <header class="hero">
   <div class="palco" id="hero-arte" role="img" aria-label="Otávio segurando as cartas Mateus, Gênesis e Apocalipse, com cartas do Biblikaboom voando ao redor">
     <picture><source media="(max-width:780px)" srcset="arte/hero-celular-540.webp 540w, arte/hero-celular.webp 800w" sizes="100vw"><img class="palco-img" src="arte/keyart.webp" srcset="arte/keyart-900.webp 900w, arte/keyart.webp 1536w" sizes="100vw" alt=""></picture>
@@ -4942,7 +4943,7 @@ function inicio(){
 
   <section class="outros"><div class="miolo">
     <h2 class="titulo"><span class="c1">Mais jeitos</span><span class="c2">de jogar</span></h2>
-    <div class="outros-grade">
+    <div class="outros-grade" tabindex="-1">
       ${temaLigado("natal")?`<div class="outro outro-natal"><img class="outro-ic" src="arte/quiz-palco-natal.webp" alt=""><div><span class="selo-presente">Presente de Natal · grátis para todos</span><h3>Quiz de Natal</h3><p>O nascimento de Jesus em perguntas: as profecias, os anjos, os pastores e a estrela de Belém. Jogue em família, em times ou no telão!</p><button type="button" class="botao" id="abrir-quiz-natal">Jogar Quiz de Natal</button></div></div>`:""}
       <div class="outro outro-cena cena-zug"><span class="cena-foto"><img class="outro-ic" src="arte/zug-palco-720.webp" alt="" loading="lazy" width="720" height="480"><img class="cena-logo" src="arte/zug/logo.webp" alt="BibleZug" width="560" height="320"></span><div><span class="selo-cena">Novo jogo</span><h3 class="cena-sr">BibleZug</h3><p>Duas cartas, um só símbolo igual: quem acha primeiro? Contra o tempo, contra o Otávio, em dupla no mesmo celular ou no Trio.</p><button type="button" class="botao" id="abrir-zug">Jogar BibleZug</button></div></div>
       <div class="outro outro-cena cena-fast"><span class="cena-foto"><img class="outro-ic" src="arte/fast-palco-720.webp" alt="" width="720" height="480"></span><div><span class="selo-cena">Para grupos</span><h3><img class="ic-h3" src="arte/ic/fast.webp" alt="">Fast</h3><p>Para grupos ao vivo: o líder sorteia o livro e ganha quem achar primeiro na Bíblia.</p><button type="button" class="botao" id="abrir-fast">Jogar Fast</button></div></div>
@@ -4951,7 +4952,6 @@ function inicio(){
     </div>
   </div></section>
 
-  <footer class="rodape"><div class="miolo"><div class="linha-r"><img src="arte/ntlh.webp" alt=""><p><b>NTLH</b> · Baseado na versão bíblica Nova Tradução na Linguagem de Hoje</p></div><nav class="rodape-legal" aria-label="Informações legais"><button type="button" class="rl-link" id="abrir-privacidade">Privacidade e meus dados</button><a class="rl-link" href="politica-privacidade.html">Política de Privacidade</a><a class="rl-link" href="termos-assinatura.html">Termos da assinatura</a><a class="rl-link" href="mailto:omundodeotavio@gmail.com?subject=Den%C3%BAncia%20Biblikaboom">Denunciar conteúdo</a></nav><p class="rodape-empresa">EVENTOS O MUNDO DE OTAVIO LTDA · CNPJ 33.075.848/0001-39 · Av. Advogado Horácio Raccanello Filho, 6326, sala 2, Zona 01, Maringá/PR · <a href="mailto:omundodeotavio@gmail.com">omundodeotavio@gmail.com</a></p></div></footer>
   </div>`;
   topo();
   if(typeof pagoSelo==="function")pagoSelo();
@@ -5506,5 +5506,251 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-ontempo]")
   document.querySelectorAll("[data-ontempo]").forEach(x=>x.setAttribute("aria-checked",x===b))});
 </script>
 
+<!-- ================= Casca de app: barra de abas, topo do app, tela Mais, voltar do celular ================= -->
+<style>
+html{-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none;scrollbar-width:thin;scrollbar-color:#6b4a95 transparent}
+body{-webkit-user-select:none;user-select:none;-webkit-text-size-adjust:100%;overscroll-behavior-y:none}
+input,textarea,select,[contenteditable],.lg-cod b,.mais-legal p{-webkit-user-select:text;user-select:text}
+button,a,label,[role=button]{touch-action:manipulation;-webkit-touch-callout:none}
+::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-thumb{background:#6b4a95;border-radius:8px}::-webkit-scrollbar-track{background:transparent}
+:focus:not(:focus-visible){outline:none}
+#tela>*{animation:telaEntra .26s ease-out both}
+@keyframes telaEntra{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){#tela>*{animation:none}}
+
+/* --- barra de abas --- */
+.abas{position:fixed;z-index:70;left:0;right:0;bottom:0;display:none;justify-content:space-around;align-items:stretch;
+  padding:6px max(8px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px));
+  background:rgba(22,8,38,.86);-webkit-backdrop-filter:saturate(1.6) blur(18px);backdrop-filter:saturate(1.6) blur(18px);border-top:1px solid rgba(255,255,255,.09);box-shadow:0 -10px 30px rgba(0,0,0,.35)}
+:root.com-abas .abas{display:flex}
+.aba{flex:1;max-width:96px;display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:0;padding:6px 2px 4px;color:#b9a6d6;font:800 11px/1 var(--texto),system-ui,sans-serif;letter-spacing:.02em;cursor:pointer;position:relative;border-radius:14px;transition:color .15s}
+.aba svg{width:26px;height:26px;transition:transform .2s cubic-bezier(.2,1.6,.4,1)}
+.aba .aba-ic{display:grid;place-items:center;width:52px;height:30px;border-radius:999px;transition:background .2s}
+.aba[aria-current="page"]{color:var(--ouro,#ffc21a)}
+.aba[aria-current="page"] .aba-ic{background:rgba(255,194,26,.16)}
+.aba[aria-current="page"] svg{transform:translateY(-1px) scale(1.06)}
+.aba:active svg{transform:scale(.86)}
+.aba .ponto{position:absolute;top:4px;left:calc(50% + 10px);min-width:16px;height:16px;padding:0 4px;border-radius:99px;background:#ff3d7f;color:#fff;font:900 10px/16px var(--texto),sans-serif;text-align:center;border:2px solid #1a0b2b;box-sizing:content-box}
+:root.com-abas body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
+:root.com-abas .som-ctl,:root.com-abas .hero-omdo{display:none}
+:root.com-abas .regras-topo #voltar{display:none}
+:root.com-abas .pf-botoes,:root.com-abas .prog-faixa .pf-eu{display:none}
+
+/* --- topo do app (tela inicial) --- */
+.app-topo{position:fixed;z-index:65;top:0;left:0;right:0;display:flex;align-items:center;gap:10px;
+  padding:calc(env(safe-area-inset-top,0px) + 10px) max(14px,env(safe-area-inset-right,0px)) 10px max(14px,env(safe-area-inset-left,0px));
+  background:linear-gradient(180deg,rgba(20,6,36,.7),rgba(20,6,36,0));transition:background .25s,box-shadow .25s}
+.app-topo.solido{background:rgba(22,8,38,.9);-webkit-backdrop-filter:saturate(1.6) blur(18px);backdrop-filter:saturate(1.6) blur(18px);box-shadow:0 1px 0 rgba(255,255,255,.08),0 8px 24px rgba(0,0,0,.3)}
+.at-eu{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:4px 14px 4px 4px;color:#fff;cursor:pointer;min-width:0;text-align:left}
+.at-eu img{width:38px;height:38px;border-radius:50%;background:#2e1150;border:2px solid var(--ouro,#ffc21a);object-fit:cover;flex:none}
+.at-eu span{display:flex;flex-direction:column;gap:3px;min-width:0}
+.at-eu b{font:900 14px/1 var(--texto),sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:34vw}
+.at-eu small{font:800 11px/1 var(--texto),sans-serif;color:var(--ouro,#ffc21a);display:flex;align-items:center;gap:6px}
+.at-eu i{display:block;width:62px;height:5px;border-radius:9px;background:rgba(255,255,255,.18);overflow:hidden}.at-eu i em{display:block;height:100%;background:linear-gradient(90deg,#ffd34d,#ff9f1a);border-radius:9px}
+.at-logo{height:34px;width:auto;margin-inline:auto;filter:drop-shadow(0 3px 6px rgba(0,0,0,.5));opacity:0;transition:opacity .25s}
+.app-topo.solido .at-logo{opacity:1}
+.at-acoes{display:flex;gap:8px;align-items:center;margin-left:auto}
+.at-fogo{display:flex;align-items:center;gap:3px;font:900 14px var(--texto),sans-serif;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:7px 11px}
+.at-btn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);color:#fff;cursor:pointer}
+.at-btn svg{width:20px;height:20px}.at-btn .corte{display:none}.at-btn[aria-pressed="false"] .corte{display:block}.at-btn[aria-pressed="false"]{color:#b9a6d6}
+.at-eu:active,.at-btn:active{transform:scale(.94)}
+
+/* --- tela inicial com cara de app --- */
+:root.com-abas .outros{background:transparent}
+:root.com-abas .outros::before{display:none}
+:root.com-abas .outros .titulo,.sec-tit{--t1:#fff;--t2:var(--ouro,#ffc21a)}
+:root.com-abas .faixa-roxa{padding-bottom:24px}
+.pf-desafio,.pf-codigo,.outro,.modo,.duelo-cena,.pf-b{transition:transform .15s ease}
+.pf-b:active,.outro:active{transform:scale(.97)}
+/* telas das abas: cabeçalho compacto, sem cara de página */
+:root.com-abas .on-capa{padding-block:14px 18px!important}
+:root.com-abas .on-capa .titulo,:root.com-abas .gt-tit{font-size:clamp(26px,7vw,40px)!important}
+:root.com-abas .on-capa p{font-size:14px;line-height:1.45;opacity:.9}
+:root.com-abas .regras-topo{padding-bottom:8px}
+:root.com-abas .regras-topo .logo-img{--w:92px}
+@media (max-width:780px){
+  :root.com-abas .hero{height:min(100vw,54svh)!important}
+  :root.com-abas .hero-marca .logo-img{--w:min(66vw,280px)!important}
+  :root.com-abas .pos-hero{padding-top:calc(min(66vw,280px) * .36)!important}
+  /* modos do duelo em carrossel */
+  :root.com-abas .modos{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px!important;max-width:none!important;
+    margin:8px calc(-1 * max(16px,env(safe-area-inset-left,0px))) 0!important;padding:86px max(16px,env(safe-area-inset-left,0px)) 34px!important;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  :root.com-abas .modos::-webkit-scrollbar{display:none}
+  :root.com-abas .modo-wrap{flex:0 0 min(80vw,340px);scroll-snap-align:center}
+  /* mais jeitos de jogar em carrossel */
+  :root.com-abas .outros{padding-block:8px 20px}
+  :root.com-abas .outros-grade{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;align-items:stretch;
+    margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding:4px max(16px,env(safe-area-inset-left,0px)) 14px;scrollbar-width:none}
+  :root.com-abas .outros-grade::-webkit-scrollbar{display:none}
+  :root.com-abas .outros-grade>.outro{flex:0 0 min(82vw,360px);scroll-snap-align:center;display:flex!important;flex-direction:column}
+  :root.com-abas .outros-grade>.outro>div:last-child{display:flex;flex-direction:column;flex:1}
+  :root.com-abas .outros-grade>.outro .botao{margin-top:auto;align-self:flex-start}
+  :root.com-abas .outros-grade>.outro.outro-natal img.outro-ic{width:100%}
+}
+.carr-pontos{display:none;justify-content:center;gap:6px;margin:0 0 8px}
+.carr-pontos i{width:7px;height:7px;border-radius:9px;background:rgba(255,255,255,.28);transition:all .25s}
+.carr-pontos i.on{width:20px;background:var(--ouro,#ffc21a)}
+@media (max-width:780px){:root.com-abas .carr-pontos{display:flex}}
+
+@media (min-width:781px){:root.com-abas .hero{height:min(40vw,64vh)!important}
+  :root.com-abas .hero-marca .logo-img{--w:clamp(280px,32vw,460px)!important}
+  :root.com-abas .pos-hero{padding-top:calc(clamp(280px,32vw,460px) * .36)!important}}
+/* --- computador: abas viram trilho lateral --- */
+@media (min-width:900px){
+  .abas{top:0;right:auto;width:92px;flex-direction:column;justify-content:flex-start;gap:6px;padding:calc(env(safe-area-inset-top,0px) + 18px) 8px 18px;border-top:0;border-right:1px solid rgba(255,255,255,.09);box-shadow:10px 0 30px rgba(0,0,0,.3)}
+  .abas::before{content:"";display:block;width:56px;height:56px;margin:0 auto 14px;background:url(arte/icone-app-192.png?v=3) center/cover;border-radius:16px;box-shadow:0 6px 16px rgba(0,0,0,.4)}
+  .aba{flex:none;max-width:none;padding:10px 2px;gap:6px}
+  .aba:hover{color:#fff}
+  :root.com-abas body{padding-bottom:0;padding-left:92px}
+  :root.com-abas .app-topo{left:92px}
+  :root.com-abas .regras-topo{z-index:5}
+}
+
+/* --- tela Mais --- */
+.mais{padding-block:calc(env(safe-area-inset-top,0px) + 22px) 30px}
+.mais .miolo{max-width:640px}
+.mais h1{font:900 30px/1.1 var(--texto),sans-serif;margin:6px 0 18px}
+.mais-eu{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,#5b2d8e,#3b1c60);border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:16px;margin-bottom:22px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.mais-eu img{width:64px;height:64px;border-radius:50%;border:3px solid var(--ouro,#ffc21a);background:#2e1150}
+.mais-eu div{flex:1;min-width:0}.mais-eu b{display:block;font:900 20px var(--texto),sans-serif}.mais-eu small{color:#d9c8f0;font-weight:700}
+.mais-eu button{background:var(--ouro,#ffc21a);color:#1a0b2b;border:0;border-radius:999px;font:900 13px var(--texto),sans-serif;padding:10px 16px;cursor:pointer}
+.mais-grupo-t{font:900 12px var(--texto),sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#b9a6d6;margin:20px 6px 8px}
+.mais-lista{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:18px;overflow:hidden}
+.mais-item{display:flex;align-items:center;gap:14px;width:100%;padding:15px 16px;background:none;border:0;border-top:1px solid rgba(255,255,255,.08);color:#fff;font:700 16px var(--texto),sans-serif;text-align:left;text-decoration:none;cursor:pointer;box-sizing:border-box}
+.mais-lista>.mais-item:first-child{border-top:0}
+.mais-item:active{background:rgba(255,255,255,.08)}
+.mais-item .mi{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;flex:none;background:var(--c,#5b2d8e)}
+.mais-item .mi svg{width:18px;height:18px}
+.mais-item span{flex:1}
+.mais-item .seta{width:18px;height:18px;color:#8f7ab0;flex:none}
+.chave{width:50px;height:30px;border-radius:99px;background:#4a3866;position:relative;flex:none;transition:background .2s}
+.chave::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.3);transition:transform .2s}
+[aria-pressed="true"] .chave{background:#34c759}[aria-pressed="true"] .chave::after{transform:translateX(20px)}
+.mais-legal{margin-top:26px;text-align:center;color:#a893c6;font-size:12px;line-height:1.55}
+.mais-legal img{height:26px;width:auto;vertical-align:middle;margin-right:6px}
+.mais-legal p{margin:8px auto;max-width:52ch}
+.mais-legal a{color:#a893c6}
+</style>
+<nav id="abas" class="abas" aria-label="Navegação principal"></nav>
+<script>
+(()=>{
+const SVG=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const IC={
+  inicio:SVG('<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/>'),
+  album:SVG('<rect x="3" y="5" width="11" height="15" rx="2"/><path d="M14 7.5l4.2-1.1a1 1 0 0 1 1.2.7l3 11.2a1 1 0 0 1-.7 1.2L14 21.5"/><path d="M6.5 9h4M6.5 12.5h4"/>'),
+  medalhas:SVG('<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>'),
+  liga:SVG('<rect x="9" y="8" width="6" height="13" rx="1"/><rect x="2.5" y="12" width="6.5" height="9" rx="1"/><rect x="15" y="14.5" width="6.5" height="6.5" rx="1"/><path d="M12 2.5l.9 1.8 2 .3-1.45 1.4.35 2L12 7.1l-1.8.9.35-2L9.1 4.6l2-.3z"/>'),
+  mais:SVG('<circle cx="12" cy="8" r="3.6"/><path d="M4.5 21c.8-4.2 3.8-6.5 7.5-6.5s6.7 2.3 7.5 6.5"/>')
+};
+const ABAS=[["inicio","Início",()=>inicio()],["album","Álbum",()=>albumTela()],["medalhas","Troféus",()=>medalhasTela()],["liga","Ranking",()=>ligaTela()],["mais","Perfil",()=>maisTela()]];
+const DE_F={inicio:"inicio",album:"album",medalhas:"medalhas",liga:"liga","liga-ver":"liga",mais:"mais"};
+const nav=document.getElementById("abas");
+nav.innerHTML=ABAS.map(([k,t])=>`<button type="button" class="aba" data-aba="${k}"><span class="aba-ic">${IC[k]}</span>${t}</button>`).join("");
+nav.addEventListener("click",e=>{const b=e.target.closest("[data-aba]");if(!b)return;e.stopPropagation();
+  const a=ABAS.find(x=>x[0]===b.dataset.aba);if(window.SOM&&SOM.clique)SOM.clique();
+  if(navigator.vibrate)try{navigator.vibrate(8)}catch(_){}
+  if(DE_F[F]===a[0]){scrollTo({top:0,behavior:"smooth"});return}
+  a[2]();});
+function pontos(){
+  try{const S=PROG.S,nov=(MEDALHAS||[]).filter(m=>S.med[m.id]&&!(S.trVisto||[]).includes(m.id)).length;
+    const b=nav.querySelector('[data-aba="medalhas"]');let p=b.querySelector(".ponto");
+    if(nov&&F!=="medalhas"){if(!p){p=document.createElement("span");p.className="ponto";b.appendChild(p)}p.textContent=nov}else if(p)p.remove();
+  }catch(_){}
+}
+function sync(){
+  const aba=DE_F[F],on=!!aba&&!document.getElementById("abertura");
+  document.documentElement.classList.toggle("com-abas",on);
+  nav.querySelectorAll(".aba").forEach(b=>{if(b.dataset.aba===aba)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
+  if(on)pontos();
+  if(F==="inicio"&&!document.getElementById("app-topo")){const i=document.querySelector("#tela .inicio");if(i)i.insertAdjacentHTML("afterbegin",appTopoHTML())}
+  topoSync();carrossel();historia();
+}
+new MutationObserver(()=>requestAnimationFrame(sync)).observe(document.getElementById("tela"),{childList:true});
+new MutationObserver(()=>requestAnimationFrame(sync)).observe(document.body,{childList:true});
+
+/* topo do app na tela inicial */
+window.appTopoHTML=function(){
+  try{const S=PROG.S,nv=nivelDe(S.xp),a=xpDoNivel(nv),b=xpDoNivel(nv+1),pc=Math.round((S.xp-a)/(b-a)*100);
+    const av=typeof PERFIL!=="undefined"?PERFIL.av:0,nome=typeof PERFIL!=="undefined"&&PERFIL.nome?soEsc(PERFIL.nome):"Jogador";
+    const mus=document.getElementById("som-mus"),mOn=mus?mus.getAttribute("aria-pressed")!=="false":true;
+    return `<div class="app-topo" id="app-topo">
+      <button type="button" class="at-eu" id="at-perfil" aria-label="Meu perfil"><img src="${omdoSrc(av)}" alt=""><span><b>${nome}</b><small>Nível ${nv}<i><em style="width:${pc}%"></em></i></small></span></button>
+      <img class="at-logo" src="arte/logo.webp" alt="Biblikaboom!">
+      <span class="at-acoes">${S.seq&&S.seq.n>0?`<span class="at-fogo" title="Dias seguidos">🔥${S.seq.n}</span>`:""}
+      <button type="button" class="at-btn" id="at-som" aria-pressed="${mOn}" aria-label="Música"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.8" fill="currentColor"/><circle cx="17.5" cy="16" r="2.8" fill="currentColor"/><path class="corte" d="M3 3l18 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></span>
+    </div>`}catch(e){return ""}
+};
+function topoSync(){const t=document.getElementById("app-topo");if(t)t.classList.toggle("solido",scrollY>40)}
+addEventListener("scroll",topoSync,{passive:true});
+document.addEventListener("click",e=>{
+  const b=e.target.closest("#at-perfil,#at-som,#mais-perfil,[data-som]");if(!b)return;
+  if(b.id==="at-perfil"){SOM.clique();maisTela()}
+  else if(b.id==="mais-perfil"){SOM.clique();perfilTela(maisTela)}
+  else if(b.id==="at-som"){const m=document.getElementById("som-mus");if(m){m.click();b.setAttribute("aria-pressed",m.getAttribute("aria-pressed"))}}
+  else if(b.dataset.som){const m=document.getElementById(b.dataset.som);if(m){m.click();b.setAttribute("aria-pressed",m.getAttribute("aria-pressed"))}}
+});
+
+/* pontinhos dos carrosseis */
+function carrossel(){
+  document.querySelectorAll(".modos,.outros-grade").forEach(c=>{
+    if(c.dataset.carr)return;c.dataset.carr=1;const n=c.children.length;if(n<2)return;
+    const p=document.createElement("div");p.className="carr-pontos";p.setAttribute("aria-hidden","true");p.innerHTML="<i></i>".repeat(n);c.after(p);
+    const marca=()=>{const r=c.getBoundingClientRect(),m=r.left+r.width/2;let k=0,dm=1e9;[...c.children].forEach((x,i)=>{const q=x.getBoundingClientRect(),d=Math.abs(q.left+q.width/2-m);if(d<dm){dm=d;k=i}});p.querySelectorAll("i").forEach((x,i)=>x.classList.toggle("on",i===k))};
+    c.addEventListener("scroll",()=>requestAnimationFrame(marca),{passive:true});marca();
+    /* comeca no modo escolhido */
+    const at=c.querySelector(".modo-wrap.ativo");if(at&&c.scrollWidth>c.clientWidth)c.scrollLeft=at.offsetLeft-(c.clientWidth-at.clientWidth)/2;
+  });
+}
+
+/* tela Mais / Perfil */
+window.maisTela=function(){
+  limpar();F="mais";camada.innerHTML="";
+  const S=PROG.S,nv=nivelDe(S.xp),av=PERFIL.av||0,nome=PERFIL.nome?soEsc(PERFIL.nome):"Jogador";
+  const seta=`<svg class="seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>`;
+  const mi=(c,d)=>`<span class="mi" style="--c:${c}"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${d}</svg></span>`;
+  const pr=id=>{const m=document.getElementById(id);return m?m.getAttribute("aria-pressed")!=="false":true};
+  tela.innerHTML=`<section class="mais"><div class="miolo">
+    <h1>Perfil</h1>
+    <div class="mais-eu"><img src="${omdoSrc(av)}" alt=""><div><b>${nome}</b><small>Nível ${nv} · ${S.xp} XP · ${Object.keys(S.album).length}/66 no álbum</small></div><button type="button" id="mais-perfil">Editar</button></div>
+    <div class="mais-grupo-t">Som</div>
+    <div class="mais-lista">
+      <button type="button" class="mais-item" data-som="som-mus" aria-pressed="${pr("som-mus")}">${mi("#ff3d7f",'<path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>')}<span>Música</span><i class="chave"></i></button>
+      <button type="button" class="mais-item" data-som="som-fx" aria-pressed="${pr("som-fx")}">${mi("#ff9f1a",'<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/>')}<span>Efeitos sonoros</span><i class="chave"></i></button>
+    </div>
+    <div class="mais-grupo-t">Conta e privacidade</div>
+    <div class="mais-lista">
+      <button type="button" class="mais-item" id="abrir-privacidade">${mi("#5b6cff",'<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/>')}<span>Privacidade e meus dados</span>${seta}</button>
+      <a class="mais-item" href="politica-privacidade.html">${mi("#2fa35a",'<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>')}<span>Política de Privacidade</span>${seta}</a>
+      <a class="mais-item" href="termos-assinatura.html">${mi("#8a5cd6",'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/>')}<span>Termos da assinatura</span>${seta}</a>
+      <a class="mais-item" href="mailto:omundodeotavio@gmail.com?subject=Den%C3%BAncia%20Biblikaboom">${mi("#e8327c",'<path d="M5 21V4h11l-1.5 4L16 12H5"/>')}<span>Denunciar conteúdo</span>${seta}</a>
+      <a class="mais-item" href="mailto:omundodeotavio@gmail.com?subject=Ajuda%20Biblikaboom">${mi("#1f9bd1",'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/>')}<span>Fale com a gente</span>${seta}</a>
+    </div>
+    <div class="mais-legal"><p><img src="arte/ntlh.webp" alt="">Baseado na versão bíblica <b>Nova Tradução na Linguagem de Hoje</b> (NTLH)</p>
+      <p>EVENTOS O MUNDO DE OTAVIO LTDA · CNPJ 33.075.848/0001-39 · Av. Advogado Horácio Raccanello Filho, 6326, sala 2, Zona 01, Maringá/PR · <a href="mailto:omundodeotavio@gmail.com">omundodeotavio@gmail.com</a></p>
+      <p><img src="arte/omdo.webp" alt="O Mundo de Otávio" style="width:44px;margin:6px 0 0"></p></div>
+  </div></section>`;
+  topo();
+};
+
+/* botão voltar do celular: volta para o início em vez de fechar o app */
+let empilhado=false;
+function historia(){
+  if(document.getElementById("abertura"))return;
+  if(F!=="inicio"&&!empilhado){try{history.pushState({bkb:1},"");empilhado=true}catch(_){}}
+}
+addEventListener("popstate",()=>{
+  empilhado=false;
+  const z=document.querySelector(".alb-zoom,.gt-zoom");
+  if(z){z.remove();historia();return}
+  if(F==="inicio")return;
+  const vis=el=>el&&el.offsetParent!==null;
+  const sair=document.getElementById("sair");
+  if(vis(sair)){sair.click();historia();return}
+  const v=document.getElementById("voltar");
+  if(vis(v))v.click();else inicio();
+});
+if(typeof F!=="undefined")requestAnimationFrame(sync);
+})();
+</script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{}));</script>
 </body></html>
