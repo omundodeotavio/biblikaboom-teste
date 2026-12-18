@@ -4413,8 +4413,8 @@ setTimeout(()=>bkbConta(null),4000);
 function pagoSelo(){const cb=document.querySelector("#bkb-codigo");if(cb)cb.hidden=!PAGO.ativo||ehPremium();const s=document.querySelector("#pago-selo");if(!s)return;
   if(!PAGO.ativo&&!ehPremium()){s.hidden=true;return}s.hidden=false;
   const st=PAGO.sit&&PAGO.sit.status;
-  if(ehPremium()&&st==="cortesia"){s.innerHTML=`<b>★</b> Biblikaboom Completo · cortesia`;s.classList.add("premium");return}
-  if(ehPremium()){s.innerHTML=`<b>★</b> Biblikaboom Completo · ${st==="cancelada"?"liberado até":"renova em"} ${dataBR(validaAte())}`;s.classList.add("premium");return}
+  /* assinante: o selo fica só na tela Perfil (discreto) */
+  if(ehPremium()){s.hidden=true;return}
   s.classList.remove("premium");
   if(st!=="aguardando"&&!jaAssinou()&&emDegustacao()){s.hidden=true;return}
   s.innerHTML=st==="aguardando"?`Aguardando o pagamento · <b>toque para pagar</b>`:jaAssinou()?`Sua assinatura venceu · <b>renove para continuar</b>`:emDegustacao()?(diasDegusta()>1?`<b>Degustação grátis:</b> mais ${diasDegusta()} dias com tudo liberado!`:`<b>Degustação grátis:</b> hoje é o último dia, jogue à vontade!`):`Duelo Mega grátis · <b>assine por ${reais(PAGO.preco)} por ano e libere tudo</b>`;}
@@ -5613,6 +5613,7 @@ button,a,label,[role=button]{touch-action:manipulation;-webkit-touch-callout:non
 .mais-eu{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,#5b2d8e,#3b1c60);border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:16px;margin-bottom:22px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
 .mais-eu img{width:64px;height:64px;border-radius:50%;border:3px solid var(--ouro,#ffc21a);background:#2e1150}
 .mais-eu div{flex:1;min-width:0}.mais-eu b{display:block;font:900 20px var(--texto),sans-serif}.mais-eu small{color:#d9c8f0;font-weight:700}
+.mais-selo{display:inline-block;margin-top:6px;font:800 11px var(--texto),sans-serif;letter-spacing:.04em;color:var(--ouro,#ffc21a);background:rgba(255,194,26,.12);border:1px solid rgba(255,194,26,.35);border-radius:99px;padding:3px 9px}
 .mais-eu button{background:var(--ouro,#ffc21a);color:#1a0b2b;border:0;border-radius:999px;font:900 13px var(--texto),sans-serif;padding:10px 16px;cursor:pointer}
 .mais-grupo-t{font:900 12px var(--texto),sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#b9a6d6;margin:20px 6px 8px}
 .mais-lista{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:18px;overflow:hidden}
@@ -5703,6 +5704,8 @@ function carrossel(){
 }
 
 /* tela Mais / Perfil */
+function seloAssinatura(){try{if(typeof ehPremium!=="function"||!ehPremium())return "";const st=PAGO.sit&&PAGO.sit.status;
+  return `<span class="mais-selo">★ Biblikaboom Completo · ${st==="cortesia"?"cortesia":(st==="cancelada"?"liberado até ":"renova em ")+dataBR(validaAte())}</span>`}catch(e){return ""}}
 window.maisTela=function(){
   limpar();F="mais";camada.innerHTML="";
   const S=PROG.S,nv=nivelDe(S.xp),av=PERFIL.av||0,nome=PERFIL.nome?soEsc(PERFIL.nome):"Jogador";
@@ -5711,7 +5714,7 @@ window.maisTela=function(){
   const pr=id=>{const m=document.getElementById(id);return m?m.getAttribute("aria-pressed")!=="false":true};
   tela.innerHTML=`<section class="mais"><div class="miolo">
     <h1>Perfil</h1>
-    <div class="mais-eu"><img src="${omdoSrc(av)}" alt=""><div><b>${nome}</b><small>Nível ${nv} · ${S.xp} XP · ${Object.keys(S.album).length}/66 no álbum</small></div><button type="button" id="mais-perfil">Editar</button></div>
+    <div class="mais-eu"><img src="${omdoSrc(av)}" alt=""><div><b>${nome}</b><small>Nível ${nv} · ${S.xp} XP · ${Object.keys(S.album).length}/66 no álbum</small>${seloAssinatura()}</div><button type="button" id="mais-perfil">Editar</button></div>
     <div class="mais-grupo-t">Som</div>
     <div class="mais-lista">
       <button type="button" class="mais-item" data-som="som-mus" aria-pressed="${pr("som-mus")}">${mi("#ff3d7f",'<path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>')}<span>Música</span><i class="chave"></i></button>
