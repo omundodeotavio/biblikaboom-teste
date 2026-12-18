@@ -1774,6 +1774,54 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--ouro);outline-offse
   :root.fast-tv #fast aside h2{display:none}
 }
 .fast-tv #tela-cheia{background:var(--ouro)!important;color:var(--tinta)!important;border-color:var(--ouro)!important}
+/* ---------- Arte dos jogos: cartões com cena (no estilo do Quiz de Natal) ---------- */
+.outro.outro-cena{--g1:#2a1150;--g2:#4b1d86;--g3:#7a2a8a;--brilho:255,214,102;grid-template-columns:minmax(0,1fr)!important;min-width:0;align-items:stretch;gap:0;padding:0;background:linear-gradient(160deg,var(--g1),var(--g2) 60%,var(--g3));color:#fff;position:relative;overflow:hidden}
+.outro-cena .cena-foto{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;border-bottom:4px solid var(--tinta)}
+.outro.outro-cena .cena-foto img.outro-ic{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left 30%;filter:none;display:block;transition:transform .5s ease}
+.outro-cena:hover .cena-foto img.outro-ic{transform:scale(1.04)}
+.outro-cena .cena-foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(10,4,24,.55));pointer-events:none}
+.outro.outro-cena .cena-foto img.cena-logo{position:absolute;z-index:1;right:4%;bottom:6%;width:46%;height:auto;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}
+.outro-cena>div{padding:14px 18px 18px}
+.outro.outro-cena h3{color:#ffd76a;-webkit-text-stroke:.04em var(--tinta);paint-order:stroke fill;font-size:32px;text-shadow:0 3px 0 var(--tinta)}
+.outro.outro-cena p{color:#efe6ff}
+.outro-cena .selo-cena{display:inline-block;margin-bottom:8px;font:900 12px var(--texto);letter-spacing:.06em;text-transform:uppercase;background:var(--rosa);color:#fff;border:2px solid #fff;border-radius:99px;padding:3px 10px;rotate:-2deg}
+.outro-cena .botao{background:linear-gradient(180deg,#ffe08a,#f7b52c)}
+.outro-cena .cena-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.outro.outro-cena{box-shadow:0 6px 0 var(--tinta),0 0 0 0 rgba(var(--brilho),0);transition:box-shadow .3s}
+.outro.outro-cena:hover{box-shadow:0 6px 0 var(--tinta),0 0 34px 2px rgba(var(--brilho),.45)}
+.cena-zug{--g1:#3a0f5c;--g2:#6b1f9a;--g3:#b0287a}
+.cena-zug .selo-cena{background:#ffd23f;color:var(--tinta);border-color:var(--tinta)}
+.cena-fast{--g1:#2a0f45;--g2:#5a1f8a;--g3:#9a5a10}
+.cena-quiz{--g1:#160f4a;--g2:#33208a;--g3:#1f5fb0;--brilho:124,196,255}
+.cena-quiz .selo-cena{background:#2b6fd0}
+.cena-supremo{--g1:#2a0f1f;--g2:#5a1a4a;--g3:#8a5a14}
+.cena-supremo .selo-cena{background:#c8243c}
+@media (min-width:721px){.outros-grade:has(.outro-cena){grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:721px){.outros-grade .outro-natal{grid-column:1/-1}}
+@media (max-width:720px){.outro.outro-cena .cena-foto img.outro-ic{width:100%}}
+
+/* Duelo: cena no topo de "Escolha o seu duelo" */
+.duelo-cena{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center;border:4px solid var(--tinta);border-radius:22px;overflow:hidden;background:linear-gradient(90deg,#1c0b3a,#2a1150);box-shadow:0 6px 0 var(--tinta),0 0 40px rgba(255,214,102,.25);margin:4px 0 0}
+.duelo-cena img{width:100%;height:100%;aspect-ratio:3/2;object-fit:cover;object-position:left center;display:block;-webkit-mask-image:linear-gradient(90deg,#000 70%,transparent);mask-image:linear-gradient(90deg,#000 70%,transparent)}
+.duelo-cena-txt{padding:18px 24px 18px 6px}
+.duelo-cena-txt .titulo{margin:0 0 8px!important}
+.duelo-cena-txt p{margin:0;color:#efe6ff;font-weight:700;font-size:clamp(15px,1.6vw,18px);line-height:1.4;max-width:34ch}
+@media (max-width:720px){.duelo-cena{grid-template-columns:1fr}.duelo-cena img{aspect-ratio:16/10;-webkit-mask-image:linear-gradient(180deg,#000 75%,transparent);mask-image:linear-gradient(180deg,#000 75%,transparent)}.duelo-cena-txt{padding:4px 18px 18px;text-align:center}.duelo-cena-txt p{margin-inline:auto}}
+
+/* Supremo: capa com cena */
+.sup-capa.sup-capa-cena{position:relative;background:linear-gradient(90deg,rgba(26,8,24,0) 0%,rgba(26,8,24,0) 32%,rgba(26,8,24,.7) 58%,rgba(26,8,24,.9) 100%),url("arte/supremo-palco.webp") left 15%/cover no-repeat,#2a0f1f;padding-block:clamp(40px,6vw,80px);border-bottom:4px solid var(--tinta);color:#fff}
+.sup-capa-cena .miolo{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.sup-capa-cena .sup-capa-txt{grid-column:2}
+.sup-capa-cena .sup-capa-fan{display:none}
+.sup-capa-cena p{text-shadow:0 2px 6px rgba(0,0,0,.6)}
+@media (max-width:640px){.sup-capa.sup-capa-cena{background:linear-gradient(180deg,rgba(26,8,24,0) 0%,rgba(26,8,24,0) 44%,rgba(26,8,24,.92) 62%,#2a0f1f 100%),url("arte/supremo-palco.webp") 10% 0/auto 62% no-repeat,#2a0f1f;padding-top:56vw}.sup-capa-cena .miolo{grid-template-columns:1fr}.sup-capa-cena .sup-capa-txt{grid-column:1}}
+
+/* BibleZug: cena no menu */
+.bb-cena{position:relative;width:100%;aspect-ratio:16/7;border:4px solid var(--tinta);border-radius:20px;overflow:hidden;box-shadow:0 5px 0 var(--tinta),0 0 30px rgba(255,214,102,.3)}
+.bb-cena>img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:left 12%}
+@media (max-width:640px){.bb-cena{aspect-ratio:16/9}}
+.bb-cena+.bb-demo{margin-top:-46px;position:relative;z-index:1}
+.bb-cena+.bb-demo span{width:min(30vw,140px);height:min(30vw,140px)}
 </style>
 
 <div id="abertura" class="abertura" role="dialog" aria-modal="true" aria-label="Abertura do Biblikaboom">
@@ -2165,7 +2213,7 @@ function exC(n,{tag="",cls="",mini=0,num=0}={}){const c=CARTAS.find(x=>x.p===n);
 function exGrupo(t,ns,{cor=0}={}){return `<div class="ex-g" style="--c:${corTipo(t)}"><span class="ex-g-rot">${GRUPOS[t][0]}</span><div>${ns.map(n=>exC(n,{tag:n===cor?"Coringa":"",mini:1})).join("")}</div></div>`}
 function supConteudoHTML(){return `
   <div class="regras-topo"><div class="miolo"><span class="marcas">${logo("110px")}<img class="omdo-t" src="arte/omdo.webp" alt="O Mundo de Otávio"></span><button type="button" class="sair" id="voltar">Voltar</button></div></div>
-  <section class="sup-capa"><div class="miolo">
+  <section class="sup-capa sup-capa-cena"><div class="miolo">
     <div class="sup-capa-txt">
       <h1 class="titulo"><span class="c1">Modo</span><span class="c2"><img class="ic-titulo" src="arte/ic/supremo.webp" alt="">Supremo</span></h1>
       <p>Mão aberta com 12 cartas. Compre, descarte e monte <b>3 grupos de 4 livros</b> de tipos diferentes. Quem fechar primeiro grita <b>Biblikaboom!</b></p>
@@ -3457,6 +3505,7 @@ function menu(){
   pararTudo();modo=null;E=null;placar("");
   const r=ls2.get();
   corpo.innerHTML=`<div class="bb-menu">
+    <div class="bb-cena"><img src="arte/zug-palco-720.webp" srcset="arte/zug-palco-720.webp 720w, arte/zug-palco.webp 1536w" sizes="(max-width:640px) 100vw, 640px" alt="" width="720" height="480"></div>
     <div class="bb-demo" aria-hidden="true">${(()=>{const m=novoMonte();return `<span>${cartaSVG(m[0],"d1")}</span><b>?</b><span>${cartaSVG(m[1],"d2")}</span>`})()}</div>
     <p class="bb-lead">Duas cartas sempre têm <b>um só símbolo igual</b>. Ache primeiro e toque nele!</p>
     <div class="bb-ctrl" role="group" aria-label="Cartas"><button type="button" data-peq="0" aria-pressed="${!peq}">Normal · 8 símbolos</button><button type="button" data-peq="1" aria-pressed="${peq}">Pequenos · 6 símbolos</button></div>
@@ -4882,7 +4931,7 @@ function inicio(){
     <p class="pago-selo" id="pago-selo"></p>
     <p class="bkb-cod-wrap"><button type="button" class="pw-link" id="bkb-codigo" hidden>Tenho um código</button></p>
     ${typeof progFaixaHTML==="function"?progFaixaHTML():""}
-    <h2 class="titulo"><span class="c1">Escolha o</span><span class="c2">seu duelo</span></h2>
+    <div class="duelo-cena"><img src="arte/duelo-palco-720.webp" srcset="arte/duelo-palco-720.webp 720w, arte/duelo-palco.webp 1536w" sizes="(max-width:720px) 100vw, 640px" alt="" width="720" height="480" loading="lazy"><div class="duelo-cena-txt"><h2 class="titulo"><span class="c1">Escolha o</span><span class="c2">seu duelo</span></h2><p>Carta contra carta: escolha uma característica do seu livro e, se o seu número vencer, leve as cartas da rodada. Contra o computador ou com até 6 amigos.</p></div></div>
     <div class="modos">${Object.entries(MODOS).map(([k,m])=>{const v=VISUAL[k];return `
       <div class="modo-wrap${PREF.modo===k?" ativo":""}" data-wrap="${k}"><button type="button" class="modo" data-tilt id="modo-${k}" data-modo="${k}" aria-pressed="${PREF.modo===k}" style="--fundo:${v.fundo};--cor:${v.cor};--w:${v.w};--r:${v.r}">
         <span class="marca-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#1a0b2b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
@@ -4895,10 +4944,10 @@ function inicio(){
     <h2 class="titulo"><span class="c1">Mais jeitos</span><span class="c2">de jogar</span></h2>
     <div class="outros-grade">
       ${temaLigado("natal")?`<div class="outro outro-natal"><img class="outro-ic" src="arte/quiz-palco-natal.webp" alt=""><div><span class="selo-presente">Presente de Natal · grátis para todos</span><h3>Quiz de Natal</h3><p>O nascimento de Jesus em perguntas: as profecias, os anjos, os pastores e a estrela de Belém. Jogue em família, em times ou no telão!</p><button type="button" class="botao" id="abrir-quiz-natal">Jogar Quiz de Natal</button></div></div>`:""}
-      <div class="outro outro-bibble"><div class="bb-capa" aria-hidden="true">${ZUG.capa()}</div><div><span class="selo-novo">Novo jogo</span><h3 class="bb-logo-h"><img src="arte/zug/logo.webp" alt="BibleZug" width="560" height="320"></h3><p>Duas cartas, um só símbolo igual: quem acha primeiro? Contra o tempo, contra o Otávio, em dupla no mesmo celular ou no Trio.</p><button type="button" class="botao" id="abrir-zug">Jogar BibleZug</button></div></div>
-            <div class="outro"><img class="outro-ic" src="arte/ic/fast.webp" alt=""><div><h3><img class="ic-h3" src="arte/ic/fast.webp" alt="">Fast</h3><p>Para grupos ao vivo: o líder sorteia o livro e ganha quem achar primeiro na Bíblia.</p><button type="button" class="botao" id="abrir-fast">Jogar Fast</button></div></div>
-      <div class="outro"><img class="outro-ic" src="arte/ic/quiz.webp" alt=""><div><h3><img class="ic-h3" src="arte/ic/quiz.webp" alt="">Quiz Bíblico</h3><p>Fácil, médio ou difícil, em times, no telão ou no carro. Cada resposta traz a referência e o porquê.</p><button type="button" class="botao" id="abrir-quiz">Jogar Quiz</button></div></div>
-      <div class="outro"><span class="outro-fan">${leque([40,41,42,43],"quarteto")}</span><div><h3><img class="ic-h3" src="arte/ic/supremo.webp" alt="">Supremo</h3><p>Mão aberta com 12 cartas: forme 3 grupos de 4 livros do mesmo tipo e grite Biblikaboom.</p><button type="button" class="botao" id="abrir-supremo">Jogar Supremo</button></div></div>
+      <div class="outro outro-cena cena-zug"><span class="cena-foto"><img class="outro-ic" src="arte/zug-palco-720.webp" alt="" loading="lazy" width="720" height="480"><img class="cena-logo" src="arte/zug/logo.webp" alt="BibleZug" width="560" height="320"></span><div><span class="selo-cena">Novo jogo</span><h3 class="cena-sr">BibleZug</h3><p>Duas cartas, um só símbolo igual: quem acha primeiro? Contra o tempo, contra o Otávio, em dupla no mesmo celular ou no Trio.</p><button type="button" class="botao" id="abrir-zug">Jogar BibleZug</button></div></div>
+      <div class="outro outro-cena cena-fast"><span class="cena-foto"><img class="outro-ic" src="arte/fast-palco-720.webp" alt="" width="720" height="480"></span><div><span class="selo-cena">Para grupos</span><h3><img class="ic-h3" src="arte/ic/fast.webp" alt="">Fast</h3><p>Para grupos ao vivo: o líder sorteia o livro e ganha quem achar primeiro na Bíblia.</p><button type="button" class="botao" id="abrir-fast">Jogar Fast</button></div></div>
+      <div class="outro outro-cena cena-quiz"><span class="cena-foto"><img class="outro-ic" src="arte/quiz-palco-720.webp" alt="" width="720" height="480"></span><div><span class="selo-cena">Em times ou no telão</span><h3><img class="ic-h3" src="arte/ic/quiz.webp" alt="">Quiz Bíblico</h3><p>Fácil, médio ou difícil, em times, no telão ou no carro. Cada resposta traz a referência e o porquê.</p><button type="button" class="botao" id="abrir-quiz">Jogar Quiz</button></div></div>
+      <div class="outro outro-cena cena-supremo"><span class="cena-foto"><img class="outro-ic" src="arte/supremo-palco-720.webp" alt="" width="720" height="480"></span><div><span class="selo-cena">Mão de 12 cartas</span><h3><img class="ic-h3" src="arte/ic/supremo.webp" alt="">Supremo</h3><p>Mão aberta com 12 cartas: forme 3 grupos de 4 livros do mesmo tipo e grite Biblikaboom.</p><button type="button" class="botao" id="abrir-supremo">Jogar Supremo</button></div></div>
     </div>
   </div></section>
 
