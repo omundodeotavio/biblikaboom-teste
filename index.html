@@ -1792,6 +1792,9 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--ouro);outline-offse
 .cena-zug{--g1:#3a0f5c;--g2:#6b1f9a;--g3:#b0287a}
 .cena-zug .selo-cena{background:#ffd23f;color:var(--tinta);border-color:var(--tinta)}
 .cena-fast{--g1:#2a0f45;--g2:#5a1f8a;--g3:#9a5a10}
+.cena-viagem{--g1:#0f4a3a;--g2:#1f8a5c;--g3:#f0b440}
+.cena-viagem .selo-cena{background:#2bc48a;color:var(--tinta);border-color:var(--tinta)}
+.viagem-bts{display:flex;flex-wrap:wrap;gap:10px}
 .cena-quiz{--g1:#160f4a;--g2:#33208a;--g3:#1f5fb0;--brilho:124,196,255}
 .cena-quiz .selo-cena{background:#2b6fd0}
 .cena-supremo{--g1:#2a0f1f;--g2:#5a1a4a;--g3:#8a5a14}
@@ -4945,6 +4948,7 @@ function inicio(){
     <h2 class="titulo"><span class="c1">Mais jeitos</span><span class="c2">de jogar</span></h2>
     <div class="outros-grade" tabindex="-1">
       ${temaLigado("natal")?`<div class="outro outro-natal"><img class="outro-ic" src="arte/quiz-palco-natal.webp" alt=""><div><span class="selo-presente">Presente de Natal · grátis para todos</span><h3>Quiz de Natal</h3><p>O nascimento de Jesus em perguntas: as profecias, os anjos, os pastores e a estrela de Belém. Jogue em família, em times ou no telão!</p><button type="button" class="botao" id="abrir-quiz-natal">Jogar Quiz de Natal</button></div></div>`:""}
+      <div class="outro outro-cena cena-viagem"><span class="cena-foto"><img class="outro-ic" src="arte/zug-palco-720.webp" alt="" loading="lazy" width="720" height="480"></span><div><span class="selo-cena">Férias em família</span><h3>🚗 Modo viagem</h3><p>Para o carro, a fila ou a casa da vó: dois jogos que a família joga junta, num celular só.</p><div class="viagem-bts"><button type="button" class="botao" id="viagem-duelo">Duelo a 2</button><button type="button" class="botao" id="viagem-quiz">Quiz em família</button></div></div></div>
       <div class="outro outro-cena cena-zug"><span class="cena-foto"><img class="outro-ic" src="arte/zug-palco-720.webp" alt="" loading="lazy" width="720" height="480"><img class="cena-logo" src="arte/zug/logo.webp" alt="BibleZug" width="560" height="320"></span><div><span class="selo-cena">Novo jogo</span><h3 class="cena-sr">BibleZug</h3><p>Duas cartas, um só símbolo igual: quem acha primeiro? Contra o tempo, contra o Otávio, em dupla no mesmo celular ou no Trio.</p><button type="button" class="botao" id="abrir-zug">Jogar BibleZug</button></div></div>
       <div class="outro outro-cena cena-fast"><span class="cena-foto"><img class="outro-ic" src="arte/fast-palco-720.webp" alt="" width="720" height="480"></span><div><span class="selo-cena">Para grupos</span><h3><img class="ic-h3" src="arte/ic/fast.webp" alt="">Fast</h3><p>Para grupos ao vivo: o líder sorteia o livro e ganha quem achar primeiro na Bíblia.</p><button type="button" class="botao" id="abrir-fast">Jogar Fast</button></div></div>
       <div class="outro outro-cena cena-quiz"><span class="cena-foto"><img class="outro-ic" src="arte/quiz-palco-720.webp" alt="" width="720" height="480"></span><div><span class="selo-cena">Em times ou no telão</span><h3><img class="ic-h3" src="arte/ic/quiz.webp" alt="">Quiz Bíblico</h3><p>Fácil, médio ou difícil, em times, no telão ou no carro. Cada resposta traz a referência e o porquê.</p><button type="button" class="botao" id="abrir-quiz">Jogar Quiz</button></div></div>
@@ -5195,6 +5199,8 @@ document.addEventListener("click",e=>{
   else if(b.id==="sair-sim"){fecharConfirma();if(SP&&SP.online&&typeof supOnSair==="function"){supOnSair();SP=null}if(typeof onlineSair==="function")onlineSair();if(window.supRelogioParar)supRelogioParar();if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});inicio()}
   else if(b.id==="abrir-fast")fastInicio();
   else if(b.id==="abrir-zug")zugInicio();
+  else if(b.id==="viagem-duelo"){zugInicio();if(F==="biblezug")ZUG._jogar("duelo")} /* Modo viagem: abre direto o Duelo a 2 do BibleZug (mesmo celular) */
+  else if(b.id==="viagem-quiz")quizInicio(); /* Modo viagem: Quiz Bíblico, bom para jogar em times no carro */
   else if(b.id==="abrir-quiz")quizInicio();
   else if(b.id==="abrir-quiz-natal")quizInicio("natal");
   else if(b.id==="voltar"||b.id==="voltar2"||b.id==="inicio")inicio();
