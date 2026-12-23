@@ -3948,7 +3948,7 @@ const link=cod=>location.origin+location.pathname.replace(/index\.html$/,"")+"?m
 async function acorda(liga){try{if(liga&&"wakeLock"in navigator)wl=await navigator.wakeLock.request("screen");else if(!liga&&wl){wl.release();wl=null}}catch(e){}}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&E)acorda(true)});
 function entraMesa(){document.documentElement.classList.add("tb-mesa-on");SOM.volumeMusica(0);acorda(true);
-  clearInterval(batida);batida=setInterval(()=>{if(H){todos({k:"p"});const t=Date.now();H.disp.filter(d=>d.c&&t-d.ult>10000).forEach(d=>{const c=d.c;try{c.close()}catch(e){}saiu(c)})}
+  clearInterval(batida);batida=setInterval(()=>{if(H){todos({k:"p"});H.fila.forEach(c=>p2pEnvia(c,{t:"tb",k:"p"}));const t=Date.now();H.disp.filter(d=>d.c&&t-d.ult>10000).forEach(d=>{const c=d.c;try{c.close()}catch(e){}saiu(c)})}
     else if(E&&Date.now()-E.ult>12000)cai("A conexão com a mesa caiu. Entre de novo com o código.")},2000)}
 async function criar(local){
   if(!liberar("tribos"))return;
