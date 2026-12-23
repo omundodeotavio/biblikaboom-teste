@@ -1872,7 +1872,7 @@ button.tb-modo:disabled{opacity:.5}
 .tb-lista{list-style:none;margin:0;padding:0;width:100%;display:grid;gap:10px}
 .tb-lista li{display:flex;gap:12px;align-items:center;background:var(--c);color:var(--tx);border:3px solid var(--tinta);border-radius:20px;padding:8px 14px 8px 8px}
 .tb-lista img{width:112px;height:112px;flex:none}.tb-lista div{display:flex;flex-direction:column;gap:2px;font-size:13.5px;line-height:1.35}
-.tb-lista b{font-family:var(--cartoon);font-weight:400;font-size:26px;line-height:1}.tb-lista em{font-weight:800}.tb-lista small{font-weight:800;white-space:nowrap}
+.tb-lista b{font-family:var(--cartoon);font-weight:400;font-size:26px;line-height:1}.tb-lista em{font-weight:800}.tb-lista small{font-weight:800}
 /* tabuleiro */
 .tb-jogo{position:fixed;inset:0;z-index:40;background:radial-gradient(ellipse at 50% 50%,#4b2a7a,#170a28 85%);display:flex;flex-direction:column;touch-action:none;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
 .tb-barra{display:flex;align-items:center;gap:8px;padding:6px 10px;min-height:44px}
@@ -3732,34 +3732,34 @@ const TRIBOS=(()=>{
 /* os 12 filhos de Jacó, na ordem em que nasceram. Mandalas em arte/tribos/NN.webp. Símbolos: Gênesis 49, Deuteronômio 33
    e, nos anéis, a tradição judaica das bandeiras (Midrash Rabá). c = cor, x = cor do texto em cima dela */
 const TB=[
-  {n:"Rúben",c:"#f0444f",sig:"Vejam, um filho!",t:"O primeiro filho de Jacó, forte como uma correnteza.",ref:"Gênesis 49.3-4"},
-  {n:"Simeão",c:"#2fae54",sig:"Deus ouviu",t:"A tribo da porta da cidade e das espadas.",ref:"Gênesis 49.5"},
+  {n:"Rúben",c:"#f0444f",sig:"Vejam, um filho!",t:"O filho mais velho de Jacó, impetuoso como uma correnteza.",ref:"Gênesis 49.3-4"},
+  {n:"Simeão",c:"#2fae54",sig:"Deus ouviu",t:"A tribo das armas e do portão da cidade de Siquém.",ref:"Gênesis 34.20-25; 49.5"},
   {n:"Levi",c:"#f4ecd8",sig:"Unido",t:"A tribo dos sacerdotes: ensina a Lei e cuida do lugar de adoração. Dela vieram Moisés, Arão e Miriã.",ref:"Deuteronômio 33.8-10"},
   {n:"Judá",c:"#ffc21a",sig:"Louvor",t:"O leão com o cetro de rei. Dela vieram Davi e Jesus.",ref:"Gênesis 49.9-10"},
-  {n:"Dã",c:"#3556e0",x:"#fff",sig:"Ele julgou",t:"A balança do juiz e a serpente na beira da estrada. Dela veio Sansão.",ref:"Gênesis 49.16-17"},
+  {n:"Dã",c:"#3556e0",x:"#fff",sig:"Ele julgou",t:"A balança lembra o nome: Deus foi justo. Como a cobra na estrada, a tribo pequena derruba o inimigo grande. Dela veio Sansão.",ref:"Gênesis 30.6; 49.17"},
   {n:"Naftali",c:"#ff7db6",sig:"Minha luta",t:"Uma corça solta, livre e veloz. Dela veio Baraque.",ref:"Gênesis 49.21"},
-  {n:"Gade",c:"#a9b4c2",sig:"Boa sorte",t:"É atacado, mas vira o jogo! Uma tribo de guerreiros valentes.",ref:"Gênesis 49.19"},
-  {n:"Aser",c:"#b8dc3c",sig:"Feliz",t:"Pão digno de reis e muitas oliveiras. Dela veio a profetisa Ana.",ref:"Gênesis 49.20"},
-  {n:"Issacar",c:"#4b4f7a",x:"#fff",sig:"Recompensa",t:"Forte como um jumento no trabalho. Seus homens entendiam os tempos.",ref:"Gênesis 49.14-15"},
-  {n:"Zebulom",c:"#35d0c8",sig:"Honra",t:"Mora na beira do mar, com portos para os navios.",ref:"Gênesis 49.13"},
-  {n:"José",c:"#ff8a2b",sig:"Que Deus acrescente",t:"Uma planta cheia de frutos perto de uma fonte. Dela vieram Josué e Gideão.",ref:"Gênesis 49.22"},
-  {n:"Benjamim",c:"#a45cf0",sig:"Filho da mão direita",t:"O lobo corajoso, protegido por Deus o dia inteiro. Dela vieram Ester e Paulo.",ref:"Gênesis 49.27"}];
+  {n:"Gade",c:"#a9b4c2",sig:"Boa sorte",t:"É atacado, mas vira o jogo! Uma tribo de guerreiros valentes.",ref:"Gênesis 49.19; 1 Crônicas 12.8"},
+  {n:"Aser",c:"#b8dc3c",sig:"Feliz",t:"Comida digna de reis e muitas oliveiras. Dela veio a profetisa Ana.",ref:"Gênesis 49.20; Deuteronômio 33.24"},
+  {n:"Issacar",c:"#4b4f7a",x:"#fff",sig:"Recompensa",t:"Forte como um jumento no trabalho. Seus líderes sabiam a melhor hora de agir.",ref:"Gênesis 49.14-15; 1 Crônicas 12.32"},
+  {n:"Zebulom",c:"#35d0c8",sig:"Morada",t:"Mora no litoral, com portos para navios.",ref:"Gênesis 49.13"},
+  {n:"José",c:"#ff8a2b",sig:"Que Deus acrescente",t:"O feixe de trigo é do sonho dele. José é como uma planta que dá muita fruta. Dela vieram Josué e Gideão.",ref:"Gênesis 37.7; 49.22"},
+  {n:"Benjamim",c:"#a45cf0",sig:"Filho da mão direita",t:"Feroz como um lobo na batalha e protegido por Deus o dia inteiro. Dela vieram Ester e Paulo.",ref:"Gênesis 49.27; Deuteronômio 33.12"}];
 /* p = passos do "Como jogar"; m = desenho do passo: 3 celulares com 2 espaços (número = tribo, "?" = escondido, "!" depois = toque aqui) */
 const MODOS_T={
   mana:{n:"Maná",i:"arte/zug/20.webp",min:1,ref:"Êxodo 16",d:"O maná cai em qualquer celular. Toque só no símbolo da sua tribo!",
-    h:"No deserto, Deus mandava o maná do céu e cada família colhia a sua parte.",g:"Quem juntar mais maná em 75 segundos.",
+    h:"No deserto, Deus mandava o maná e cada um juntava só o que precisava para comer.",g:"Quem juntar mais maná em 75 segundos.",
     p:[["Olhe para todos os celulares. O seu símbolo pode aparecer em qualquer um.",[[3,""],["",9],["",""]]],["Apareceu? Toque antes que ele encolha e suma. Vale 1 ponto.",[["",""],["","3!"],["",""]]],["Cuidado: se tocar no símbolo de outra tribo, o ponto é dela!",[["",""],["9",""],["",5]]]]},
-  alvo:{n:"Alvo",i:"arte/tribos/alvo.svg",min:2,ref:"Filipenses 3.14",d:"Os alvos de todas as tribos aparecem de uma vez. O mais rápido a acertar o seu ganha a rodada.",
-    h:"Paulo disse que corria direto para o alvo, sem se distrair.",g:"Quem fizer 5 rodadas primeiro. Com mais de 4 jogadores, 3 rodadas.",
+  alvo:{n:"Alvo",i:"arte/tribos/alvo.svg",min:2,ref:"1 Samuel 20.20",d:"Os alvos de todas as tribos aparecem de uma vez. O mais rápido a acertar o seu ganha a rodada.",
+    h:"Jônatas atirou flechas como se mirasse num alvo. Era o sinal combinado para salvar o seu amigo Davi.",g:"Quem fizer 5 rodadas primeiro. Com mais de 4 jogadores, 3 rodadas.",
     p:[["As telas ficam apagadas. Mãos fora da mesa e atenção!",[["",""],["",""],["",""]]],["De repente aparecem os alvos de todas as tribos, um para cada.",[[5,""],["",3],[9,0]]],["Ache o seu e acerte. Só o mais rápido marca ponto.",[[5,""],["","3!"],[9,0]]]]},
   jonas:{n:"Tempestade de Jonas",i:"arte/zug/24.webp",min:2,ref:"Jonas 1",d:"A onda vem com o seu símbolo? Toque depressa e passe adiante, antes do trovão!",
     h:"Jonas fugiu de barco e uma grande tempestade caiu no mar.",g:"A última tribo que ficar no barco.",
     p:[["Uma onda aparece com o símbolo de uma tribo. Só essa tribo joga.",[["",""],[9,""],["",""]]],["É a sua? Toque rápido e ela passa para outra tribo.",[["",""],["9!",""],["",3]]],["Quando o trovão estoura, quem está com a onda perde um coração. São 2 para cada tribo.",[["",""],["",""],["",3]]]]},
   jerico:{n:"Muralhas de Jericó",i:"arte/zug/54.webp",min:1,ref:"Josué 6",d:"Todos juntos: guardem o caminho da trombeta e repitam na ordem.",
-    h:"O povo deu voltas em Jericó, tocou as trombetas e a muralha caiu.",g:"A equipe inteira, se completar as 7 voltas. São 3 chances.",
+    h:"O povo deu voltas em Jericó, as trombetas tocaram, todos gritaram e a muralha caiu.",g:"A equipe inteira, se completar as 7 voltas. São 3 chances.",
     p:[["Os símbolos acendem um de cada vez. Guardem a ordem e o lugar!",[[3,""],["",5],["",""]]],["Quando aparecer o \"?\", repitam: cada um toca onde o seu símbolo acendeu.",[["3!","?"],["?","?"],["?","?"]]],["Cada volta tem um símbolo a mais. Errou? A equipe perde uma chance.",[["?","?"],["?","5!"],["?","?"]]]]},
   moises:{n:"Mãos de Moisés",i:"arte/zug/23.webp",min:1,ref:"Êxodo 17",d:"Todos juntos: segurem os seus símbolos ao mesmo tempo, até encher.",
-    h:"Enquanto Moisés ficava com as mãos erguidas, Israel vencia. Arão e Hur o ajudaram.",g:"A equipe inteira, se vencer as 10 batalhas. São 3 chances.",
+    h:"Enquanto Moisés ficava com os braços levantados, Israel vencia. Arão e Hur o ajudaram.",g:"A equipe inteira, se vencer as 10 batalhas. São 3 chances.",
     p:[["Os símbolos aparecem espalhados pelos celulares.",[[3,""],["",9],[5,""]]],["Cada um põe o dedo no seu e segura. Não solte!",[["3!",""],["","9!"],["5!",""]]],["Com todos segurando juntos, a luz enche e a batalha é vencida. Depois, alguns terão que usar as duas mãos!",[["3!",9],["","5!"],["","3!"]]]]}};
 const RIT={calmo:[1.4,"Calmo"],normal:[1,"Normal"],rapido:[.72,"Rápido"]};
 const MAX=12,ZMAX=6;
