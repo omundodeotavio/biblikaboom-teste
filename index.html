@@ -1835,10 +1835,11 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--ouro);outline-offse
 .tb-mesa div:last-child{display:flex;flex-direction:column;gap:6px;align-items:center;font-size:13.5px;max-width:230px;line-height:1.35}
 .tb-tribos{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%}
 .tb-tribo{display:flex;flex-direction:column;align-items:center;gap:2px;border:3px solid rgba(255,255,255,.18);background:rgba(26,11,43,.45);border-radius:16px;padding:8px 2px 6px;color:#fff;font:800 12.5px var(--texto);min-width:0}
-.tb-tribo img{width:46px;height:46px;opacity:.35;filter:grayscale(1)}
+.tb-tribo img{width:min(100%,92px);aspect-ratio:1;height:auto}
 .tb-tribo small{font-size:10.5px;opacity:.8;min-height:13px}
-.tb-tribo.tem{background:var(--c);border-color:var(--tinta);color:var(--tinta);box-shadow:0 4px 0 var(--tinta)}
-.tb-tribo.tem img{opacity:1;filter:none}
+.tb-tribo:not(.tem){border-color:var(--c)}
+.tb-tribo.tem{opacity:.42}
+.tb-tribo.tem.eu{opacity:1;background:var(--c);color:var(--tx)}
 .tb-tribo.eu{border-color:#fff;box-shadow:0 0 0 3px var(--tinta),0 0 18px #fff}
 .tb-modos{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
 @media (max-width:420px){.tb-modos{grid-template-columns:1fr}}
@@ -1849,8 +1850,29 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--ouro);outline-offse
 .tb-modo em{font-style:normal;font-weight:800;color:var(--ouro-esc)}
 button.tb-modo[aria-pressed="true"]{background:#fff1c2;outline:4px solid var(--ouro);outline-offset:-1px}
 button.tb-modo:disabled{opacity:.5}
-.tb-eu{display:flex;flex-direction:column;align-items:center;background:var(--c);color:var(--tinta);border:4px solid var(--tinta);border-radius:26px;padding:14px 30px;box-shadow:0 6px 0 var(--tinta);font-weight:800}
-.tb-eu img{width:110px;height:110px}.tb-eu b{font-family:var(--cartoon);font-weight:400;font-size:34px;line-height:1}
+.tb-eu{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--c);color:var(--tx);border:4px solid var(--tinta);border-radius:24px;padding:12px 16px;box-shadow:0 6px 0 var(--tinta)}
+.tb-eu img{width:min(38%,170px);height:auto;flex:none}.tb-eu div{display:flex;flex-direction:column;gap:3px;min-width:0}
+.tb-eu b{font-family:var(--cartoon);font-weight:400;font-size:clamp(28px,8vw,42px);line-height:1}.tb-eu em{font-weight:800;font-size:14px}.tb-eu span{font-size:13.5px;line-height:1.35}.tb-eu small{font-weight:800;font-size:12px}
+.tb-conta b{color:var(--ouro)}
+/* como jogar e as tribos */
+.tb-como{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;text-align:center}
+.tb-como-ic{width:84px;height:84px;object-fit:contain}.tb-como h2{margin:0;font-family:var(--cartoon);font-weight:400;font-size:34px;line-height:1;color:var(--ouro)}
+.tb-hist{margin:0;font-size:14.5px;line-height:1.4;color:#e6dbf8}.tb-hist b{color:#fff;white-space:nowrap}
+.tb-como ol{list-style:none;margin:0;padding:0;width:100%;display:flex;flex-direction:column;gap:10px}
+.tb-como li{display:flex;align-items:center;gap:12px;text-align:left;background:#fff;color:var(--tinta);border:3px solid var(--tinta);border-radius:18px;padding:10px 12px;font-size:14.5px;line-height:1.35}
+.tb-como li>span:last-child{flex:1}.tb-como li>span>b{display:block;font-family:var(--cartoon);font-weight:400;font-size:22px;line-height:1;color:var(--roxo-med)}
+.tb-ganha{margin:0;width:100%;background:var(--ouro);color:var(--tinta);border:3px solid var(--tinta);border-radius:16px;padding:10px 14px;font-size:15px;line-height:1.35}
+.tb-mini{flex:none;display:flex;gap:4px}.tb-mini>span{width:36px;background:var(--tinta);border-radius:8px;padding:3px;display:grid;gap:3px}
+.tb-mini i{position:relative;display:grid;place-items:center;height:32px;border-radius:5px;background:#3a2560;color:#b7a0dd;font:400 18px/1 var(--cartoon);font-style:normal}
+.tb-mini i.on{background:var(--c)}.tb-mini img{width:27px;height:27px}
+.tb-mini i.toca{outline:3px solid #ff2e63}.tb-mini i.toca::after{content:"👆";position:absolute;right:-8px;bottom:-11px;font-size:19px;z-index:1}
+.tb-folha{position:fixed;inset:0;z-index:70;background:#1a0b2b;overflow:auto;padding:calc(env(safe-area-inset-top,0px) + 18px) 14px calc(env(safe-area-inset-bottom,0px) + 22px)}
+.tb-folha>div{max-width:600px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:14px}
+.tb-folha .botao{position:sticky;bottom:0}
+.tb-lista{list-style:none;margin:0;padding:0;width:100%;display:grid;gap:10px}
+.tb-lista li{display:flex;gap:12px;align-items:center;background:var(--c);color:var(--tx);border:3px solid var(--tinta);border-radius:20px;padding:8px 14px 8px 8px}
+.tb-lista img{width:112px;height:112px;flex:none}.tb-lista div{display:flex;flex-direction:column;gap:2px;font-size:13.5px;line-height:1.35}
+.tb-lista b{font-family:var(--cartoon);font-weight:400;font-size:26px;line-height:1}.tb-lista em{font-weight:800}.tb-lista small{font-weight:800;white-space:nowrap}
 /* tabuleiro */
 .tb-jogo{position:fixed;inset:0;z-index:40;background:radial-gradient(ellipse at 50% 50%,#4b2a7a,#170a28 85%);display:flex;flex-direction:column;touch-action:none;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
 .tb-barra{display:flex;align-items:center;gap:8px;padding:6px 10px;min-height:44px}
@@ -1860,7 +1882,7 @@ button.tb-modo:disabled{opacity:.5}
 .tb-grade[data-n="4"],.tb-grade[data-n="6"]{grid-template-columns:1fr 1fr}
 @media (orientation:landscape){.tb-grade[data-n="2"]{grid-template-columns:1fr 1fr}.tb-grade[data-n="6"]{grid-template-columns:repeat(3,1fr)}}
 .tb-z{position:relative;border-radius:30px;background:linear-gradient(160deg,#3a2560,#281545);border:4px solid #14082a;box-shadow:inset 0 3px 0 rgba(255,255,255,.09),inset 0 -8px 0 rgba(0,0,0,.22);display:grid;place-items:center;overflow:hidden;min-height:0;container-type:size}
-.tb-z img{width:min(70cqw,70cqh);height:min(70cqw,70cqh);object-fit:contain;pointer-events:none;-webkit-user-drag:none;filter:drop-shadow(0 5px 0 rgba(26,11,43,.35))}
+.tb-z img{width:min(94cqw,94cqh);height:min(94cqw,94cqh);object-fit:contain;pointer-events:none;-webkit-user-drag:none;filter:drop-shadow(0 5px 0 rgba(26,11,43,.35))}
 .tb-z.on{background:var(--c);border-color:#fff;box-shadow:0 0 34px var(--c),inset 0 -8px 0 rgba(0,0,0,.16);animation:tbSurge .14s ease-out}
 .tb-z.on[data-ttl] img{animation:tbEncolhe var(--ttl) linear forwards}
 @keyframes tbSurge{0%{transform:scale(.82)}100%{transform:none}}
@@ -1873,21 +1895,26 @@ button.tb-modo:disabled{opacity:.5}
 .tb-z.preso{border-color:var(--tinta);box-shadow:inset 0 0 0 10px #fff,0 0 40px #fff}
 .tb-z i{position:absolute;inset:0;background:rgba(255,255,255,.6);transform:scaleY(0);transform-origin:bottom;pointer-events:none}
 .tb-grade.junto .tb-z.on i{transform:scaleY(1);transition:transform var(--jt,1.4s) linear}
+.tb-z.mira{background:radial-gradient(circle closest-side,var(--c) 0 65%,var(--tinta) 65.5% 67%,#fff 67.5% 80%,var(--tinta) 80.5% 82%,var(--c) 82.5% 96%,var(--tinta) 96.5% 98.5%,#fff 99%)}
+.tb-z.mira img{width:min(66cqw,66cqh);height:min(66cqw,66cqh)}
 .tb-z.mar{background:repeating-linear-gradient(170deg,var(--c) 0 26px,color-mix(in srgb,var(--c) 78%,#0b3a66) 26px 40px)}
 .tb-msg{position:absolute;left:50%;top:50%;translate:-50% -50%;z-index:3;pointer-events:none;background:rgba(20,8,42,.92);border:3px solid var(--c,var(--ouro));color:#fff;border-radius:20px;padding:12px 20px 8px;font:400 clamp(20px,6vw,32px)/1.1 var(--cartoon);text-align:center;width:max-content;max-width:88vw;opacity:0}
 .tb-msg.on{animation:tbMsg var(--mt,1.5s) ease forwards}
 @keyframes tbMsg{0%{opacity:0;transform:scale(.8)}12%{opacity:1;transform:none}82%{opacity:1}100%{opacity:0}}
 .tb-capa{position:absolute;inset:0;padding-bottom:116px;z-index:4;display:grid;grid-auto-flow:row;background:#170a28}
 .tb-capa[hidden]{display:none}
-.tb-capa>div{background:var(--c);color:var(--tinta);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:0;overflow:hidden}
-.tb-capa img{width:auto;height:auto;max-width:50vw;max-height:38%;min-height:0}
+.tb-capa>div{background:var(--c);color:var(--tx);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:0;overflow:hidden}
+.tb-capa img{width:auto;height:auto;max-width:78vw;max-height:58%;min-height:0}
 .tb-capa b{font:400 clamp(26px,9vw,52px)/1 var(--cartoon)}.tb-capa small{font-weight:800;font-size:14px}
+.tb-capa.muitos>div{display:grid;grid-template-columns:auto auto;grid-template-rows:1fr;column-gap:16px;padding:6px 10px}.tb-capa.muitos small{display:none}
+.tb-capa.muitos img{height:100%;max-height:min(26vw,100%);aspect-ratio:1}.tb-capa.muitos b{font-size:clamp(24px,7.5vw,40px)}
 .tb-num{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);translate:-50% 0;width:88px;height:88px;border-radius:50%;background:var(--tinta);color:var(--ouro);display:grid;place-items:center;font:400 54px/1 var(--cartoon);border:5px solid #fff;padding-top:8px}
 .tb-fim{position:absolute;inset:0;z-index:5;background:rgba(20,8,42,.95);display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:12px;padding:20px 16px;text-align:center;overflow:auto;touch-action:pan-y}
 .tb-fim h2{margin:0;font-family:var(--cartoon);font-weight:400;font-size:clamp(32px,10vw,46px);line-height:1.05;color:var(--ouro)}
+.tb-rank.dois{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tb-rank.dois li{padding:4px 9px 4px 6px;gap:7px;font-size:14px;min-width:0}.tb-rank.dois img{width:32px;height:32px}
 .tb-fim p{margin:0;font-size:16px;line-height:1.4;max-width:420px}
 .tb-rank{list-style:none;margin:0;padding:0;width:min(100%,360px);display:flex;flex-direction:column;gap:6px}
-.tb-rank li{display:flex;align-items:center;gap:10px;background:var(--c);color:var(--tinta);border:3px solid var(--tinta);border-radius:14px;padding:4px 14px 4px 8px;font-weight:900}
+.tb-rank li{display:flex;align-items:center;gap:10px;background:var(--c);color:var(--tx);border:3px solid var(--tinta);border-radius:14px;padding:4px 14px 4px 8px;font-weight:900}
 .tb-rank img{width:38px;height:38px}.tb-rank span{flex:1;text-align:left}.tb-rank b{font:400 24px/1 var(--cartoon);padding-top:4px}
 .tb-est{font-size:46px;letter-spacing:6px;line-height:1;color:var(--ouro)}.tb-est i{font-style:normal;opacity:.25}
 :root.tb-mesa-on .som-ctl{display:none}
@@ -2105,7 +2132,7 @@ const SOM=(()=>{
     embaralhar(){const t=t0();for(let i=0;i<9;i++)ruido({t:t+i*.045,dur:.07,vol:.18,f:2500+Math.random()*1500,q:2})},
     virar(){ruido({dur:.16,vol:.25,f:3000,f2:1200,q:1.2});tom(660,{dur:.1,tipo:"triangle",vol:.1,f2:990})},
     /* trombeta curta, uma nota por tribo (jogo das tribos) */
-    nota(i){const t=t0(),f=N([60,62,64,67,69,72,74,76][i&7]);tom(f,{t,dur:.36,tipo:"sawtooth",vol:.09,ataque:.02});tom(f*2,{t,dur:.3,tipo:"triangle",vol:.12,ataque:.01})},
+    nota(i){const t=t0(),f=N([60,62,64,65,67,69,71,72,74,76,77,79][i%12]);tom(f,{t,dur:.36,tipo:"sawtooth",vol:.09,ataque:.02});tom(f*2,{t,dur:.3,tipo:"triangle",vol:.12,ataque:.01})},
     tic(){tom(1200,{dur:.05,tipo:"square",vol:.05})},
     escolher(){const t=t0();tom(N(72),{t,dur:.08,tipo:"square",vol:.08});tom(N(79),{t:t+.06,dur:.12,tipo:"square",vol:.08})},
     ganhou(){const t=t0();[72,76,79,84].forEach((n,i)=>tom(N(n),{t:t+i*.075,dur:.28,tipo:"triangle",vol:.22}));tom(N(96),{t:t+.32,dur:.5,tipo:"sine",vol:.08})},
@@ -3695,24 +3722,48 @@ return {montar,parar:pararTudo,capa:()=>{const m=emb(baralho(7)).map(c=>emb(c));
 function zugInicio(){if(!liberar("biblezug"))return;limpar();F="biblezug";camada.innerHTML="";SOM.volumeMusica(.3);ZUG.montar();topo();}
 
 /* ================= Tribos (celulares juntos na mesa viram um tabuleiro só) =================
-   Cada aparelho é um pedaço do tabuleiro e cada jogador é uma tribo de Israel, com cor e símbolo.
+   Cada aparelho é um pedaço do tabuleiro e cada jogador é uma das 12 tribos de Israel, com cor e mandala.
    Quem cria a mesa é o anfitrião: o aparelho dele (H) sorteia, conta os pontos e avisa os outros (E) pela
    mesma conexão ponto a ponto das salas online. Só quem cria a mesa precisa de assinatura; quem entra, não.
    Mensagens: anfitrião -> todos {t:"tb",k:...} · convidado -> anfitrião {t:"tbh",k:...}.
    O nome do jogo aparece só por TRIBOS_NOME (e no cartão da tela inicial, que também usa essa constante). */
 const TRIBOS_NOME="Tribos";
 const TRIBOS=(()=>{
-/* símbolos das bênçãos de Jacó e de Moisés (Gênesis 49 e Deuteronômio 33); s = arte/zug/NN.webp */
-const TB=[{n:"Judá",s:10,c:"#ffc21a"},{n:"Zebulom",s:15,c:"#3f9df0"},{n:"Dã",s:25,c:"#3ecb6a"},{n:"José",s:11,c:"#ff7db6"},
-  {n:"Aser",s:9,c:"#ff8a2b"},{n:"Levi",s:34,c:"#a56df0"},{n:"Simeão",s:27,c:"#f0444f"},{n:"Issacar",s:50,c:"#5fe0dc"}];
+/* os 12 filhos de Jacó, na ordem em que nasceram. Mandalas em arte/tribos/NN.webp. Símbolos: Gênesis 49, Deuteronômio 33
+   e, nos anéis, a tradição judaica das bandeiras (Midrash Rabá). c = cor, x = cor do texto em cima dela */
+const TB=[
+  {n:"Rúben",c:"#f0444f",sig:"Vejam, um filho!",t:"O primeiro filho de Jacó, forte como uma correnteza.",ref:"Gênesis 49.3-4"},
+  {n:"Simeão",c:"#2fae54",sig:"Deus ouviu",t:"A tribo da porta da cidade e das espadas.",ref:"Gênesis 49.5"},
+  {n:"Levi",c:"#f4ecd8",sig:"Unido",t:"A tribo dos sacerdotes: ensina a Lei e cuida do lugar de adoração. Dela vieram Moisés, Arão e Miriã.",ref:"Deuteronômio 33.8-10"},
+  {n:"Judá",c:"#ffc21a",sig:"Louvor",t:"O leão com o cetro de rei. Dela vieram Davi e Jesus.",ref:"Gênesis 49.9-10"},
+  {n:"Dã",c:"#3556e0",x:"#fff",sig:"Ele julgou",t:"A balança do juiz e a serpente na beira da estrada. Dela veio Sansão.",ref:"Gênesis 49.16-17"},
+  {n:"Naftali",c:"#ff7db6",sig:"Minha luta",t:"Uma corça solta, livre e veloz. Dela veio Baraque.",ref:"Gênesis 49.21"},
+  {n:"Gade",c:"#a9b4c2",sig:"Boa sorte",t:"É atacado, mas vira o jogo! Uma tribo de guerreiros valentes.",ref:"Gênesis 49.19"},
+  {n:"Aser",c:"#b8dc3c",sig:"Feliz",t:"Pão digno de reis e muitas oliveiras. Dela veio a profetisa Ana.",ref:"Gênesis 49.20"},
+  {n:"Issacar",c:"#4b4f7a",x:"#fff",sig:"Recompensa",t:"Forte como um jumento no trabalho. Seus homens entendiam os tempos.",ref:"Gênesis 49.14-15"},
+  {n:"Zebulom",c:"#35d0c8",sig:"Honra",t:"Mora na beira do mar, com portos para os navios.",ref:"Gênesis 49.13"},
+  {n:"José",c:"#ff8a2b",sig:"Que Deus acrescente",t:"Uma planta cheia de frutos perto de uma fonte. Dela vieram Josué e Gideão.",ref:"Gênesis 49.22"},
+  {n:"Benjamim",c:"#a45cf0",sig:"Filho da mão direita",t:"O lobo corajoso, protegido por Deus o dia inteiro. Dela vieram Ester e Paulo.",ref:"Gênesis 49.27"}];
+/* p = passos do "Como jogar"; m = desenho do passo: 3 celulares com 2 espaços (número = tribo, "?" = escondido, "!" depois = toque aqui) */
 const MODOS_T={
-  mana:{n:"Maná do Céu",s:20,min:1,ref:"Êxodo 16",d:"O maná cai em qualquer celular. Toque só no seu símbolo! Se tocar no de outra tribo, o ponto é dela."},
-  davi:{n:"Davi e Golias",s:37,min:2,ref:"1 Samuel 17",d:"Todos os símbolos aparecem de uma vez, sem aviso. O mais rápido a achar o seu ganha a rodada."},
-  jonas:{n:"Tempestade de Jonas",s:24,min:2,ref:"Jonas 1",d:"A onda vem com o seu símbolo? Toque depressa e passe adiante, antes que o trovão estoure em você!"},
-  jerico:{n:"Muralhas de Jericó",s:54,min:1,ref:"Josué 6",d:"Todos juntos: guardem o caminho da trombeta e repitam na ordem. São 7 voltas até a muralha cair."},
-  moises:{n:"Mãos de Moisés",s:23,min:1,ref:"Êxodo 17",d:"Todos juntos: segurem os seus símbolos ao mesmo tempo, até encher. Ninguém pode soltar!"}};
+  mana:{n:"Maná",i:"arte/zug/20.webp",min:1,ref:"Êxodo 16",d:"O maná cai em qualquer celular. Toque só no símbolo da sua tribo!",
+    h:"No deserto, Deus mandava o maná do céu e cada família colhia a sua parte.",g:"Quem juntar mais maná em 75 segundos.",
+    p:[["Olhe para todos os celulares. O seu símbolo pode aparecer em qualquer um.",[[3,""],["",9],["",""]]],["Apareceu? Toque antes que ele encolha e suma. Vale 1 ponto.",[["",""],["","3!"],["",""]]],["Cuidado: se tocar no símbolo de outra tribo, o ponto é dela!",[["",""],["9",""],["",5]]]]},
+  alvo:{n:"Alvo",i:"arte/tribos/alvo.svg",min:2,ref:"Filipenses 3.14",d:"Os alvos de todas as tribos aparecem de uma vez. O mais rápido a acertar o seu ganha a rodada.",
+    h:"Paulo disse que corria direto para o alvo, sem se distrair.",g:"Quem fizer 5 rodadas primeiro. Com mais de 4 jogadores, 3 rodadas.",
+    p:[["As telas ficam apagadas. Mãos fora da mesa e atenção!",[["",""],["",""],["",""]]],["De repente aparecem os alvos de todas as tribos, um para cada.",[[5,""],["",3],[9,0]]],["Ache o seu e acerte. Só o mais rápido marca ponto.",[[5,""],["","3!"],[9,0]]]]},
+  jonas:{n:"Tempestade de Jonas",i:"arte/zug/24.webp",min:2,ref:"Jonas 1",d:"A onda vem com o seu símbolo? Toque depressa e passe adiante, antes do trovão!",
+    h:"Jonas fugiu de barco e uma grande tempestade caiu no mar.",g:"A última tribo que ficar no barco.",
+    p:[["Uma onda aparece com o símbolo de uma tribo. Só essa tribo joga.",[["",""],[9,""],["",""]]],["É a sua? Toque rápido e ela passa para outra tribo.",[["",""],["9!",""],["",3]]],["Quando o trovão estoura, quem está com a onda perde um coração. São 2 para cada tribo.",[["",""],["",""],["",3]]]]},
+  jerico:{n:"Muralhas de Jericó",i:"arte/zug/54.webp",min:1,ref:"Josué 6",d:"Todos juntos: guardem o caminho da trombeta e repitam na ordem.",
+    h:"O povo deu voltas em Jericó, tocou as trombetas e a muralha caiu.",g:"A equipe inteira, se completar as 7 voltas. São 3 chances.",
+    p:[["Os símbolos acendem um de cada vez. Guardem a ordem e o lugar!",[[3,""],["",5],["",""]]],["Quando aparecer o \"?\", repitam: cada um toca onde o seu símbolo acendeu.",[["3!","?"],["?","?"],["?","?"]]],["Cada volta tem um símbolo a mais. Errou? A equipe perde uma chance.",[["?","?"],["?","5!"],["?","?"]]]]},
+  moises:{n:"Mãos de Moisés",i:"arte/zug/23.webp",min:1,ref:"Êxodo 17",d:"Todos juntos: segurem os seus símbolos ao mesmo tempo, até encher.",
+    h:"Enquanto Moisés ficava com as mãos erguidas, Israel vencia. Arão e Hur o ajudaram.",g:"A equipe inteira, se vencer as 10 batalhas. São 3 chances.",
+    p:[["Os símbolos aparecem espalhados pelos celulares.",[[3,""],["",9],[5,""]]],["Cada um põe o dedo no seu e segura. Não solte!",[["3!",""],["","9!"],["5!",""]]],["Com todos segurando juntos, a luz enche e a batalha é vencida. Depois, alguns terão que usar as duas mãos!",[["3!",9],["","5!"],["","3!"]]]]}};
 const RIT={calmo:[1.4,"Calmo"],normal:[1,"Normal"],rapido:[.72,"Rápido"]};
-const MAX=8,ico=s=>`arte/zug/${String(s).padStart(2,"0")}.webp`;
+const MAX=12,ZMAX=6;
+const man=c=>`arte/tribos/${String(TB[c]?+c:0).padStart(2,"0")}.webp`,tinta=c=>`--c:${cor(c).c};--tx:${cor(c).x||"var(--tinta)"}`;
 const el=i=>document.getElementById(i),agora=()=>performance.now();
 const som=(k,...a)=>{try{SOM[k]&&SOM[k](...a)}catch(e){}};
 const vibra=n=>{try{navigator.vibrate&&navigator.vibrate(n)}catch(e){}};
@@ -3724,18 +3775,19 @@ let H=null,E=null,wl=null,batida=null,vez=0;
 const envia=(d,m)=>d.c?p2pEnvia(d.c,Object.assign({t:"tb"},m)):rx(m);
 const todos=m=>{if(H)H.disp.slice().forEach(d=>envia(d,m))};
 const cores=()=>H.disp.flatMap(d=>d.js);
-const zonasPor=n=>n<=1?6:n<=3?4:2; /* menos celulares, mais espaços em cada um */
+/* menos celulares (ou jogadores demais), mais espaços em cada um */
+const zonasPor=(n,j)=>[2,4,6].find(z=>z>=(n<=1?6:n<=3?4:2)&&z*n>=j)||ZMAX;
 const livreTribo=()=>TB.findIndex((_,i)=>!cores().includes(i));
 function salaAvisa(aviso){H.fase="sala";todos({k:"sala",cod:H.cod,modo:H.modo,ritmo:H.ritmo,aviso:aviso||"",disp:H.disp.map(d=>({id:d.id,js:d.js}))})}
 function novoDisp(c){
   if(H.disp.some(d=>d.c===c))return;
   if(H.fase!=="sala"){if(!H.fila.includes(c))H.fila.push(c);p2pEnvia(c,{t:"tb",k:"espere"});return}
-  if(cores().length>=MAX){p2pEnvia(c,{t:"tb",k:"cheia"});return}
-  const d={id:++H.ids,c,ult:Date.now(),js:[livreTribo()]};H.disp.push(d);envia(d,{k:"oi",id:d.id});if(c)som("brilho");salaAvisa()}
+  if(H.disp.reduce((a,d)=>a+Math.max(1,d.js.length),0)>=MAX){p2pEnvia(c,{t:"tb",k:"cheia"});return}
+  const d={id:++H.ids,c,ult:Date.now(),js:[]};H.disp.push(d);envia(d,{k:"oi",id:d.id});if(c)som("brilho");salaAvisa()}
 function saiu(c){
   if(!H)return;H.fila=H.fila.filter(x=>x!==c);
   const d=H.disp.find(x=>x.c===c);if(!d||!c)return;H.disp=H.disp.filter(x=>x!==d);
-  if(H.fase==="jogo"){paraModo();voltaSala("Um celular saiu da mesa. Confiram e comecem de novo.")}else if(H.fase==="sala")salaAvisa()}
+  if(H.fase==="jogo"||H.fase==="explica"){voltaSala("Um celular saiu da mesa. Confiram e comecem de novo.")}else if(H.fase==="sala")salaAvisa()}
 function voltaSala(aviso){paraModo();H.fase="sala";const f=H.fila;H.fila=[];f.forEach(c=>{if(c.open)novoDisp(c)});salaAvisa(aviso)}
 /* pedidos que chegam dos aparelhos */
 function hx(d,m){
@@ -3744,9 +3796,9 @@ function hx(d,m){
     const i=H.disp.indexOf(d),L=H.luz.get(m.id),bom=L&&L.d===i&&L.z===m.z?L:null;
     if(m.k==="toca")H.m.toca&&H.m.toca(bom,i,m.z,Math.max(100,Number(m.rt)||9999));else if(bom&&H.m.solta)H.m.solta(bom);return}
   if(H.fase!=="sala")return;
-  if(m.k==="mais"){if(cores().length<MAX&&cores().length<zonasPor(H.disp.length)*H.disp.length){d.js.push(livreTribo());salaAvisa()}}
+  if(m.k==="pega"){if(!TB[m.c]||cores().includes(m.c))return;
+    if(!d.js.length||(m.add&&cores().length+H.disp.filter(x=>!x.js.length).length<MAX&&cores().length<ZMAX*H.disp.length))d.js.push(m.c);else d.js[d.js.length-1]=m.c;salaAvisa()}
   else if(m.k==="menos"){if(d.js.length>1){d.js.pop();salaAvisa()}}
-  else if(m.k==="troca"){if(TB[m.c]&&!cores().includes(m.c)){d.js[d.js.length-1]=m.c;salaAvisa()}}
 }
 /* ---- luzes do tabuleiro ---- */
 const esp=(ms,fn)=>{const t=setTimeout(()=>{H&&H.tmr.delete(t);fn()},ms);H.tmr.add(t);return t};
@@ -3759,12 +3811,15 @@ const diz=(s,c,ms)=>todos({k:"msg",s,c:c==null?-1:c,ms:ms||1500});
 const info=s=>todos({k:"info",s});
 const vidas=n=>"♥".repeat(n)+"♡".repeat(Math.max(0,3-n));
 function paraModo(){if(!H)return;H.tmr.forEach(clearTimeout);H.tmr.clear();H.luz.clear();H.m=null}
-function comeca(){
-  if(!H||H.fase==="jogo")return;
-  const n=cores().length,cfg=MODOS_T[H.modo];H.zonas=zonasPor(H.disp.length);
+/* primeiro a explicação em todos os celulares; em "Jogar de novo" vai direto */
+function comeca(direto){
+  if(!H||H.fase==="jogo")return;const cfg=MODOS_T[H.modo];
+  H.disp.forEach(d=>{if(!d.js.length)d.js.push(livreTribo())});
+  const n=cores().length;H.zonas=zonasPor(H.disp.length,n);
   if(n<cfg.min){salaAvisa(`${cfg.n} precisa de pelo menos ${cfg.min} jogadores.`);return}
   if(n>H.zonas*H.disp.length){salaAvisa("Tem jogador demais para poucos celulares. Coloquem mais um celular na mesa.");return}
-  paraModo();H.fase="jogo";H.seq+=1;
+  if(!direto){salaAvisa();H.fase="explica";todos({k:"como",modo:H.modo});return}
+  paraModo();H.fase="jogo";
   todos({k:"prep",modo:H.modo,zonas:H.zonas});try{bkbConta("tribos-"+H.modo)}catch(e){}
   esp(3900,()=>{H.m=JOGOS[H.modo](cores(),RIT[H.ritmo][0]);H.m.ini()});
 }
@@ -3772,22 +3827,22 @@ function acabou(tit,sub,ex){paraModo();H.fase="fim";todos(Object.assign({k:"fim"
 function ranking(pts,un){
   const r=Object.entries(pts).map(([c,p])=>[+c,p]).sort((a,b)=>b[1]-a[1]),top=r.filter(x=>x[1]===r[0][1]);
   if(r.length===1)return acabou("Muito bem!",`${TB[r[0][0]].n} juntou ${r[0][1]} ${un}.`,{rank:r});
-  acabou(top.length>1?"Empate!":`${TB[r[0][0]].n} venceu!`,top.length>1?`Empate entre ${top.map(x=>TB[x[0]].n).join(" e ")}.`:`A tribo de ${TB[r[0][0]].n} fez ${r[0][1]} ${un}.`,{rank:r})}
+  acabou(top.length>1?"Empate!":`${TB[r[0][0]].n} venceu!`,top.length>1?top.length>4?`${top.length} tribos ficaram empatadas em primeiro.`:`Empate entre ${top.map(x=>TB[x[0]].n).join(", ").replace(/, ([^,]*)$/," e $1")}.`:`A tribo de ${TB[r[0][0]].n} fez ${r[0][1]} ${un}.`,{rank:r})}
 
 const JOGOS={
 /* Maná: alvos por 75 s, cada tribo recebe a mesma quantidade (saco embaralhado) */
 mana(cs,R){const T=75000,pts=Object.fromEntries(cs.map(c=>[c,0]));let fim=0,saco=[];
-  const relogio=()=>{const s=Math.ceil((fim-Date.now())/1000);if(s<=0)return ranking(pts,"porções de maná");info(`Maná do Céu · ${s}s`);if(s<=5)todos({k:"som",s:"tic"});esp(1000,relogio)};
+  const relogio=()=>{const s=Math.ceil((fim-Date.now())/1000);if(s<=0)return ranking(pts,"porções de maná");info(`Maná · ${s}s`);if(s<=5)todos({k:"som",s:"tic"});esp(1000,relogio)};
   const passo=()=>{const p=1-Math.max(0,fim-Date.now())/T,l=livres();if(!l.length)return void esp(120,passo);
     if(!saco.length)saco=mistura(cs);const ttl=Math.round((2700-1300*p)*R),L=acende(um(l),saco.pop(),{ttl});
     esp(ttl+200,()=>apaga(L));esp((1500-600*p)*R/cs.length,passo)};
   return {ini(){fim=Date.now()+T;relogio();passo()},toca(L){if(L){pts[L.c]++;apaga(L,"ok")}}}},
 
-/* Davi e Golias: vale o tempo medido em cada aparelho, para a conexão mais lenta não perder */
-davi(cs,R){const META=cs.length>4?3:5,pts=Object.fromEntries(cs.map(c=>[c,0]));let cand=null,ab=false,lim=null;
-  const placar=()=>info("Primeiro a "+META+" · "+cs.map(c=>`${TB[c].n} ${pts[c]}`).join(" · "));
+/* Alvo: vale o tempo medido em cada aparelho, para a conexão mais lenta não perder */
+alvo(cs,R){const META=cs.length>4?3:5,pts=Object.fromEntries(cs.map(c=>[c,0]));let cand=null,ab=false,lim=null;
+  const placar=()=>info("Primeiro a "+META+cs.filter(c=>pts[c]).sort((a,b)=>pts[b]-pts[a]).slice(0,4).map(c=>` · ${TB[c].n} ${pts[c]}`).join(""));
   const rodada=()=>{cand=[];ab=false;placar();diz("Atenção…",null,1100);
-    esp(entre(1700,5000),()=>{ab=true;const l=mistura(pads());cs.forEach((c,i)=>acende(l[i],c));lim=esp(9000,()=>{ab=false;apagaTudo();rodada()})})};
+    esp(entre(1700,5000),()=>{ab=true;const l=mistura(pads());cs.forEach((c,i)=>acende(l[i],c,{tipo:"alvo"}));lim=esp(9000,()=>{ab=false;apagaTudo();rodada()})})};
   const decide=()=>{ab=false;clearTimeout(lim);const g=cand.sort((a,b)=>a.rt-b.rt)[0];pts[g.c]++;apagaTudo();placar();
     diz(`${TB[g.c].n}! ${(g.rt/1000).toFixed(2).replace(".",",")} s`,g.c,1700);todos({k:"som",s:"escolher"});
     esp(2000,()=>pts[g.c]>=META?ranking(pts,"rodadas"):rodada())};
@@ -3797,7 +3852,7 @@ davi(cs,R){const META=cs.length>4?3:5,pts=Object.fromEntries(cs.map(c=>[c,0]));l
 jonas(cs,R){/* depois do pavio, quem acabou de receber ganha um instante para passar, mas nunca por mais de 2,5 s */
   const v=Object.fromEntries(cs.map(c=>[c,2])),fora=[];let L=null,desde=0,fim=0,ult=null;
   const vivos=()=>cs.filter(c=>v[c]>0);
-  const placar=()=>info(vivos().map(c=>`${TB[c].n} ${"♥".repeat(v[c])}`).join(" · "));
+  const placar=()=>info(vivos().length>4?`${vivos().length} tribos no barco`:vivos().map(c=>`${TB[c].n} ${"♥".repeat(v[c])}`).join(" · "));
   const passa=c=>{const l=livres().filter(p=>!ult||p.d!==ult.d||p.z!==ult.z);ult=um(l);L=acende(ult,c,{tipo:"mar"});desde=Date.now()};
   const tique=()=>{if(!L)return;todos({k:"som",s:"tic"});esp(Math.max(260,900-(Date.now()-t0)*.04),tique)};let t0=0;
   const rodada=()=>{placar();diz("Lá vem a tempestade…",null,1300);esp(1500,()=>{t0=Date.now();fim=t0+entre(8000,19000)*R;passa(um(vivos()));tique();olha()})};
@@ -3849,7 +3904,8 @@ function rx(m){
     case "oi":E.id=m.id;return;
     case "sala":E.sala=m;return salaTela();
     case "espere":return recado("Estão jogando agora. Você entra assim que a partida acabar.");
-    case "cheia":return cai("Essa mesa já está cheia: são até 8 jogadores.");
+    case "cheia":return cai("Essa mesa já está cheia: são até 12 jogadores.");
+    case "como":return comoTela(m.modo);
     case "prep":return tabuleiro(m);
     case "info":{const i=el("tb-info");if(i)i.textContent=String(m.s);return}
     case "msg":{const x=el("tb-msg");if(!x)return;x.textContent=String(m.s);x.style.setProperty("--c",m.c>=0?cor(m.c).c:"var(--ouro)");x.style.setProperty("--mt",(Number(m.ms)||1500)+"ms");x.classList.remove("on");void x.offsetWidth;x.classList.add("on");return}
@@ -3865,8 +3921,8 @@ function rx(m){
 const zEl=z=>document.querySelector(`#tb-grade .tb-z[data-z="${Number(z)}"]`);
 function pisca(z,cl){const x=zEl(z);if(!x)return;x.classList.remove("ok","nada","erro");void x.offsetWidth;x.classList.add(cl);setTimeout(()=>x.classList.remove(cl),cl==="nada"?120:380)}
 function luzOn(m){const x=zEl(m.z);if(!x)return;const t=cor(m.c);E.luz[m.z]={id:m.id,c:m.c,tipo:m.tipo||"",t0:agora()};
-  x.className="tb-z on"+(m.tipo==="mar"?" mar":"");x.style.setProperty("--c",t.c);if(m.ttl){x.dataset.ttl=1;x.style.setProperty("--ttl",(Number(m.ttl)||2000)+"ms")}else delete x.dataset.ttl;
-  x.innerHTML=`<img src="${ico(t.s)}" alt="${t.n}"><i></i>`;
+  x.className="tb-z on"+({mar:" mar",alvo:" mira"}[m.tipo]||"");x.style.setProperty("--c",t.c);if(m.ttl){x.dataset.ttl=1;x.style.setProperty("--ttl",(Number(m.ttl)||2000)+"ms")}else delete x.dataset.ttl;
+  x.innerHTML=`<img src="${man(m.c)}" alt="${t.n}"><i></i>`;
   if(m.nota!=null)som("nota",m.nota);
   requestAnimationFrame(()=>{const l=E&&E.luz[m.z];if(l&&l.id===m.id)l.t0=agora()})}
 function luzOff(z){const x=zEl(z);delete E.luz[z];if(x){x.className="tb-z";x.innerHTML=""}}
@@ -3884,7 +3940,7 @@ function tabuleiro(m){
   tela.innerHTML=`<div class="tb-jogo" id="tb-jogo"><div class="tb-barra"><span class="tb-info" id="tb-info" role="status">${cfg.n}</span><button type="button" class="sair" id="sair">Sair</button></div>
     <div class="tb-grade" id="tb-grade" data-n="${n}">${Array.from({length:n},(_,z)=>`<div class="tb-z" data-z="${z}"></div>`).join("")}</div>
     <div class="tb-msg" id="tb-msg" aria-live="polite"></div>
-    <div class="tb-capa" id="tb-capa">${eu.map(c=>`<div style="--c:${cor(c).c}"><small>Procure sempre este símbolo</small><img src="${ico(cor(c).s)}" alt=""><b>${cor(c).n}</b></div>`).join("")}<span class="tb-num" id="tb-num">3</span></div></div>`;
+    <div class="tb-capa${eu.length>2?" muitos":""}" id="tb-capa">${eu.map(c=>`<div style="${tinta(c)}"><small>Procure sempre este símbolo</small><img src="${man(c)}" alt=""><b>${cor(c).n}</b></div>`).join("")}<span class="tb-num" id="tb-num">3</span></div></div>`;
   const j=el("tb-jogo"),g=el("tb-grade");
   g.addEventListener("pointerdown",e=>{const z=e.target.closest(".tb-z");if(!z||!E)return;e.preventDefault();try{e.target.releasePointerCapture(e.pointerId)}catch(_){}desce(+z.dataset.z,e.pointerId)});
   ["pointerup","pointercancel"].forEach(t=>j.addEventListener(t,e=>levanta(e.pointerId)));
@@ -3897,7 +3953,7 @@ function fimTela(m){
   const j=el("tb-jogo");if(!j)return;E.luz={};E.dedos.clear();som(m.est===0?"derrota":"vitoria");
   const rank=Array.isArray(m.rank)?m.rank.slice(0,MAX):[],f=document.createElement("div");f.className="tb-fim";
   f.innerHTML=`<h2></h2>${m.est!=null?`<div class="tb-est" aria-label="${Number(m.est)} de 3 estrelas">${[1,2,3].map(i=>i<=m.est?"★":"<i>★</i>").join("")}</div>`:""}<p></p>
-    ${rank.length?`<ol class="tb-rank">${rank.map(([c,p])=>`<li style="--c:${cor(c).c}"><img src="${ico(cor(c).s)}" alt=""><span>${cor(c).n}</span><b>${Number(p)||0}${m.pos?"º":""}</b></li>`).join("")}</ol>`:""}
+    ${rank.length?`<ol class="tb-rank${rank.length>6?" dois":""}">${rank.map(([c,p])=>`<li style="${tinta(c)}"><img src="${man(c)}" alt=""><span>${cor(c).n}</span><b>${Number(p)||0}${m.pos?"º":""}</b></li>`).join("")}</ol>`:""}
     ${H?`<div class="bb-bts"><button type="button" class="botao" id="tb-denovo">Jogar de novo</button><button type="button" class="botao sec" id="tb-outro">Outro jogo</button></div>`:`<p class="pensando">Esperando quem criou a mesa</p>`}`;
   f.querySelector("h2").textContent=String(m.tit);f.querySelector("p").textContent=String(m.sub);j.appendChild(f)}
 
@@ -3905,38 +3961,48 @@ function fimTela(m){
 const meus=()=>{const d=E&&E.sala&&E.sala.disp.find(x=>x.id===E.id);return d?d.js:[]};
 function moldura(html,volta){
   tela.innerHTML=`<div class="bb"><div class="bb-topo"><div class="bb-marca">${TRIBOS_NOME}</div><div class="bb-placar"></div><button type="button" class="sair" id="${volta?"voltar":"sair"}" aria-label="${volta?"Voltar":"Sair da mesa"}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${volta?"M15 5l-7 7 7 7":"M6 6l12 12M18 6L6 18"}" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>${volta?"Voltar":"Sair da mesa"}</button></div><div class="bb-corpo">${html}</div></div>`}
-const cartaoModo=(k,tag,ex)=>{const m=MODOS_T[k];return `<${tag} class="tb-modo" ${ex||""}><img src="${ico(m.s)}" alt=""><b>${m.n}</b><span>${m.d} <em>${m.ref}</em></span></${tag}>`};
+/* explicação de cada jogo, com um desenho por passo */
+const mini=t=>`<span class="tb-mini" aria-hidden="true">${t.map(f=>`<span>${f.map(z=>{const q=String(z),n=parseInt(q,10);return isNaN(n)?`<i>${q}</i>`:`<i class="on${q.endsWith("!")?" toca":""}" style="${tinta(n)}"><img src="${man(n)}" alt=""></i>`}).join("")}</span>`).join("")}</span>`;
+const comoHTML=k=>{const m=MODOS_T[k];return `<div class="tb-como"><img class="tb-como-ic" src="${m.i}" alt=""><h2>${m.n}</h2><p class="tb-hist">${m.h} <b>${m.ref}</b></p>
+  <ol>${m.p.map(([t,d],i)=>`<li>${mini(d)}<span><b>${i+1}</b>${t}</span></li>`).join("")}</ol><p class="tb-ganha"><b>Quem ganha?</b> ${m.g}</p></div>`};
+function comoTela(k){F="tribos";vez++;moldura(`<div class="tb-menu">${comoHTML(MODOS_T[k]?k:"mana")}${H?`<button type="button" class="botao" id="tb-valendo">Entendemos, valendo!</button><button type="button" class="bb-link" id="tb-outro">Escolher outro jogo</button>`:`<p class="pensando">Leiam juntos. Quem criou a mesa começa.</p>`}</div>`);topo()}
+function folha(html){const d=document.createElement("div");d.className="tb-folha";d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");d.innerHTML=`<div>${html}<button type="button" class="botao" data-tbfecha>Entendi</button></div>`;tela.appendChild(d);d.querySelector("[data-tbfecha]").focus({preventScroll:true})}
+const tribosHTML=()=>`<h2 class="tb-h">As 12 tribos de Israel</h2><ul class="tb-lista">${TB.map((t,c)=>`<li style="${tinta(c)}"><img src="${man(c)}" alt=""><div><b>${t.n}</b><em>"${t.sig}"</em><span>${t.t} <small>${t.ref}</small></span></div></li>`).join("")}</ul>`;
+const cartaoModo=(k,tag,ex)=>{const m=MODOS_T[k];return `<${tag} class="tb-modo" ${ex||""}><img src="${m.i}" alt=""><b>${m.n}</b><span>${m.d} <em>${m.ref}</em></span></${tag}>`};
 function menu(txt,erro){
   fecha();document.documentElement.classList.remove("tb-mesa-on");F="tribos-menu";camada.innerHTML="";SOM.volumeMusica(.3);
   moldura(`<div class="tb-menu">
     <div class="bb-cena"><img src="arte/tribos-palco.webp" alt="" width="1280" height="720"></div>
     <h1 class="tb-tit">${TRIBOS_NOME}</h1>
-    <p class="bb-lead">Juntem os celulares na mesa: eles viram <b>um tabuleiro só</b>. Cada jogador é uma tribo de Israel e procura o seu símbolo em todas as telas!</p>
+    <p class="bb-lead">Juntem os celulares na mesa: eles viram <b>um tabuleiro só</b>. Cada jogador escolhe uma das 12 tribos de Israel e procura o seu símbolo em todas as telas!</p>
     <div class="tb-acoes"><button type="button" class="botao" id="tb-criar">Criar mesa</button>
       <div class="tb-cod-ent"><input id="tb-cod" maxlength="4" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="ABCD" aria-label="Código da mesa"><button type="button" class="botao sec" id="tb-entrar">Entrar</button></div>
       <p class="tb-aviso${erro?" erro":""}" id="tb-aviso" role="status">${txt||""}</p></div>
-    <ol class="tb-passos"><li><b>1</b>Um cria a mesa</li><li><b>2</b>Os outros apontam a câmera para o QR code</li><li><b>3</b>Celulares lado a lado e valendo!</li></ol>
-    <h2 class="tb-h">5 jogos</h2><div class="tb-modos">${Object.keys(MODOS_T).map(k=>cartaoModo(k,"div")).join("")}</div>
+    <ol class="tb-passos"><li><b>1</b>Um cria a mesa e os outros apontam a câmera para o QR code</li><li><b>2</b>Cada um escolhe a sua tribo</li><li><b>3</b>Celulares lado a lado e valendo!</li></ol>
+    <button type="button" class="botao sec" id="tb-conheca">Conheça as 12 tribos</button>
+    <h2 class="tb-h">5 jogos</h2><p class="bb-lead" style="font-size:14px">Toque num jogo para ver como se joga.</p><div class="tb-modos">${Object.keys(MODOS_T).map(k=>cartaoModo(k,"button",`type="button" data-como="${k}"`)).join("")}</div>
     <button type="button" class="bb-link" id="tb-local">Só tenho um aparelho: jogar todos nele</button></div>`,true);topo()}
 const recado=t=>{F="tribos";moldura(`<div class="tb-menu"><p class="bb-lead pensando">${t}</p></div>`)};
 const aviso=(t,er)=>{const a=el("tb-aviso");if(a){a.textContent=t;a.classList.toggle("erro",!!er)}};
 function salaTela(){
   const s=E.sala,eu=meus(),host=!!H,todosJ=s.disp.flatMap(d=>d.js),cfg=MODOS_T[s.modo]||MODOS_T.mana,rol=scrollY;vez++;F="tribos";
-  const cabe=todosJ.length<MAX&&todosJ.length<zonasPor(s.disp.length)*s.disp.length;
-  const local=!s.cod;
+  const cabe=eu.length&&todosJ.length+s.disp.filter(d=>!d.js.length).length<MAX&&todosJ.length<ZMAX*s.disp.length;if(!cabe)E.add=false;
+  const local=!s.cod,falta=s.disp.filter(d=>!d.js.length).length,prontos=todosJ.length+falta;
+  const quem=eu.map(c=>`<div class="tb-eu" style="${tinta(c)}"><img src="${man(c)}" alt=""><div><small>Você é da tribo de</small><b>${cor(c).n}</b><em>"${cor(c).sig}"</em><span>${cor(c).t} <small>${cor(c).ref}</small></span></div></div>`).join("");
   moldura(`<div class="tb-menu">
-    ${host?(local?`<p class="bb-lead">Todos neste aparelho: toque em <b>+ Jogador</b> para cada pessoa.</p>`:`<div class="tb-mesa"><div class="tb-qr" id="tb-qr">Gerando…</div><div><span>Aponte a câmera do outro celular ou digite o código</span><b class="tb-cod">${ecLimpa(s.cod)}</b></div></div>`)
-      :eu.map(c=>`<div class="tb-eu" style="--c:${cor(c).c}"><span>Você é</span><img src="${ico(cor(c).s)}" alt=""><b>${cor(c).n}</b></div>`).join("")}
+    ${!host?"":local?`<p class="bb-lead">Todos neste aparelho: escolham uma tribo para cada pessoa.</p>`:`<div class="tb-mesa"><div class="tb-qr" id="tb-qr">Gerando…</div><div><span>Aponte a câmera do outro celular ou digite o código</span><b class="tb-cod">${ecLimpa(s.cod)}</b></div></div>`}
     <p class="tb-aviso erro" id="tb-aviso" role="status"></p>
-    <h2 class="tb-h">${todosJ.length} ${todosJ.length===1?"jogador":"jogadores"} · ${s.disp.length} ${s.disp.length===1?"celular":"celulares"}</h2>
-    <div class="tb-tribos">${TB.map((t,i)=>{const tem=todosJ.includes(i),meu=eu.includes(i);return `<button type="button" class="tb-tribo${tem?" tem":""}${meu?" eu":""}" style="--c:${t.c}" data-tribo="${i}" ${tem?"disabled":""}><img src="${ico(t.s)}" alt=""><span>${t.n}</span><small>${meu?"você":tem?"na mesa":"livre"}</small></button>`}).join("")}</div>
-    <p class="bb-lead" style="font-size:13.5px">Toque numa tribo livre para trocar a sua.</p>
-    <div class="bb-ctrl"><button type="button" id="tb-mais" ${cabe?"":"disabled"} aria-pressed="false">+ Jogador neste aparelho</button>${eu.length>1?`<button type="button" id="tb-menos" aria-pressed="false">− Tirar</button>`:""}</div>
+    ${quem}
+    <h2 class="tb-h" id="tb-escolha">${!eu.length?"Escolha a sua tribo":E.add?"Escolha a tribo do novo jogador":"Quer trocar? Toque em outra tribo"}</h2>
+    <div class="tb-tribos">${TB.map((t,i)=>{const tem=todosJ.includes(i),meu=eu.includes(i);return `<button type="button" class="tb-tribo${tem?" tem":""}${meu?" eu":""}" style="${tinta(i)}" data-tribo="${i}" ${tem?"disabled":""}><img src="${man(i)}" alt=""><span>${t.n}</span><small>${meu?"você":tem?"já tem dono":""}</small></button>`}).join("")}</div>
+    <div class="bb-ctrl"><button type="button" id="tb-mais" ${cabe?"":"disabled"} aria-pressed="${!!E.add}">+ Jogador neste aparelho</button>${eu.length>1?`<button type="button" id="tb-menos" aria-pressed="false">− Tirar</button>`:""}</div>
+    <p class="bb-lead tb-conta"><b>${todosJ.length}</b> ${todosJ.length===1?"tribo":"tribos"} · <b>${s.disp.length}</b> ${s.disp.length===1?"celular":"celulares"}${falta?` · ${falta} ainda escolhendo`:""}</p>
     ${host?`<h2 class="tb-h">Escolha o jogo</h2><div class="tb-modos" role="group" aria-label="Jogo">${Object.keys(MODOS_T).map(k=>cartaoModo(k,"button",`type="button" data-tbmodo="${k}" aria-pressed="${k===s.modo}"`)).join("")}</div>
       <div class="bb-ctrl" role="group" aria-label="Ritmo"><span>Ritmo:</span>${Object.entries(RIT).map(([k,r])=>`<button type="button" data-ritmo="${k}" aria-pressed="${k===s.ritmo}">${r[1]}</button>`).join("")}</div>
+      <button type="button" class="bb-link" data-como="${s.modo}">Como jogar ${cfg.n}</button>
       <p class="bb-lead" style="font-size:14px">${local?"":"Coloquem os celulares lado a lado na mesa, com o som ligado."}</p>
-      <button type="button" class="botao" id="tb-comecar" ${todosJ.length<cfg.min?"disabled":""}>${todosJ.length<cfg.min?"Esperando mais jogadores…":"Começar!"}</button>`
-    :`<h2 class="tb-h">Próximo jogo</h2>${cartaoModo(s.modo in MODOS_T?s.modo:"mana","div")}<p class="pensando">Esperando quem criou a mesa começar</p>`}</div>`);
+      <button type="button" class="botao" id="tb-comecar" ${prontos<cfg.min?"disabled":""}>${prontos<cfg.min?"Esperando mais jogadores…":"Começar!"}</button>`
+    :`<h2 class="tb-h">Próximo jogo</h2>${cartaoModo(s.modo in MODOS_T?s.modo:"mana","button",`type="button" data-como="${s.modo in MODOS_T?s.modo:"mana"}"`)}<p class="pensando">Esperando quem criou a mesa começar</p>`}</div>`);
   aviso(String(s.aviso||""),true);if(E.vista){tela.firstElementChild.classList.add("tb-fixo");scrollTo({top:rol})}else{E.vista=true;topo()}if(host&&!local)qr(s.cod)}
 let qrLib=null;
 function qr(cod){
@@ -3980,14 +4046,18 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)r
   if(b.id==="tb-criar"){som("clique");criar(false)}
   else if(b.id==="tb-local"){som("clique");criar(true)}
   else if(b.id==="tb-entrar")entrar(el("tb-cod").value);
+  else if(b.id==="tb-conheca"){som("clique");folha(tribosHTML())}
+  else if(b.dataset.como&&MODOS_T[b.dataset.como]){som("clique");folha(comoHTML(b.dataset.como))}
+  else if("tbfecha"in b.dataset){som("clique");b.closest(".tb-folha").remove()}
   else if(!E)return;
-  else if(b.id==="tb-mais"){som("selecionar");sobe({k:"mais"})}
+  else if(b.id==="tb-mais"){som("selecionar");E.add=!E.add;salaTela();const t=el("tb-escolha");if(t)t.scrollIntoView({block:"start",behavior:"smooth"})}
   else if(b.id==="tb-menos"){som("selecionar");sobe({k:"menos"})}
-  else if(b.dataset.tribo){som("selecionar");sobe({k:"troca",c:+b.dataset.tribo})}
+  else if(b.dataset.tribo){som("selecionar");const add=!!E.add;E.add=false;sobe({k:"pega",c:+b.dataset.tribo,add})}
   else if(!H)return;
   else if(b.dataset.tbmodo){som("selecionar");H.modo=b.dataset.tbmodo;salaAvisa()}
   else if(b.dataset.ritmo){som("selecionar");H.ritmo=b.dataset.ritmo;salaAvisa()}
-  else if(b.id==="tb-comecar"||b.id==="tb-denovo")comeca();
+  else if(b.id==="tb-comecar")comeca();
+  else if(b.id==="tb-valendo"||b.id==="tb-denovo")comeca(true);
   else if(b.id==="tb-outro")voltaSala()});
 /* chegou pelo QR code (?mesa=ABCD): espera a abertura e o aceite do responsável, depois entra direto */
 try{const q=ecLinkMesa();if(q){const t=()=>{if(document.getElementById("abertura")||!lgpdAceitou())return setTimeout(t,300);history.replaceState(history.state,"",location.pathname);tribosInicio();entrar(q)};setTimeout(t,400)}}catch(e){}
@@ -5326,7 +5396,7 @@ function inicio(){
     <h2 class="titulo"><span class="c1">Mais jeitos</span><span class="c2">de jogar</span></h2>
     <div class="outros-grade" tabindex="-1">
       ${temaLigado("natal")?`<div class="outro outro-natal"><img class="outro-ic" src="arte/quiz-palco-natal.webp" alt=""><div><span class="selo-presente">Presente de Natal · grátis para todos</span><h3>Quiz de Natal</h3><p>O nascimento de Jesus em perguntas: as profecias, os anjos, os pastores e a estrela de Belém. Jogue em família, em times ou no telão!</p><button type="button" class="botao" id="abrir-quiz-natal">Jogar Quiz de Natal</button></div></div>`:""}
-      <div class="outro outro-cena cena-tribos"><span class="cena-foto"><img class="outro-ic" src="arte/tribos-palco-720.webp" alt="" loading="lazy" width="720" height="480"></span><div><span class="selo-cena">Novo · 2 a 8 jogadores</span><h3>${TRIBOS_NOME}</h3><p>Juntem os celulares na mesa e eles viram um tabuleiro só. Ache o símbolo da sua tribo antes de todo mundo!</p><button type="button" class="botao" id="abrir-tribos">Jogar ${TRIBOS_NOME}</button></div></div>
+      <div class="outro outro-cena cena-tribos"><span class="cena-foto"><img class="outro-ic" src="arte/tribos-palco-720.webp" alt="" loading="lazy" width="720" height="480"></span><div><span class="selo-cena">Novo · 2 a 12 jogadores</span><h3>${TRIBOS_NOME}</h3><p>Juntem os celulares na mesa e eles viram um tabuleiro só. Ache o símbolo da sua tribo antes de todo mundo!</p><button type="button" class="botao" id="abrir-tribos">Jogar ${TRIBOS_NOME}</button></div></div>
       <div class="outro outro-cena cena-zug"><span class="cena-foto"><img class="outro-ic" src="arte/zug-palco-720.webp" alt="" loading="lazy" width="720" height="480"><img class="cena-logo" src="arte/zug/logo.webp" alt="BibleZug" width="560" height="320"></span><div><span class="selo-cena">Ache o par</span><h3 class="cena-sr">BibleZug</h3><p>Duas cartas, um só símbolo igual: quem acha primeiro? Contra o tempo, contra o Otávio, em dupla no mesmo celular ou no Trio.</p><button type="button" class="botao" id="abrir-zug">Jogar BibleZug</button></div></div>
       <div class="outro outro-cena cena-fast"><span class="cena-foto"><img class="outro-ic" src="arte/fast-palco-720.webp" alt="" width="720" height="480"></span><div><span class="selo-cena">Para grupos</span><h3><img class="ic-h3" src="arte/ic/fast.webp" alt="">Fast</h3><p>Para grupos ao vivo: o líder sorteia o livro e ganha quem achar primeiro na Bíblia.</p><button type="button" class="botao" id="abrir-fast">Jogar Fast</button></div></div>
       <div class="outro outro-cena cena-quiz"><span class="cena-foto"><img class="outro-ic" src="arte/quiz-palco-720.webp" alt="" width="720" height="480"></span><div><span class="selo-cena">Em times ou no telão</span><h3><img class="ic-h3" src="arte/ic/quiz.webp" alt="">Quiz Bíblico</h3><p>Fácil, médio ou difícil, em times, no telão ou no carro. Cada resposta traz a referência e o porquê.</p><button type="button" class="botao" id="abrir-quiz">Jogar Quiz</button></div></div>
