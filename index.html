@@ -2521,8 +2521,10 @@ function atualizarMao(){
   const W=box.clientWidth,cw=cartaW();box.style.setProperty("--cw",cw+"px");
   const cel=supCel(),pr=Math.ceil(n/2),subir=cw*supSobe();
   if(cel)box.style.height=Math.round(cw*1.43+subir+34)+"px";else box.style.height=Math.round(cw*1.62+((n-1)/2)**2*Math.min(2.2,cw*.022)+30)+"px";
-  const step=n>1?Math.min(cw*.78,(W-cw*1.5)/(n-1+2.4*.3)):0,ang=Math.min(4.2,46/Math.max(n,1)),k=Math.min(2.2,cw*.022);
+  const ang=Math.min(4.2,46/Math.max(n,1)),k=Math.min(2.2,cw*.022);
   const gk=c=>{const d=om.pos.get(c);return d?d.g:c.g};let gaps=0;const gb=mao.map((c,i)=>{if(i&&gk(c)!==gk(mao[i-1]))gaps++;return gaps});
+  /* o leque inteiro, com as cartas inclinadas das pontas e os vãos entre grupos, tem de caber na tela */
+  const step=n>1?Math.min(cw*.78,(W-cw*1.5)/(n-1+2.4*.3),(innerWidth-16-cw*2.36)/(n-1+gaps*.6)):0;
   const gw=Math.min(step*.6,cw*.3),larg=step*(n-1)+gaps*gw;
   mao.forEach((c,i)=>{
     let el=maoEls.get(c.p);
@@ -2910,11 +2912,14 @@ function fastInicio(){document.documentElement.classList.remove("fast-tv");if(!l
    Para LIGAR ou DESLIGAR um quiz de época, troque "ligado" (true/false).
    "desde" (opcional, AAAA-MM-DD) liga sozinho a partir dessa data. "ate" (opcional) desliga sozinho depois dessa data.
    "gratis": true deixa o quiz aberto para todos, mesmo sem assinatura (presente).
+   "destaque": true mostra o cartão grande na tela inicial; false deixa só na lista de perguntas dentro do Quiz.
    Para ver um quiz desligado antes de abrir para todos: app.biblikaboom.com/?previa=pascoa */
 const TEMAS={
-  natal:{nome:"Natal",titulo:"Quiz de Natal",ligado:true,gratis:true},
-  pascoa:{nome:"Páscoa",titulo:"Quiz de Páscoa",ligado:false,desde:null,gratis:false}
+  natal:{nome:"Natal",titulo:"Quiz de Natal",ligado:true,gratis:false,destaque:false},
+  pascoa:{nome:"Páscoa",titulo:"Quiz de Páscoa",ligado:false,desde:null,gratis:false,destaque:false}
 };
+/* tipos de pergunta abertos para todos, mesmo sem assinatura: Números Curiosos (sempre) e os quizzes de época com "gratis" */
+const quizGratis=t=>t==="curioso"||!!(TEMAS[t]&&TEMAS[t].gratis&&temaLigado(t));
 function temaLigado(k){const t=TEMAS[k];if(!t)return false;
   try{if(new URLSearchParams(location.search).get("previa")===k)return true}catch(e){}
   const d=new Date(),h=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
@@ -3305,7 +3310,7 @@ const embaralha=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor
 
 let presente=false,tipo="geral",nivel="facil",segs=30,nTimes=2,pts=[0,0,0,0],saco=[],atual=null,num=0,estado="pronto",escolha=null,relogio=null,resta=0,marcou=false,acertos=0,ordem=[],vez=0,timeVez=-1;
 
-function lerPref(){try{const p=JSON.parse(localStorage.getItem("bkb-quiz")||"{}");if(Q[p.nivel]&&p.nivel!=="curioso")nivel=p.nivel;if(p.tipo==="curioso"||(TEMAS[p.tipo]&&temaLigado(p.tipo)))tipo=p.tipo;if([0,15,30,45,60].includes(p.segs))segs=p.segs;if([0,2,3,4].includes(p.times))nTimes=p.times}catch(e){}}
+function lerPref(){try{const p=JSON.parse(localStorage.getItem("bkb-quiz")||"{}");if(Q[p.nivel]&&p.nivel!=="curioso")nivel=p.nivel;tipo=p.tipo==="curioso"?"curioso":"geral"; /* quiz de época não reabre sozinho */if([0,15,30,45,60].includes(p.segs))segs=p.segs;if([0,2,3,4].includes(p.times))nTimes=p.times}catch(e){}}
 function salvarPref(){try{localStorage.setItem("bkb-quiz",JSON.stringify({nivel,tipo,segs,times:nTimes}))}catch(e){}}
 const banco=()=>tipo==="geral"?nivel:tipo;
 const rotulo=()=>tipo==="curioso"?"Números curiosos":TEMAS[tipo]?TEMAS[tipo].nome:NIVEL_TXT[nivel];
@@ -3427,7 +3432,7 @@ function aplicarTema(){const r=document.documentElement;r.classList.toggle("quiz
 function enfeites(){let h="";for(let k=0;k<26;k++)h+=`<i style="--x:${(Math.random()*100).toFixed(1)}vw;--dx:${(Math.random()*16-8).toFixed(1)}vw;--s:${4+Math.random()*7|0}px;--d:${(7+Math.random()*9).toFixed(1)}s;--a:${(-Math.random()*14).toFixed(1)}s"></i>`;return h}
 
 function montar(op){
-  lerPref();presente=!!(op&&op.presente);if(op&&op.tema&&temaLigado(op.tema))tipo=op.tema;
+  lerPref();presente=!!(op&&op.presente);if(op&&op.tema&&(op.tema==="curioso"||temaLigado(op.tema)))tipo=op.tema;
   tela.innerHTML=`<div class="quiz-fundo" aria-hidden="true"></div><div class="qz-enfeite" aria-hidden="true">${calmo?"":enfeites()}</div><div class="miolo jogo" id="quiz"><div class="app">
   <div class="barra">
     <div class="qz-marca"><img src="arte/logo.webp" alt="Biblikaboom!"><span>Quiz Bíblico</span></div>
@@ -3468,7 +3473,7 @@ function montar(op){
       <div class="qz-placar" id="qz-placar"></div>
       <div class="qz-cfg">
         <h3>Perguntas</h3>
-        <div class="qz-seg qz-tipos" role="group" aria-label="Tipo de perguntas"><button type="button" data-qtipo="geral" aria-pressed="${tipo==="geral"}">Gerais</button><button type="button" data-qtipo="curioso" aria-pressed="${tipo==="curioso"}">Números curiosos</button>${Object.keys(TEMAS).filter(temaLigado).map(k=>`<button type="button" data-qtipo="${k}" aria-pressed="${tipo===k}">${TEMAS[k].nome}${TEMAS[k].gratis&&presente?`<span class="qz-gratis">grátis</span>`:""}</button>`).join("")}</div>
+        <div class="qz-seg qz-tipos" role="group" aria-label="Tipo de perguntas"><button type="button" data-qtipo="geral" aria-pressed="${tipo==="geral"}">Gerais</button><button type="button" data-qtipo="curioso" aria-pressed="${tipo==="curioso"}">Números curiosos${presente?`<span class="qz-gratis">grátis</span>`:""}</button>${Object.keys(TEMAS).filter(temaLigado).map(k=>`<button type="button" data-qtipo="${k}" aria-pressed="${tipo===k}">${TEMAS[k].nome}${quizGratis(k)&&presente?`<span class="qz-gratis">grátis</span>`:""}</button>`).join("")}</div>
         <div id="qz-bloco-nivel"${tipo!=="geral"?" hidden":""}><h3>Nível</h3>
         <div class="qz-seg" role="group" aria-label="Nível">${Object.keys(NIVEL_TXT).map(k=>`<button type="button" data-qnivel="${k}" aria-pressed="${k===nivel}">${NIVEL_TXT[k]}</button>`).join("")}</div>
         </div><p class="qz-leg" id="qz-leg"></p>
@@ -3486,7 +3491,7 @@ function montar(op){
   $("qz-ops").addEventListener("click",e=>{const b=e.target.closest("[data-op]");if(b)escolher(+b.dataset.op)});
   document.querySelectorAll("[data-qnivel]").forEach(b=>b.addEventListener("click",()=>{nivel=b.dataset.qnivel;salvarPref();marcarGrupo("qnivel",nivel);legenda();encher();if(estado!=="pergunta")$("qz-nv").textContent=rotulo()}));
   document.querySelectorAll("[data-qtipo]").forEach(b=>b.addEventListener("click",()=>{const novo=b.dataset.qtipo;
-    if(presente&&!(TEMAS[novo]&&TEMAS[novo].gratis)){if(!liberar("quiz"))return;presente=false;document.querySelectorAll(".qz-gratis").forEach(x=>x.remove())}
+    if(presente&&!quizGratis(novo)){if(!liberar("quiz"))return;presente=false;document.querySelectorAll(".qz-gratis").forEach(x=>x.remove())}
     const mudouTema=!!(TEMAS[novo]||TEMAS[tipo])&&novo!==tipo;
     tipo=novo;salvarPref();marcarGrupo("qtipo",tipo);$("qz-bloco-nivel").hidden=tipo!=="geral";legenda();encher();aplicarTema();
     if(mudouTema&&estado!=="pergunta")zerar();else if(estado!=="pergunta")$("qz-nv").textContent=rotulo()}));
@@ -3504,21 +3509,19 @@ function montar(op){
   });
 }
 function marcarGrupo(k,v){document.querySelectorAll("[data-"+k+"]").forEach(x=>x.setAttribute("aria-pressed",x.dataset[k]===v))}
-function legenda(){if(TEMAS[tipo]){const l=$("qz-leg");if(l)l.textContent=tipo==="natal"?"Perguntas sobre o nascimento de Jesus: as profecias, Maria e José, os anjos, os pastores e os visitantes do Oriente."+(presente?" Presente de Natal: liberado para todos!":""):"Perguntas sobre a última semana de Jesus, a cruz e a ressurreição.";return}
+function legenda(){if(TEMAS[tipo]){const l=$("qz-leg");if(l)l.textContent=tipo==="natal"?"Perguntas sobre o nascimento de Jesus: as profecias, Maria e José, os anjos, os pastores e os visitantes do Oriente.":"Perguntas sobre a última semana de Jesus, a cruz e a ressurreição.";return}
   if(tipo==="curioso"){const l=$("qz-leg");if(l)l.textContent="As 66 perguntas saem dos números curiosos das cartas do Biblikaboom. A resposta certa é a que está na carta.";return}const t={facil:"Para crianças menores e quem está começando a conhecer a Bíblia.",medio:"Para quem já conhece as histórias principais.",dificil:"Para quem lê a Bíblia faz tempo. Desafio de verdade!"};const l=$("qz-leg");if(l)l.textContent=t[nivel]}
 document.addEventListener("keydown",e=>{if(F!=="quiz"||document.querySelector(".confirma"))return;
   if(e.code==="Space"&&e.target.tagName!=="BUTTON"){e.preventDefault();avancar()}
   const k="ABCD".indexOf(e.key.toUpperCase());if(k>=0&&k<4&&!e.ctrlKey&&!e.metaKey&&atual&&k<atual.ops.length)escolher(k)});
 return {montar,parar:pararRelogio,_certa:()=>atual?atual.ops.findIndex(o=>o.certa):-1,total:()=>Q.facil.length+Q.medio.length+Q.dificil.length};
 })();
-/* o quiz de Natal é presente: abre para todos, mesmo sem assinatura e sem gastar a degustação */
+/* sem assinatura, o Quiz abre em Números Curiosos, que é grátis para todos e não gasta a degustação */
 function quizInicio(tema){document.documentElement.classList.remove("fast-tv","quiz-tv","quiz-natal","quiz-pascoa");
   const livre=!PAGO.ativo||ehPremium()||(typeof TUT!=="undefined"&&TUT.on)||(!jaAssinou()&&emDegustacao());
-  const gratis=Object.keys(TEMAS).find(k=>TEMAS[k].gratis&&temaLigado(k));
   let op={};
-  if(tema&&TEMAS[tema]&&TEMAS[tema].gratis&&temaLigado(tema)){op={tema,presente:!livre};if(livre)liberar("quiz");else bkbConta("quiz-"+tema)}
-  else if(!livre&&gratis){op={tema:gratis,presente:true};bkbConta("quiz-"+gratis)}
-  else{if(!liberar("quiz"))return;if(tema)op={tema}}
+  if(livre){if(!liberar("quiz"))return;if(tema)op={tema}}
+  else{const t=tema&&quizGratis(tema)?tema:"curioso";op={tema:t,presente:true};bkbConta("quiz-"+t)}
   limpar();F="quiz";camada.innerHTML="";SOM.volumeMusica(.35);QUIZ.montar(op);topo();}
 
 /* ================= BibleZug (achar o símbolo igual entre duas cartas redondas) =================
@@ -4781,7 +4784,19 @@ function coach(txt,{alvo=null,botao=null,mao=true,acao=null}={}){
   document.body.appendChild(d);TUT.alvo=alvo;TUT.acao=acao;
   if(!calmo)d.querySelector(".coach-bolha").animate([{transform:"translateY(30px) scale(.9)",opacity:0},{transform:"none",opacity:1}],{duration:380,easing:"cubic-bezier(.2,1.4,.4,1)"});
   SOM.brilho();
-  const pos=()=>{if(!d.isConnected)return;const el=typeof TUT.alvo==="string"?document.querySelector(TUT.alvo):null;
+  /* o balão nunca cobre a carta: se cobrir embaixo, vai para o lado livre ou para cima */
+  const bolha=d.querySelector(".coach-bolha");let medida="";
+  const lugar=el=>{
+    const c=(el&&el.closest(".slot"))||el||document.querySelector(".duelo .lado .slot");if(!c)return;
+    const r=c.getBoundingClientRect(),q=el?el.getBoundingClientRect():r,m=[r.left,r.top,r.right,r.bottom,q.top,innerWidth,innerHeight].map(Math.round).join();if(m===medida)return;medida=m;
+    bolha.classList.remove("solta");bolha.style.cssText="";
+    const bh=bolha.offsetHeight,bw=bolha.offsetWidth,bl=(innerWidth-bw)/2,bt=innerHeight-bh-18;
+    if(!(bl<r.right&&bl+bw>r.left&&bt<r.bottom&&bt+bh>r.top))return;
+    const esq=r.left-32,dir=innerWidth-r.right-32;
+    if(Math.max(esq,dir)>=240){const w=Math.min(420,Math.max(esq,dir));bolha.classList.add("solta");bolha.style.width=w+"px";bolha.style.left=(dir>=esq?r.right+16:Math.max(16,r.left-16-w))+"px"}
+    else if(r.top>=bh+20||(q!==r&&q.top>=bh+20&&bt<q.bottom)){bolha.style.bottom="auto";bolha.style.top="max(10px,env(safe-area-inset-top))"}
+  };
+  const pos=()=>{if(!d.isConnected)return;const el=typeof TUT.alvo==="string"?document.querySelector(TUT.alvo):null;lugar(el);
     const f=d.querySelector(".coach-foco"),m=d.querySelector(".coach-mao");
     if(el&&f){const r=el.getBoundingClientRect(),pad=8;f.style.cssText=`left:${r.left-pad}px;top:${r.top-pad}px;width:${r.width+pad*2}px;height:${r.height+pad*2}px`;
       if(m){const mw=m.offsetWidth||80,mh=m.offsetHeight||100,dir=r.right+mw+10<innerWidth;m.classList.toggle("esq",!dir);
@@ -4902,7 +4917,7 @@ function pagoSelo(){const cb=document.querySelector("#bkb-codigo");if(cb)cb.hidd
   if(ehPremium()){s.hidden=true;return}
   s.classList.remove("premium");
   if(st!=="aguardando"&&!jaAssinou()&&emDegustacao()){s.hidden=true;return}
-  s.innerHTML=st==="aguardando"?`Aguardando o pagamento · <b>toque para pagar</b>`:jaAssinou()?`Sua assinatura venceu · <b>renove para continuar</b>`:emDegustacao()?(diasDegusta()>1?`<b>Degustação grátis:</b> mais ${diasDegusta()} dias com tudo liberado!`:`<b>Degustação grátis:</b> hoje é o último dia, jogue à vontade!`):`Duelo Mega grátis · <b>assine por ${reais(PAGO.preco)} por ano e libere tudo</b>`;}
+  s.innerHTML=st==="aguardando"?`Aguardando o pagamento · <b>toque para pagar</b>`:jaAssinou()?`Sua assinatura venceu · <b>renove para continuar</b>`:emDegustacao()?(diasDegusta()>1?`<b>Degustação grátis:</b> mais ${diasDegusta()} dias com tudo liberado!`:`<b>Degustação grátis:</b> hoje é o último dia, jogue à vontade!`):`Duelo Mega e Números Curiosos grátis · <b>assine por ${reais(PAGO.preco)} por ano e libere tudo</b>`;}
 
 /* ---- tela de assinar ---- */
 const PW_LISTA=`<ul><li>Jogue <b>todos os dias</b>, sem limite</li><li>Todos os modos: Mega, Origem, Revelação, Supremo, Fast, BibleZug e ${TRIBOS_NOME}</li><li><b>Álbum dos 66 livros</b> com as curiosidades de cada um</li><li>Troféus das missões e certificado de <b>Expert da Bíblia</b></li><li>16 personagens bíblicos para liberar</li><li>Desafio do dia e baú de prêmios</li><li><b>Ranking com os amigos</b> e partidas online</li><li><b>Novidades durante o ano</b>: temporadas, troféus e novas formas de jogar</li></ul>`;
@@ -5429,7 +5444,7 @@ function inicio(){
   <section class="outros"><div class="miolo">
     <h2 class="titulo"><span class="c1">Mais jeitos</span><span class="c2">de jogar</span></h2>
     <div class="outros-grade" tabindex="-1">
-      ${temaLigado("natal")?`<div class="outro outro-natal"><img class="outro-ic" src="arte/quiz-palco-natal.webp" alt=""><div><span class="selo-presente">Presente de Natal · grátis para todos</span><h3>Quiz de Natal</h3><p>O nascimento de Jesus em perguntas: as profecias, os anjos, os pastores e a estrela de Belém. Jogue em família, em times ou no telão!</p><button type="button" class="botao" id="abrir-quiz-natal">Jogar Quiz de Natal</button></div></div>`:""}
+      ${temaLigado("natal")&&TEMAS.natal.destaque?`<div class="outro outro-natal"><img class="outro-ic" src="arte/quiz-palco-natal.webp" alt=""><div><span class="selo-presente">${TEMAS.natal.gratis?"Presente de Natal · grátis para todos":"Especial de Natal"}</span><h3>Quiz de Natal</h3><p>O nascimento de Jesus em perguntas: as profecias, os anjos, os pastores e a estrela de Belém. Jogue em família, em times ou no telão!</p><button type="button" class="botao" id="abrir-quiz-natal">Jogar Quiz de Natal</button></div></div>`:""}
       <div class="outro outro-cena cena-tribos"><span class="cena-foto"><img class="outro-ic" src="arte/tribos-palco-720.webp" alt="" loading="lazy" width="720" height="405"></span><div><span class="selo-cena">Novo · 2 a 12 jogadores</span><h3><img class="ic-h3" src="arte/ic/tribos.webp" alt="">${TRIBOS_NOME}</h3><p>Juntem os celulares na mesa e eles viram um tabuleiro só. Ache o símbolo da sua tribo antes de todo mundo!</p><button type="button" class="botao" id="abrir-tribos">Jogar ${TRIBOS_NOME}</button></div></div>
       <div class="outro outro-cena cena-zug"><span class="cena-foto"><img class="outro-ic" src="arte/zug-palco-720.webp" alt="" loading="lazy" width="720" height="480"><img class="cena-logo" src="arte/zug/logo.webp" alt="BibleZug" width="560" height="320"></span><div><span class="selo-cena">Ache o par</span><h3><img class="ic-h3" src="arte/ic/biblezug.webp" alt="">BibleZug</h3><p>Duas cartas, um só símbolo igual: quem acha primeiro? Contra o tempo, contra o Otávio, em dupla no mesmo celular ou no Trio.</p><button type="button" class="botao" id="abrir-zug">Jogar BibleZug</button></div></div>
       <div class="outro outro-cena cena-fast"><span class="cena-foto"><img class="outro-ic" src="arte/fast-palco-720.webp" alt="" width="720" height="480"></span><div><span class="selo-cena">Para grupos</span><h3><img class="ic-h3" src="arte/ic/fast.webp" alt="">Fast</h3><p>Para grupos ao vivo: o líder sorteia o livro e ganha quem achar primeiro na Bíblia.</p><button type="button" class="botao" id="abrir-fast">Jogar Fast</button></div></div>
@@ -6120,6 +6135,74 @@ button,a,label,[role=button]{touch-action:manipulation;-webkit-touch-callout:non
 .mais-legal img{height:26px;width:auto;vertical-align:middle;margin-right:6px}
 .mais-legal p{margin:8px auto;max-width:52ch}
 .mais-legal a{color:#a893c6}
+
+/* ================= Nada por cima de nada =================
+   Os botões de som (.som-ctl) flutuam no canto de cima: toda barra de topo reserva --som-w para eles. */
+:root{--som-w:calc(env(safe-area-inset-right,0px) + 116px)}
+@media (min-width:1600px){:root{--som-w:calc(env(safe-area-inset-right,0px) + 144px)}}
+@media (max-width:700px){:root{--som-w:calc(env(safe-area-inset-right,0px) + 108px)}}
+.bb-topo{padding-right:var(--som-w)}
+.smesa-topo{padding-right:calc(var(--som-w) - 14px)}
+:root.tb-mesa-on .bb-topo{padding-right:12px}
+/* brilhos das cartas não alargam a página no celular (cortava os botões da direita) */
+#tela{overflow-x:clip}
+/* cabeçalho em telas estreitas: o botão tem prioridade sobre o segundo logo */
+@media (max-width:380px){.regras-topo .omdo-t{display:none}}
+@media (max-width:480px){.regras-topo .miolo:has(#so-sair-sala) .omdo-t{display:none}}
+/* placar do BibleZug em telas estreitas */
+@media (max-width:380px){
+  .bb-topo{gap:6px}.bb-topo:has(.bb-placar span) .bb-marca{display:none}
+  .bb-placar{gap:4px}.bb-placar span{font-size:11px;padding:2px 7px}.bb-placar b{font-size:16px}
+}
+/* Supremo: o monte encolhe para caber na linha dele, sem cobrir a mensagem nem os rivais */
+.smesa .scentro{container-type:size;align-self:stretch;height:auto;min-height:0}
+.smesa .monte .pilha{width:clamp(30px,min(22vw,11vh,(100cqh - 52px) / 1.6),150px)}
+.smesa .anel,.smesa .ponteiro{width:min(300px,66vw,27vh,118cqh)}
+.smesa .smao{margin-top:8px}
+.smesa{isolation:isolate}.smesa .smsg{z-index:5}
+@media (max-width:380px){.smesa .placar .pl{display:none}}
+@media (max-width:699px) and (max-height:640px){.smesa .leque-r{display:none}}
+@media (max-height:820px){
+  .smesa:has(.spreview) .smsg span{display:none}.smesa:has(.spreview) .smsg{min-height:26px;margin-top:0}
+  .smesa .sacoes{min-height:44px}
+  .smesa.n4 .assentos{min-height:84px}
+  .smesa .spreview{padding:3px 8px 3px 4px}.smesa .spreview img{width:26px}.smesa .spreview .botao{font-size:16px;padding:6px 12px 3px;white-space:nowrap}
+}
+/* Supremo com o celular deitado: rivais, monte e mensagem lado a lado, mão inteira visível */
+@media (orientation:landscape) and (max-height:520px){
+  .smesa{min-height:0;grid-template-columns:minmax(0,1fr) minmax(120px,190px) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto auto;
+    grid-template-areas:"topo topo topo" "riv monte msg" "riv monte aco" "info info info" "mao mao mao";gap:2px 8px}
+  .smesa-topo{grid-area:topo;flex-wrap:nowrap}.smesa .emblema .disco{width:34px;height:34px}.smesa .emblema b{font-size:20px}
+  .smesa .pl{font-size:12px;padding:3px 8px}.smesa .sair{font-size:12px;padding:5px 10px}
+  .smesa .assentos,.smesa.n3 .assentos,.smesa.n4 .assentos{grid-area:riv;min-height:0;padding:0;justify-content:center;align-items:center;gap:14px}
+  .smesa.n4 .pos-left,.smesa.n4 .pos-right{position:static}
+  .smesa .assento,.smesa .pos-top{flex-direction:column;gap:2px;background:none;padding:0}
+  .smesa .assento .leque-r{display:none}
+  .smesa .retrato{width:46px;height:46px;border-width:3px;border-radius:13px}
+  .smesa .retrato .qtd{min-width:24px;height:24px;font-size:14px;right:-10px;bottom:-8px;border-width:2px}
+  .smesa .assento .rn{font-size:13px;margin-top:4px}
+  .smesa .scentro{grid-area:monte}.smesa .monte-rot{font-size:12px;padding:2px 9px}.smesa .monte-rot b{font-size:16px}
+  .smesa .smsg{grid-area:msg;min-height:0;margin:0}.smesa .smsg b{font-size:20px}.smesa .smsg span{font-size:12px}
+  .smesa:has(.spreview) .smsg span,.smesa .ponteiro{display:none}
+  .smesa .sacoes{grid-area:aco;min-height:0}
+  .smesa .spreview{padding:3px 8px 3px 4px}.smesa .spreview img{width:26px}.smesa .spreview .botao{font-size:15px;padding:6px 10px 3px;white-space:nowrap}
+  .smesa .sinfo{grid-area:info}.smesa .sinfo .sup-rel{width:42px;height:42px}.smesa .sinfo .sup-rel b{font-size:16px}.smesa .sinfo .sup-rel span{display:none}
+  .smesa .smetas .meta{padding:2px 4px}.smesa .smetas .meta b{font-size:15px}.smesa .smetas .meta span{font-size:9px}.smesa .smetas .falta{display:none}
+  .smesa .smao{grid-area:mao}
+}
+/* Celular estreito deitado: a barra do duelo fica numa linha só, sem invadir as cartas; mensagem do Supremo menor */
+@media (orientation:landscape) and (max-height:620px) and (max-width:700px){
+  .duelo>.barra{flex-direction:row;align-items:center;flex-wrap:nowrap;padding-right:104px!important}
+  .duelo .emblema b{display:none}
+  .smesa .smsg b{font-size:16px}
+}
+/* Quiz no Modo TV com a tela em pé: placar embaixo da pergunta, não por cima */
+@media (orientation:portrait){
+  :root.quiz-tv .qz-grade{grid-template-columns:minmax(0,1fr)}
+  :root.quiz-tv .qz-placar{grid-template-columns:1fr 1fr}
+}
+/* balão do tutorial quando vai para o lado ou para cima da carta */
+.coach-bolha.solta{translate:none}
 </style>
 <nav id="abas" class="abas" aria-label="Navegação principal"></nav>
 <script>
