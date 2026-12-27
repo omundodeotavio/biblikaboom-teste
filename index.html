@@ -1050,11 +1050,27 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--ouro);outline-offse
 @keyframes bbMsg{0%{opacity:0;transform:scale(.8)}12%{opacity:1;transform:scale(1.06)}20%{transform:none}80%{opacity:1}100%{opacity:0}}
 .bb-mesa{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%}
 .bb-2{--t:min(35dvh,86vw,420px)}
-.bb-poco{--t:min(31dvh,80vw,380px)}
+.bb-poco{--t:min(28dvh,76vw,360px)}
 .bb-cpu{display:flex;align-items:center;gap:10px;background:rgba(26,11,43,.55);border-radius:18px;padding:6px 10px;margin-bottom:2px}
 .bb-cpu img{width:44px;height:44px;border-radius:50%;border:3px solid var(--ouro);object-fit:cover}
 .bb-cpu div:not(.bb-mini){display:flex;flex-direction:column;line-height:1.15}.bb-cpu span{font-size:12px;opacity:.85}
-.bb-mini{width:64px;height:64px;pointer-events:none}
+.bb-mini{width:min(15dvh,34vw,170px);height:min(15dvh,34vw,170px);flex:none;pointer-events:none}
+.bb-poco .bb-slot,.bb-poco .bb-mini{transition:opacity .2s,transform .2s}
+/* vez do Otávio: as duas cartas que ele comparou ficam em destaque e a sua apaga, porque ela não entra nessa conta */
+.bb-poco.vez-cpu [data-slot="eu"],.bb-poco.vez-cpu .bb-rot-eu{opacity:.25}
+.bb-poco.vez-cpu .bb-cpu{background:rgba(247,181,44,.35);box-shadow:0 0 0 3px var(--ouro)}
+.bb-poco.vez-cpu .bb-s:not(.ok){opacity:.3}
+.bb-poco .bb-s.ok .bb-hl{fill:#7be07b;stroke:#1f8a4c;stroke-width:6}
+.bb-poco .bb-msg svg{width:28px;height:28px;vertical-align:-8px}
+/* celular deitado: cartas lado a lado, para a sua carta não ficar cortada embaixo */
+@media (orientation:landscape) and (max-height:520px){
+  .bb-poco,.bb-2{display:grid;justify-content:center;justify-items:center;align-items:center;column-gap:22px;grid-template-rows:auto auto auto;--t:min(58dvh,32vw)}
+  .bb-poco{grid-template-columns:auto auto auto}.bb-2{grid-template-columns:auto auto}
+  .bb-poco .bb-cpu{grid-column:1;grid-row:1/4;flex-direction:column;text-align:center}.bb-poco .bb-mini{width:min(34dvh,20vw);height:min(34dvh,20vw)}
+  .bb-mesa>.bb-rot{grid-row:1}.bb-mesa>.bb-slot{grid-row:2}.bb-poco>.bb-msg,.bb-2>.bb-msg{grid-row:3;grid-column:-3/-1}
+  .bb-mesa>[data-slot="meio"],.bb-2>.bb-rot:first-child,.bb-poco>.bb-cpu+.bb-rot{grid-column:-3}
+  .bb-mesa>[data-slot="eu"],.bb-2>.bb-rot:last-child,.bb-poco>.bb-rot-eu{grid-column:-2}
+}
 .bb-duelo{flex:1;justify-content:space-between;--t:min(27dvh,80vw,380px)}
 .bb-lado{display:flex;flex-direction:column;align-items:center;gap:4px}
 .bb-lado.j2{transform:rotate(180deg)}
@@ -3580,9 +3596,21 @@ const VAGAS={8:[[0,0,.30],[0,-.64,.25],[.5,-.4,.2],[.63,.13,.26],[.3,.57,.21],[-
 const emb=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const comum=(a,b)=>a.find(x=>b.includes(x));
 const nome=s=>SIMB[s][0];
+/* identidade da carta, sem depender da ordem dos símbolos (cada baralho novo vem com as cartas embaralhadas por dentro) */
+const chave=c=>c.slice().sort((a,b)=>a-b).join();
+const monteSem=cartas=>{const fora=cartas.map(chave);return novoMonte().filter(k=>!fora.includes(chave(k)))};
+/* figuras carregadas antes da partida: nenhum símbolo pode faltar na carta quando alguém marca o par */
+const FIG=[];
+function carregarFiguras(){if(!FIG.length)SIMB.forEach((_,i)=>{const f=new Image();f.src=arq(i);FIG.push(f)})}
+const prontas=(...cartas)=>cartas.every(c=>c.every(s=>!FIG[s]||FIG[s].complete));
+/* espera as figuras no começo da partida, mas nunca mais que 8 segundos (internet ruim não trava o jogo) */
+const carregou=(...cartas)=>prontas(...cartas)||Date.now()-E.ini>8000;
+/* nos jogos com relógio, o tempo só começa a contar quando as figuras aparecem */
+const seguraRelogio=(ms,cartas)=>{if(E.valendo)return;if(carregou(...cartas))E.valendo=true;else E.fim=Date.now()+ms};
 const ls2={get(){try{return JSON.parse(localStorage.getItem("bkb-biblezug")||"{}")}catch(e){return {}}},set(o){try{localStorage.setItem("bkb-biblezug",JSON.stringify(o))}catch(e){}}};
 const som=k=>{try{SOM[k]&&SOM[k]()}catch(e){}};
-const img=s=>`<image href="arte/zug/${String(s).padStart(2,"0")}.webp" x="0" y="0" width="100" height="100"/>`;
+const arq=s=>`arte/zug/${String(s).padStart(2,"0")}.webp`;
+const img=s=>`<image href="${arq(s)}" x="0" y="0" width="100" height="100"/>`;
 function simboloSVG(s,t){return `<svg viewBox="0 0 100 100" width="${t}" height="${t}" aria-hidden="true">${img(s)}</svg>`}
 /* desenha uma carta: os símbolos ganham posição, tamanho e giro sorteados */
 function cartaSVG(ids,id){
@@ -3594,7 +3622,7 @@ function cartaSVG(ids,id){
 
 let modo=null,peq=false,nivel="medio",E=null,tmr=[],relog=null,corpo=null;
 const NIV={facil:[7,10],medio:[4.2,6.2],dificil:[2.4,3.6]};
-const MODOS={tempo:["Contra o tempo","Sozinho: quantos pares você acha em 60 segundos?"],poco:["Desafio do Otávio","Ache o símbolo igual antes do Otávio. Quem se livrar das cartas primeiro ganha."],
+const MODOS={tempo:["Contra o tempo","Sozinho: quantos pares você acha em 60 segundos?"],poco:["Desafio do Otávio","Você compara a sua carta com a do meio, e o Otávio compara a dele. Quem se livrar das cartas primeiro ganha."],
   duelo:["Duelo a 2","Celular ou tablet deitado na mesa, um jogador de cada lado. Quem chegar a 10 ganha."],trio:["Trio","9 cartas na mesa: ache 3 que tenham o mesmo símbolo. 90 segundos."]};
 function espera(ms,fn){const t=setTimeout(fn,ms);tmr.push(t);return t}
 function pararTudo(){tmr.forEach(clearTimeout);tmr=[];clearInterval(relog);relog=null}
@@ -3628,38 +3656,45 @@ function fimTela(tit,sub,extra){
 
 /* ---------- Contra o tempo ---------- */
 function tempo(){
-  const m=novoMonte();E={monte:m.slice(2),meio:m[0],eu:m[1],pts:0,fim:Date.now()+60000,trava:0};
+  const m=novoMonte();E={monte:m.slice(2),meio:m[0],eu:m[1],pts:0,ini:Date.now(),fim:Date.now()+60000,trava:0};
   corpo.innerHTML=`<div class="bb-mesa bb-2"><p class="bb-rot">Carta do meio</p><div class="bb-slot" data-slot="meio">${cartaSVG(E.meio,"meio")}</div>
     <div class="bb-msg" id="bb-msg" aria-live="polite"></div><div class="bb-slot" data-slot="eu">${cartaSVG(E.eu,"eu")}</div><p class="bb-rot">Sua carta</p></div>`;
-  const tick=()=>{const s=Math.max(0,Math.ceil((E.fim-Date.now())/1000));placar(`<span class="bb-tempo${s<=10?" pouco":""}">${s}s</span><span><b>${E.pts}</b> pares</span>`);
+  const tick=()=>{seguraRelogio(60000,[E.meio,E.eu]);const s=Math.max(0,Math.ceil((E.fim-Date.now())/1000));placar(`<span class="bb-tempo${s<=10?" pouco":""}">${s}s</span><span><b>${E.pts}</b> pares</span>`);
     if(s<=5&&s>0)som("tic");if(s<=0)acabou()};
   const acabou=()=>{const r=ls2.get(),rec=E.pts>(r.tempo||0);if(rec){r.tempo=E.pts;ls2.set(r)}som(rec&&E.pts?"vitoria":"empate");
     fimTela(rec&&E.pts?"Novo recorde!":"Tempo!",`Você achou <b>${E.pts}</b> pares em 60 segundos.${!rec&&r.tempo?` Recorde: ${r.tempo}.`:""}`)};
   relog=setInterval(tick,250);tick();
-  E.toque=(card,s)=>{if(card!=="meio"&&card!=="eu"||Date.now()<E.trava)return;const c=comum(E.meio,E.eu);
-    if(s===c){E.pts++;som("ganhou");marca("meio",s,"ok");marca("eu",s,"ok");msg(`Achou: <b>${nome(s)}</b>!`,"bom");E.trava=Date.now()+450;
-      espera(450,()=>{E.eu=E.meio;if(!E.monte.length)E.monte=novoMonte().filter(k=>k.join()!==E.eu.join());E.meio=E.monte.shift();trocar("eu",E.eu);trocar("meio",E.meio)})}
+  E.toque=(card,s)=>{if(card!=="meio"&&card!=="eu"||E.ocupado||Date.now()<E.trava)return;const c=comum(E.meio,E.eu);
+    if(s===c){E.ocupado=true;E.pts++;som("ganhou");marca("meio",s,"ok");marca("eu",s,"ok");msg(`Achou: <b>${nome(s)}</b>!`,"bom");
+      espera(450,()=>{E.ocupado=false;E.eu=E.meio;if(!E.monte.length)E.monte=monteSem([E.eu]);E.meio=E.monte.shift();trocar("eu",E.eu);trocar("meio",E.meio)})}
     else{som("perdeu");marca(card,s,"erro");treme(card);msg(`${nome(s)} não está nas duas`,"mal");E.trava=Date.now()+900}}
 }
 
 /* ---------- Desafio do Otávio ---------- */
 function poco(){
-  const m=novoMonte(),n=peq?10:12;E={meio:m[0],eu:m.slice(1,1+n),cpu:m.slice(1+n,1+2*n),trava:0,acabou:false};
+  const m=novoMonte(),n=peq?10:12;E={meio:m[0],eu:m.slice(1,1+n),cpu:m.slice(1+n,1+2*n),ini:Date.now(),trava:0,acabou:false};
   corpo.innerHTML=`<div class="bb-mesa bb-poco">
-    <div class="bb-cpu"><img src="arte/otavio-guia.webp" alt=""><div><b>Otávio</b><span id="bb-ncpu"></span></div><div class="bb-mini" data-slot="cpu">${cartaSVG(E.cpu[0],"cpu")}</div></div>
+    <div class="bb-cpu"><img src="arte/otavio-guia.webp" alt=""><div><b>Carta do Otávio</b><span id="bb-ncpu"></span></div><div class="bb-mini" data-slot="cpu">${cartaSVG(E.cpu[0],"cpu")}</div></div>
     <p class="bb-rot">Carta do meio</p><div class="bb-slot" data-slot="meio">${cartaSVG(E.meio,"meio")}</div>
-    <div class="bb-msg" id="bb-msg" aria-live="polite"></div><div class="bb-slot" data-slot="eu">${cartaSVG(E.eu[0],"eu")}</div><p class="bb-rot">Sua carta · <span id="bb-neu"></span></p></div>`;
+    <div class="bb-msg" id="bb-msg" aria-live="polite"></div><div class="bb-slot" data-slot="eu">${cartaSVG(E.eu[0],"eu")}</div><p class="bb-rot bb-rot-eu">Sua carta · <span id="bb-neu"></span></p></div>`;
   const conta=()=>{placar(`<span>Você <b>${E.eu.length}</b></span><span>Otávio <b>${E.cpu.length}</b></span>`);
     const a=document.getElementById("bb-neu"),b=document.getElementById("bb-ncpu");if(a)a.textContent=`faltam ${E.eu.length}`;if(b)b.textContent=`faltam ${E.cpu.length}`};
-  const cpuVez=()=>{clearTimeout(E.tc);const [a,b]=NIV[nivel];E.tc=espera((a+Math.random()*(b-a))*1000,()=>{if(E.acabou)return;
-    const c=comum(E.meio,E.cpu[0]);marca("cpu",c,"ok");marca("meio",c,"ok");som("escolher");msg(`Otávio achou: <b>${nome(c)}</b>`,"cpu");E.trava=Date.now()+500;
-    espera(500,()=>{E.meio=E.cpu.shift();trocar("meio",E.meio);conta();if(!E.cpu.length)return fimPoco(false);trocar("cpu",E.cpu[0]);cpuVez()})})};
+  const mesa=corpo.querySelector(".bb-poco"),falta=n=>n===1?"Faltava 1 carta":`Faltavam ${n} cartas`;
+  /* o Otávio só joga com a tela à vista, sem aviso aberto por cima e com as figuras das duas cartas já carregadas */
+  const podeJogar=()=>!document.hidden&&!document.querySelector(".confirma")&&carregou(E.meio,E.cpu[0]);
+  const cpuVez=()=>{clearTimeout(E.tc);const [a,b]=NIV[nivel];E.tc=espera((a+Math.random()*(b-a))*1000,cpuJoga)};
+  const cpuJoga=()=>{if(E.acabou||E.ocupado)return;if(!podeJogar())return cpuVez();
+    const c=comum(E.meio,E.cpu[0]);E.ocupado=true;mesa.classList.add("vez-cpu");marca("cpu",c,"ok");marca("meio",c,"ok");som("escolher");
+    msg(`Otávio achou: ${simboloSVG(c,28)} <b>${nome(c)}</b>`,"cpu");
+    espera(1500,()=>{mesa.classList.remove("vez-cpu");msg("");E.meio=E.cpu.shift();trocar("meio",E.meio);conta();if(!E.cpu.length)return fimPoco(false);trocar("cpu",E.cpu[0]);libera();cpuVez()})};
+  /* respiro depois da troca: um toque que já estava a caminho não vira erro na carta nova */
+  const libera=()=>{E.ocupado=false;E.trava=Date.now()+250};
   const fimPoco=ganhei=>{E.acabou=true;const r=ls2.get();if(ganhei){r.poco=(r.poco||0)+1;ls2.set(r)}som(ganhei?"vitoria":"derrota");
-    fimTela(ganhei?"Você venceu!":"O Otávio venceu!",ganhei?`Você se livrou das cartas primeiro. Vitórias contra o Otávio: <b>${r.poco}</b>.`:`Faltavam ${E.eu.length} cartas para você. Tente de novo!`)};
+    fimTela(ganhei?"Você venceu!":"O Otávio venceu!",ganhei?`Você se livrou das cartas primeiro. Vitórias contra o Otávio: <b>${r.poco}</b>.`:`${falta(E.eu.length)} para você. Tente de novo!`)};
   conta();cpuVez();
-  E.toque=(card,s)=>{if(E.acabou||card!=="meio"&&card!=="eu"||Date.now()<E.trava)return;const c=comum(E.meio,E.eu[0]);
-    if(s===c){som("ganhou");marca("meio",s,"ok");marca("eu",s,"ok");msg(`Achou: <b>${nome(s)}</b>!`,"bom");E.trava=Date.now()+450;clearTimeout(E.tc);
-      espera(450,()=>{E.meio=E.eu.shift();trocar("meio",E.meio);conta();if(!E.eu.length)return fimPoco(true);trocar("eu",E.eu[0]);cpuVez()})}
+  E.toque=(card,s)=>{if(E.acabou||E.ocupado||card!=="meio"&&card!=="eu"||Date.now()<E.trava)return;const c=comum(E.meio,E.eu[0]);
+    if(s===c){E.ocupado=true;clearTimeout(E.tc);som("ganhou");marca("meio",s,"ok");marca("eu",s,"ok");msg(`Achou: <b>${nome(s)}</b>!`,"bom");
+      espera(450,()=>{E.meio=E.eu.shift();trocar("meio",E.meio);conta();if(!E.eu.length)return fimPoco(true);trocar("eu",E.eu[0]);libera();cpuVez()})}
     else{som("perdeu");marca(card,s,"erro");treme(card);msg(`${nome(s)} não está nas duas`,"mal");E.trava=Date.now()+1000}}
 }
 
@@ -3675,25 +3710,25 @@ function duelo(){
     if(s===c){E.ocupado=true;E.pts[k]++;som("ganhou");marca("meio",s,"ok");marca(card,s,"ok");msg(`Jogador ${k+1}: <b>${nome(s)}</b>!`,"bom j"+k);
       const p=document.getElementById("bb-p"+k);if(p)p.textContent=E.pts[k];
       espera(600,()=>{E.ocupado=false;if(E.pts[k]>=E.meta){som("festa");return fimTela(`Jogador ${k+1} venceu!`,`Placar: ${E.pts[0]} a ${E.pts[1]}.`)}
-        E.j[k]=E.meio;if(!E.monte.length)E.monte=novoMonte().filter(x=>x.join()!==E.j[0].join()&&x.join()!==E.j[1].join());E.meio=E.monte.shift();trocar(card,E.j[k]);trocar("meio",E.meio)})}
+        E.j[k]=E.meio;if(!E.monte.length)E.monte=monteSem(E.j);E.meio=E.monte.shift();trocar(card,E.j[k]);trocar("meio",E.meio)})}
     else{som("perdeu");marca(card,s,"erro");treme(card);E.trava[k]=Date.now()+1200}}
 }
 
 /* ---------- Trio ---------- */
 function temTrio(mesa){const n={};for(const c of mesa)for(const s of c)n[s]=(n[s]||0)+1;return Object.keys(n).some(s=>n[s]>=3)}
 function trio(){
-  E={monte:novoMonte(),mesa:[],sel:[],pts:0,fim:Date.now()+90000,trava:0};
+  E={monte:novoMonte(),mesa:[],sel:[],pts:0,ini:Date.now(),fim:Date.now()+90000,trava:0};
   E.mesa=E.monte.splice(0,9);while(!temTrio(E.mesa)){E.monte.push(E.mesa.shift());E.mesa.push(E.monte.shift())}
   corpo.innerHTML=`<div class="bb-mesa bb-trio"><p class="bb-lead">Toque em <b>3 cartas</b> que tenham o mesmo símbolo.</p><div class="bb-grade9">${E.mesa.map((c,i)=>`<button type="button" class="bb-slot bb-t" data-slot="t${i}" data-t="${i}" aria-pressed="false">${cartaSVG(c,"t"+i)}</button>`).join("")}</div><div class="bb-msg" id="bb-msg" aria-live="polite"></div></div>`;
-  const tick=()=>{const s=Math.max(0,Math.ceil((E.fim-Date.now())/1000));placar(`<span class="bb-tempo${s<=10?" pouco":""}">${s}s</span><span><b>${E.pts}</b> trios</span>`);if(s<=0)acabou()};
+  const tick=()=>{seguraRelogio(90000,E.mesa);const s=Math.max(0,Math.ceil((E.fim-Date.now())/1000));placar(`<span class="bb-tempo${s<=10?" pouco":""}">${s}s</span><span><b>${E.pts}</b> trios</span>`);if(s<=0)acabou()};
   const acabou=()=>{const r=ls2.get(),rec=E.pts>(r.trio||0);if(rec){r.trio=E.pts;ls2.set(r)}som(rec&&E.pts?"vitoria":"empate");
     fimTela(rec&&E.pts?"Novo recorde!":"Tempo!",`Você achou <b>${E.pts}</b> trios em 90 segundos.${!rec&&r.trio?` Recorde: ${r.trio}.`:""}`)};
   relog=setInterval(tick,250);tick();
   const pinta=()=>corpo.querySelectorAll(".bb-t").forEach(b=>b.setAttribute("aria-pressed",E.sel.includes(+b.dataset.t)));
-  E.tocaCarta=i=>{if(Date.now()<E.trava)return;const k=E.sel.indexOf(i);if(k>=0)E.sel.splice(k,1);else E.sel.push(i);som("clique");pinta();
+  E.tocaCarta=i=>{if(E.ocupado||Date.now()<E.trava)return;const k=E.sel.indexOf(i);if(k>=0)E.sel.splice(k,1);else E.sel.push(i);som("clique");pinta();
     if(E.sel.length<3)return;const [a,b,c]=E.sel.map(x=>E.mesa[x]),s=comum(a,b);
-    if(s!=null&&c.includes(s)){E.pts++;som("ganhou");E.sel.forEach(x=>marca("t"+x,s,"ok"));msg(`Trio: <b>${nome(s)}</b>!`,"bom");E.trava=Date.now()+700;const usados=E.sel.slice();E.sel=[];
-      espera(700,()=>{for(const x of usados){if(!E.monte.length)E.monte=novoMonte().filter(k=>!E.mesa.some(m=>m.join()===k.join()));E.mesa[x]=E.monte.shift()}
+    if(s!=null&&c.includes(s)){E.pts++;som("ganhou");E.sel.forEach(x=>marca("t"+x,s,"ok"));msg(`Trio: <b>${nome(s)}</b>!`,"bom");E.ocupado=true;const usados=E.sel.slice();E.sel=[];
+      espera(700,()=>{E.ocupado=false;for(const x of usados){if(!E.monte.length)E.monte=monteSem(E.mesa);E.mesa[x]=E.monte.shift()}
         let g=0;while(!temTrio(E.mesa)&&g++<200){const x=usados[g%3];E.monte.push(E.mesa[x]);E.mesa[x]=E.monte.shift()}
         usados.forEach(x=>trocar("t"+x,E.mesa[x]));pinta()})}
     else{som("perdeu");E.sel.forEach(x=>treme("t"+x));msg("Essas 3 não têm um símbolo igual","mal");E.trava=Date.now()+700;E.sel=[];espera(400,pinta)}};
@@ -3704,7 +3739,7 @@ function montar(){
   tela.innerHTML=`<div class="bb" id="bb"><div class="bb-topo"><div class="bb-marca"><img src="arte/zug/logo.webp" alt="BibleZug" width="560" height="320"></div><div class="bb-placar" id="bb-placar"></div>
     <button type="button" class="sair" id="sair"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>Sair</button></div>
     <div class="bb-corpo" id="bb-corpo"></div></div>`;
-  corpo=document.getElementById("bb-corpo");menu();
+  corpo=document.getElementById("bb-corpo");carregarFiguras();menu();
   corpo.addEventListener("pointerdown",e=>{if(!E||!modo)return;
     if(modo==="trio"){const b=e.target.closest(".bb-t");if(b&&!e.target.closest(".bb-fim")){e.preventDefault();E.tocaCarta(+b.dataset.t)}return}
     const g=e.target.closest(".bb-s"),sv=e.target.closest("svg[data-c]");if(!g||!sv||e.target.closest(".bb-fim"))return;e.preventDefault();E.toque&&E.toque(sv.dataset.c,+g.dataset.s)});
