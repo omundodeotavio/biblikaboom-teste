@@ -1049,7 +1049,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--ouro);outline-offse
 .bb-msg.on{animation:bbMsg 1.6s ease forwards}.bb-msg.bom b{color:#7be07b}.bb-msg.mal{color:#ffb3bb}.bb-msg.cpu b{color:var(--ouro)}
 @keyframes bbMsg{0%{opacity:0;transform:scale(.8)}12%{opacity:1;transform:scale(1.06)}20%{transform:none}80%{opacity:1}100%{opacity:0}}
 .bb-mesa{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%}
-.bb-2{--t:min(35dvh,86vw,420px)}
+.bb-2{--t:min(32dvh,86vw,420px)}
 .bb-poco{--t:min(28dvh,76vw,360px)}
 .bb-cpu{display:flex;align-items:center;gap:10px;background:rgba(26,11,43,.55);border-radius:18px;padding:6px 10px;margin-bottom:2px}
 .bb-cpu img{width:44px;height:44px;border-radius:50%;border:3px solid var(--ouro);object-fit:cover}
@@ -1065,7 +1065,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--ouro);outline-offse
 /* celular deitado: cartas lado a lado, para a sua carta não ficar cortada embaixo */
 @media (orientation:landscape) and (max-height:520px){
   .bb-poco,.bb-2{display:grid;justify-content:center;justify-items:center;align-items:center;column-gap:22px;grid-template-rows:auto auto auto;--t:min(58dvh,32vw)}
-  .bb-poco{grid-template-columns:auto auto auto}.bb-2{grid-template-columns:auto auto}
+  .bb-poco{grid-template-columns:auto auto auto}.bb-2{grid-template-columns:auto auto;--t:min(56dvh,32vw)}
   .bb-poco .bb-cpu{grid-column:1;grid-row:1/4;flex-direction:column;text-align:center}.bb-poco .bb-mini{width:min(34dvh,20vw);height:min(34dvh,20vw)}
   .bb-mesa>.bb-rot{grid-row:1}.bb-mesa>.bb-slot{grid-row:2}.bb-poco>.bb-msg,.bb-2>.bb-msg{grid-row:3;grid-column:-3/-1}
   .bb-mesa>[data-slot="meio"],.bb-2>.bb-rot:first-child,.bb-poco>.bb-cpu+.bb-rot{grid-column:-3}
@@ -1079,7 +1079,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--ouro);outline-offse
 .bb-msg.j1{transform:rotate(180deg)}.bb-msg.j1.on{animation-name:bbMsgR}
 @keyframes bbMsgR{0%{opacity:0}12%{opacity:1}80%{opacity:1}100%{opacity:0}}
 .bb-trio .bb-lead{margin:2px 0 6px}
-.bb-grade9{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:min(100%,62dvh,560px)}
+.bb-grade9{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:min(100%,59dvh,560px)}
 .bb-t{--t:100%;aspect-ratio:1;height:auto;padding:0;border:0;background:none;border-radius:50%;cursor:pointer}
 .bb-t[aria-pressed="true"]{filter:drop-shadow(0 0 0 var(--ouro)) drop-shadow(0 0 8px var(--ouro))}
 .bb-t[aria-pressed="true"] .bb-fundo{stroke:var(--ouro);stroke-width:6;fill:#fff8dd}
@@ -1100,7 +1100,20 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--ouro);outline-offse
 .bb-modo:active{transform:translateY(3px);box-shadow:0 2px 0 var(--tinta)}
 .bb-modo b{font-family:var(--cartoon);font-weight:400;font-size:22px;color:var(--roxo);line-height:1}
 .bb-modo span{font-size:13px;line-height:1.35;color:#4b3a5e;font-weight:600}
-.bb-modo em{font-style:normal;font-size:12px;font-weight:800;color:var(--ouro-esc)}
+.bb-modo .bb-rec{align-self:flex-start;margin-top:4px}
+/* recorde: sempre na mesma placa dourada, no menu, durante o jogo e no resultado */
+.bb-rec{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(180deg,#ffe08a,#f7b52c);color:var(--tinta);border:3px solid var(--tinta);border-radius:999px;padding:2px 12px;font:800 12.5px/1.1 var(--texto);letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+.bb-modo .bb-rec span,.bb-rec span{font:inherit;color:inherit}
+.bb-modo .bb-rec b,.bb-rec b{font-family:var(--cartoon);font-weight:400;font-size:21px;line-height:1;color:var(--tinta);translate:0 2px}
+.bb-rec svg{width:17px;height:17px;flex:none}
+#bb-rec{display:block;margin-bottom:4px}#bb-rec .bb-rec.novo{background:linear-gradient(180deg,#b6f7b0,#4fcf63)}
+.bb-num{display:flex;flex-direction:column;align-items:center;line-height:1}
+.bb-num b{font-family:var(--cartoon);font-weight:400;font-size:104px;line-height:.95;color:#fff;-webkit-text-stroke:.07em var(--tinta);paint-order:stroke fill}
+.bb-num span{font-weight:800;font-size:19px;margin-top:-20px}
+.bb-fim .bb-rec{font-size:18px;padding:7px 22px;border-width:4px;box-shadow:0 5px 0 var(--tinta);gap:10px;margin:4px 0 8px}
+.bb-fim .bb-rec b{font-size:42px;translate:0 3px}.bb-fim .bb-rec svg{width:30px;height:30px}
+@media (max-height:520px){.bb-fim{padding:4px 12px}.bb-fim-c{gap:4px;max-width:none}.bb-fim h2{font-size:32px}.bb-num{flex-direction:row;gap:12px}.bb-num b{font-size:64px}.bb-num span{font-size:18px;margin:0}.bb-fim p{font-size:15px;line-height:1.2}.bb-fim .bb-rec{padding:2px 18px;font-size:15px;margin:0 0 6px}.bb-fim .bb-rec b{font-size:30px}.bb-fim .bb-bts{flex-wrap:nowrap}.bb-fim .botao{white-space:nowrap;font-size:19px;padding:9px 20px 6px}}
+@media (orientation:landscape) and (max-height:520px){#bb-rec{position:absolute;left:14px;bottom:12px;margin:0}.bb-grade9{width:min(100%,56dvh)}}
 .bb-link{background:none;border:0;color:#fff;text-decoration:underline;font:700 14px var(--texto);cursor:pointer;padding:6px}
 .bb-h{margin:0;font-family:var(--cartoon);font-weight:400;font-size:30px;color:var(--ouro)}
 .bb-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;width:100%}
@@ -3656,13 +3669,21 @@ function menu(){
     <div class="bb-demo" aria-hidden="true">${(()=>{const m=novoMonte();return `<span>${cartaSVG(m[0],"d1")}</span><b>?</b><span>${cartaSVG(m[1],"d2")}</span>`})()}</div>
     <p class="bb-lead">Duas cartas sempre têm <b>um só símbolo igual</b>. Ache primeiro e toque nele!</p>
     <div class="bb-ctrl" role="group" aria-label="Cartas"><button type="button" data-peq="0" aria-pressed="${!peq}">Normal · 8 símbolos</button><button type="button" data-peq="1" aria-pressed="${peq}">Pequenos · 6 símbolos</button></div>
-    <div class="bb-modos">${Object.entries(MODOS).map(([k,[t,d]])=>`<button type="button" class="bb-modo" data-modo="${k}"><b>${t}</b><span>${d}</span>${k==="tempo"&&r.tempo?`<em>Recorde: ${r.tempo} pares</em>`:k==="trio"&&r.trio?`<em>Recorde: ${r.trio} trios</em>`:k==="poco"&&r.poco?`<em>Vitórias contra o Otávio: ${r.poco}</em>`:""}</button>`).join("")}</div>
+    <div class="bb-modos">${Object.entries(MODOS).map(([k,[t,d]])=>`<button type="button" class="bb-modo" data-modo="${k}"><b>${t}</b><span>${d}</span>${k==="tempo"&&r.tempo?placaRec("Recorde",r.tempo):k==="trio"&&r.trio?placaRec("Recorde",r.trio):k==="poco"&&r.poco?placaRec("Vitórias",r.poco):""}</button>`).join("")}</div>
     <div class="bb-ctrl" role="group" aria-label="Nível do Otávio"><span>Nível do Otávio:</span>${["facil","medio","dificil"].map(n=>`<button type="button" data-nivel="${n}" aria-pressed="${nivel===n}">${{facil:"Fácil",medio:"Médio",dificil:"Difícil"}[n]}</button>`).join("")}</div>
     <button type="button" class="bb-link" id="bb-simbolos">Ver os ${peq?31:57} símbolos</button>
   </div>`;
 }
 function simbolos(){const n=peq?31:57;
   corpo.innerHTML=`<div class="bb-menu"><h2 class="bb-h">Os ${n} símbolos</h2><div class="bb-grade">${SIMB.slice(0,n).map((s,i)=>`<div>${simboloSVG(i,56)}<span>${s[0]}</span></div>`).join("")}</div><button type="button" class="botao" id="bb-menu">Voltar</button></div>`}
+const plural=(n,um,varios)=>n===1?um:varios;
+function placaRec(rotulo,n,cls){return `<span class="bb-rec ${cls||""}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v2h4v3a5 5 0 0 1-4.6 5A5 5 0 0 1 13 15.9V18h3v3H8v-3h3v-2.1A5 5 0 0 1 7.6 13 5 5 0 0 1 3 8V5h4zm0 4H5v1a3 3 0 0 0 2 2.8zm10 0v3.8A3 3 0 0 0 19 8V7z" fill="currentColor"/></svg><span>${rotulo}</span><b>${n}</b></span>`}
+/* durante o jogo: a placa mostra o recorde a bater e muda quando ele é passado */
+function placaJogo(rec){return rec?`<span id="bb-rec">${placaRec("Recorde",rec)}</span>`:""}
+function atualizaRec(rec,pts){const e=document.getElementById("bb-rec");if(e&&rec&&pts>rec)e.innerHTML=placaRec("Novo recorde",pts,"novo")}
+function fimPontos(jogo,pts,um,varios,tempo){
+  const r=ls2.get(),antes=r[jogo]||0,novo=pts>antes;if(novo){r[jogo]=pts;ls2.set(r)}som(novo?"vitoria":"empate");
+  fimTela(novo?"Novo recorde!":"Tempo!","Você achou",`<div class="bb-num"><b>${pts}</b><span>${plural(pts,um,varios)} em ${tempo} segundos</span></div>${novo||antes?placaRec("Recorde",Math.max(pts,antes)):""}${novo&&antes?`<p>O recorde anterior era ${antes}.</p>`:""}`)}
 function fimTela(tit,sub,extra){
   pararTudo();const f=document.createElement("div");f.className="bb-fim";
   f.innerHTML=`<div class="bb-fim-c"><h2>${tit}</h2><p>${sub}</p>${extra||""}<div class="bb-bts"><button type="button" class="botao" id="bb-denovo">Jogar de novo</button><button type="button" class="botao sec" id="bb-menu">Outros modos</button></div></div>`;
@@ -3671,15 +3692,14 @@ function fimTela(tit,sub,extra){
 /* ---------- Contra o tempo ---------- */
 function tempo(){
   const m=novoMonte();E={monte:m.slice(2),meio:m[0],eu:m[1],pts:0,ini:Date.now(),fim:Date.now()+60000,trava:0};
-  corpo.innerHTML=`<div class="bb-mesa bb-2"><p class="bb-rot">Carta do meio</p><div class="bb-slot" data-slot="meio">${cartaSVG(E.meio,"meio")}</div>
+  const rec=ls2.get().tempo||0;corpo.innerHTML=`${placaJogo(rec)}<div class="bb-mesa bb-2"><p class="bb-rot">Carta do meio</p><div class="bb-slot" data-slot="meio">${cartaSVG(E.meio,"meio")}</div>
     <div class="bb-msg" id="bb-msg" aria-live="polite"></div><div class="bb-slot" data-slot="eu">${cartaSVG(E.eu,"eu")}</div><p class="bb-rot">Sua carta</p></div>`;
-  const tick=()=>{seguraRelogio(60000,[E.meio,E.eu]);const s=Math.max(0,Math.ceil((E.fim-Date.now())/1000));placar(`<span class="bb-tempo${s<=10?" pouco":""}">${s}s</span><span><b>${E.pts}</b> pares</span>`);
+  const tick=()=>{seguraRelogio(60000,[E.meio,E.eu]);const s=Math.max(0,Math.ceil((E.fim-Date.now())/1000));placar(`<span class="bb-tempo${s<=10?" pouco":""}">${s}s</span><span><b>${E.pts}</b> ${plural(E.pts,"par","pares")}</span>`);
     if(s<=5&&s>0)som("tic");if(s<=0)acabou()};
-  const acabou=()=>{const r=ls2.get(),rec=E.pts>(r.tempo||0);if(rec){r.tempo=E.pts;ls2.set(r)}som(rec&&E.pts?"vitoria":"empate");
-    fimTela(rec&&E.pts?"Novo recorde!":"Tempo!",`Você achou <b>${E.pts}</b> pares em 60 segundos.${!rec&&r.tempo?` Recorde: ${r.tempo}.`:""}`)};
+  const acabou=()=>fimPontos("tempo",E.pts,"par","pares",60);
   relog=setInterval(tick,250);tick();
   E.toque=(card,s)=>{if(card!=="meio"&&card!=="eu"||E.ocupado||Date.now()<E.trava)return;const c=comum(E.meio,E.eu);
-    if(s===c){E.ocupado=true;E.pts++;som("ganhou");marca("meio",s,"ok");marca("eu",s,"ok");msg(`Achou: <b>${nome(s)}</b>!`,"bom");
+    if(s===c){E.ocupado=true;E.pts++;atualizaRec(rec,E.pts);som("ganhou");marca("meio",s,"ok");marca("eu",s,"ok");msg(`Achou: <b>${nome(s)}</b>!`,"bom");
       espera(450,()=>{E.ocupado=false;E.eu=E.meio;if(!E.monte.length)E.monte=monteSem([E.eu]);E.meio=E.monte.shift();trocar("eu",E.eu);trocar("meio",E.meio)})}
     else{som("perdeu");marca(card,s,"erro");treme(card);msg(`${nome(s)} não está nas duas`,"mal");E.trava=Date.now()+900}}
 }
@@ -3704,7 +3724,7 @@ function poco(){
   /* respiro depois da troca: um toque que já estava a caminho não vira erro na carta nova */
   const libera=()=>{E.ocupado=false;E.trava=Date.now()+250};
   const fimPoco=ganhei=>{E.acabou=true;const r=ls2.get();if(ganhei){r.poco=(r.poco||0)+1;ls2.set(r)}som(ganhei?"vitoria":"derrota");
-    fimTela(ganhei?"Você venceu!":"O Otávio venceu!",ganhei?`Você se livrou das cartas primeiro. Vitórias contra o Otávio: <b>${r.poco}</b>.`:`${falta(E.eu.length)} para você. Tente de novo!`)};
+    fimTela(ganhei?"Você venceu!":"O Otávio venceu!",ganhei?"Você se livrou das cartas primeiro.":`${falta(E.eu.length)} para você. Tente de novo!`,r.poco?placaRec("Suas vitórias",r.poco):"")};
   conta();cpuVez();
   E.toque=(card,s)=>{if(E.acabou||E.ocupado||card!=="meio"&&card!=="eu"||Date.now()<E.trava)return;const c=comum(E.meio,E.eu[0]);
     if(s===c){E.ocupado=true;clearTimeout(E.tc);som("ganhou");marca("meio",s,"ok");marca("eu",s,"ok");msg(`Achou: <b>${nome(s)}</b>!`,"bom");
@@ -3733,15 +3753,14 @@ function temTrio(mesa){const n={};for(const c of mesa)for(const s of c)n[s]=(n[s
 function trio(){
   E={monte:novoMonte(),mesa:[],sel:[],pts:0,ini:Date.now(),fim:Date.now()+90000,trava:0};
   E.mesa=E.monte.splice(0,9);while(!temTrio(E.mesa)){E.monte.push(E.mesa.shift());E.mesa.push(E.monte.shift())}
-  corpo.innerHTML=`<div class="bb-mesa bb-trio"><p class="bb-lead">Toque em <b>3 cartas</b> que tenham o mesmo símbolo.</p><div class="bb-grade9">${E.mesa.map((c,i)=>`<button type="button" class="bb-slot bb-t" data-slot="t${i}" data-t="${i}" aria-pressed="false">${cartaSVG(c,"t"+i)}</button>`).join("")}</div><div class="bb-msg" id="bb-msg" aria-live="polite"></div></div>`;
-  const tick=()=>{seguraRelogio(90000,E.mesa);const s=Math.max(0,Math.ceil((E.fim-Date.now())/1000));placar(`<span class="bb-tempo${s<=10?" pouco":""}">${s}s</span><span><b>${E.pts}</b> trios</span>`);if(s<=0)acabou()};
-  const acabou=()=>{const r=ls2.get(),rec=E.pts>(r.trio||0);if(rec){r.trio=E.pts;ls2.set(r)}som(rec&&E.pts?"vitoria":"empate");
-    fimTela(rec&&E.pts?"Novo recorde!":"Tempo!",`Você achou <b>${E.pts}</b> trios em 90 segundos.${!rec&&r.trio?` Recorde: ${r.trio}.`:""}`)};
+  const rec=ls2.get().trio||0;corpo.innerHTML=`${placaJogo(rec)}<div class="bb-mesa bb-trio"><p class="bb-lead">Toque em <b>3 cartas</b> que tenham o mesmo símbolo.</p><div class="bb-grade9">${E.mesa.map((c,i)=>`<button type="button" class="bb-slot bb-t" data-slot="t${i}" data-t="${i}" aria-pressed="false">${cartaSVG(c,"t"+i)}</button>`).join("")}</div><div class="bb-msg" id="bb-msg" aria-live="polite"></div></div>`;
+  const tick=()=>{seguraRelogio(90000,E.mesa);const s=Math.max(0,Math.ceil((E.fim-Date.now())/1000));placar(`<span class="bb-tempo${s<=10?" pouco":""}">${s}s</span><span><b>${E.pts}</b> ${plural(E.pts,"trio","trios")}</span>`);if(s<=0)acabou()};
+  const acabou=()=>fimPontos("trio",E.pts,"trio","trios",90);
   relog=setInterval(tick,250);tick();
   const pinta=()=>corpo.querySelectorAll(".bb-t").forEach(b=>b.setAttribute("aria-pressed",E.sel.includes(+b.dataset.t)));
   E.tocaCarta=i=>{if(E.ocupado||Date.now()<E.trava)return;const k=E.sel.indexOf(i);if(k>=0)E.sel.splice(k,1);else E.sel.push(i);som("clique");pinta();
     if(E.sel.length<3)return;const [a,b,c]=E.sel.map(x=>E.mesa[x]),s=comum(a,b);
-    if(s!=null&&c.includes(s)){E.pts++;som("ganhou");E.sel.forEach(x=>marca("t"+x,s,"ok"));msg(`Trio: <b>${nome(s)}</b>!`,"bom");E.ocupado=true;const usados=E.sel.slice();E.sel=[];
+    if(s!=null&&c.includes(s)){E.pts++;atualizaRec(rec,E.pts);som("ganhou");E.sel.forEach(x=>marca("t"+x,s,"ok"));msg(`Trio: <b>${nome(s)}</b>!`,"bom");E.ocupado=true;const usados=E.sel.slice();E.sel=[];
       espera(700,()=>{E.ocupado=false;for(const x of usados){if(!E.monte.length)E.monte=monteSem(E.mesa);E.mesa[x]=E.monte.shift()}
         let g=0;while(!temTrio(E.mesa)&&g++<200){const x=usados[g%3];E.monte.push(E.mesa[x]);E.mesa[x]=E.monte.shift()}
         usados.forEach(x=>trocar("t"+x,E.mesa[x]));pinta()})}
@@ -6188,8 +6207,8 @@ button,a,label,[role=button]{touch-action:manipulation;-webkit-touch-callout:non
 @media (max-width:380px){.regras-topo .omdo-t{display:none}}
 @media (max-width:480px){.regras-topo .miolo:has(#so-sair-sala) .omdo-t{display:none}}
 /* placar do BibleZug em telas estreitas */
+@media (max-width:430px){.bb-topo{gap:6px}.bb-topo:has(.bb-placar span) .bb-marca{display:none}}
 @media (max-width:380px){
-  .bb-topo{gap:6px}.bb-topo:has(.bb-placar span) .bb-marca{display:none}
   .bb-placar{gap:4px}.bb-placar span{font-size:11px;padding:2px 7px}.bb-placar b{font-size:16px}
 }
 /* Supremo: o monte encolhe para caber na linha dele, sem cobrir a mensagem nem os rivais */
